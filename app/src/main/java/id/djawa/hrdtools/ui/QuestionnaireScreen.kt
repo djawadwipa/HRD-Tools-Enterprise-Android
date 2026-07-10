@@ -452,7 +452,7 @@ private fun ResultScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            ScoreBars(bars = bars)
+            ScoreBars(values = bars)
 
             Spacer(modifier = Modifier.height(28.dp))
 

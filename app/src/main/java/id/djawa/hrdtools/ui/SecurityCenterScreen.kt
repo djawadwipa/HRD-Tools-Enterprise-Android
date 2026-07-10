@@ -102,13 +102,13 @@ fun SecurityCenterScreen(
                                         scope.launch { vm.settings.setBiometric(0L, false); message = "Login biometrik dinonaktifkan." }
                                     } else {
                                         onBiometricRequest(
-                                            onSuccess = {
+                                             {
                                                 scope.launch {
                                                     vm.settings.setBiometric(user?.id ?: 0L, true)
                                                     message = "Login biometrik berhasil diaktifkan."
                                                 }
                                             },
-                                            onError = { message = it }
+                                            { error -> message = error }
                                         )
                                     }
                                 }
