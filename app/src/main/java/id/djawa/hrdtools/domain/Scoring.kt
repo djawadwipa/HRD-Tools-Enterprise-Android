@@ -52,10 +52,10 @@ object Scoring {
 
     fun typing(reference: String, typed: String, seconds: Int): TypingResult {
         val durationMinutes = max(1,seconds).toDouble()/60.0
-        val compared = max(reference.length, typed.length)
         var correct = 0
-        for (i in 0 until minOf(reference.length,typed.length)) if (reference[i] == typed[i]) correct++
-        val errors = (compared - correct).coerceAtLeast(0)
+        for (i in 0 until minOf(reference.length, typed.length)) if (reference[i] == typed[i]) correct++
+        // Only characters actually typed are evaluated. Unfinished reference text is not an error.
+        val errors = (typed.length - correct).coerceAtLeast(0)
         val gross = typed.length/5.0/durationMinutes
         val net = (gross - errors/durationMinutes).coerceAtLeast(0.0)
         val accuracy = if (typed.isEmpty()) 0.0 else correct.toDouble()/typed.length*100.0

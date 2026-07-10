@@ -1,6 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="navy">#102A43</color>
-    <color name="blue">#2563EB</color>
-    <color name="splash_background">#102A43</color>
-    <color name="ic_launcher_background">#102A43</color>
+    <color name="brand_navy_primary">#1B3B5A</color>
+    <color name="brand_navy_dark">#0F2439</color>
+    <color name="brand_sage_green">#7B9D73</color>
+    <color name="brand_soft_gold">#D4AF37</color>
+    <color name="surface_light">#FAFAFA</color>
+    <color name="surface_dark">#121212</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_on_brand">#FFFFFF</color>
+    <color name="navy">#1B3B5A</color>
+    <color name="splash_background">#FAFAFA</color>
+    <color name="ic_launcher_background">#0F2439</color>
 </resources>

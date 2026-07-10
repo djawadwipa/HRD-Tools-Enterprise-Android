@@ -1,0 +1,72 @@
+SINERGI HRD ENTERPRISE v2.1 — RINGKASAN FILE PERUBAHAN
+
+BRANDING DAN IDENTITAS
+- app/src/main/res/values/strings.xml
+- app/src/main/res/values-en/strings.xml
+- app/src/main/res/values/colors.xml
+- app/src/main/res/values/themes.xml
+- app/src/main/java/id/djawa/hrdtools/ui/theme/Theme.kt
+- app/src/main/java/id/djawa/hrdtools/ui/BrandComponents.kt
+- app/src/main/res/drawable/logo_sinergi_hrd_mark.png
+- app/src/main/res/drawable/logo_sinergi_hrd_square.png
+- app/src/main/res/drawable/logo_horizontal_light.png
+- app/src/main/res/drawable/logo_horizontal_dark.png
+- app/src/main/res/mipmap-*/ic_launcher*.png
+- app/src/main/res/mipmap-anydpi-v26/ic_launcher*.xml
+- brand-assets/*
+
+PERBAIKAN UI DAN ALUR ASESMEN
+- app/src/main/java/id/djawa/hrdtools/ui/HrdApp.kt
+- app/src/main/java/id/djawa/hrdtools/ui/AssessmentsScreen.kt
+- app/src/main/java/id/djawa/hrdtools/ui/QuestionnaireScreen.kt
+- app/src/main/java/id/djawa/hrdtools/ui/TypingTestScreen.kt
+- app/src/main/java/id/djawa/hrdtools/domain/QuestionBank.kt
+- app/src/main/java/id/djawa/hrdtools/domain/Scoring.kt
+
+PROCTORING, TIMER, DAN INTEGRITAS
+- app/src/main/java/id/djawa/hrdtools/domain/IntegrityPolicy.kt
+- app/src/main/java/id/djawa/hrdtools/data/AdvancedEntities.kt
+- app/src/main/java/id/djawa/hrdtools/ui/AdvancedEnterpriseScreens.kt
+- app/src/main/java/id/djawa/hrdtools/settings/SettingsRepository.kt
+- app/src/main/java/id/djawa/hrdtools/MainActivity.kt
+- app/src/test/java/id/djawa/hrdtools/domain/IntegrityPolicyTest.kt
+
+BIOMETRIK DAN KEAMANAN
+- app/src/main/AndroidManifest.xml
+- app/src/main/java/id/djawa/hrdtools/MainActivity.kt
+- app/src/main/java/id/djawa/hrdtools/ui/EnterpriseAuthScreens.kt
+- app/src/main/java/id/djawa/hrdtools/ui/SecurityCenterScreen.kt
+- app/src/main/java/id/djawa/hrdtools/security/SecurityHasher.kt
+
+OPERATIONAL FIT, KPI, KOMPENSASI, DAN KALIBRASI
+- app/src/main/java/id/djawa/hrdtools/ui/AdvancedEnterpriseScreens.kt
+- app/src/main/java/id/djawa/hrdtools/data/AdvancedEntities.kt
+- app/src/main/java/id/djawa/hrdtools/data/HrdDao.kt
+- app/src/main/java/id/djawa/hrdtools/data/HrdRepository.kt
+- app/src/main/java/id/djawa/hrdtools/HrdViewModel.kt
+
+DATABASE, MIGRASI, BACKUP, DAN RESTORE
+- app/src/main/java/id/djawa/hrdtools/data/HrdDatabase.kt
+- app/src/main/java/id/djawa/hrdtools/data/HrdDao.kt
+- app/src/main/java/id/djawa/hrdtools/data/HrdRepository.kt
+- app/src/main/java/id/djawa/hrdtools/util/ReportExporter.kt
+
+BUILD DAN GITHUB ACTIONS
+- app/build.gradle.kts
+- settings.gradle.kts
+- .github/workflows/android-debug-apk.yml
+- .github/workflows/android-release-apk.yml
+
+DOKUMENTASI
+- README.md
+- RELEASE_NOTES_v2.1.md
+- IMPLEMENTATION_SUMMARY_v2.1.md
+- MIGRATION_NOTES_v2.1.md
+- TERMUX_UPDATE_v2.1.md
+- VALIDATION_REPORT_v2.1.txt
+- AUDIT.md
+- BUILD_VALIDATION.md
+- PRIVACY_POLICY.md
+- CHANGELOG.md
+- FEATURE_MATRIX.md
+- ENTERPRISE_FEATURES.md

@@ -51,17 +51,13 @@ fun AboutScreen(onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Image(
-                painter = painterResource(R.drawable.logo_horizontal_light),
-                contentDescription = "Logo HRD Tools",
-                modifier = Modifier.fillMaxWidth().height(120.dp)
-            )
+            BrandHeader(compact = true)
             Text(
-                "HRD Tools",
+                "Sinergi HRD",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold
             )
-            Text("Assess People. Discover Potential.")
+            Text("Pengembangan Potensi & Pemberdayaan Manusia")
             Spacer(Modifier.height(22.dp))
 
             Card(Modifier.fillMaxWidth()) {
@@ -84,7 +80,7 @@ fun AboutScreen(onBack: () -> Unit) {
                             ).apply {
                                 putExtra(
                                     Intent.EXTRA_SUBJECT,
-                                    "HRD Tools – Pertanyaan dan Dukungan"
+                                    "Sinergi HRD – Pertanyaan dan Dukungan"
                                 )
                             }
                             runCatching { context.startActivity(emailIntent) }
@@ -113,7 +109,7 @@ fun AboutScreen(onBack: () -> Unit) {
                                 type = "text/plain"
                                 putExtra(
                                     Intent.EXTRA_TEXT,
-                                    "HRD Tools Enterprise — aplikasi asesmen SDM native Android oleh $developerName."
+                                    "Sinergi HRD Enterprise — aplikasi asesmen dan insight operasional native Android oleh $developerName."
                                 )
                             }
                             context.startActivity(

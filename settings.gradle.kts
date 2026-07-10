@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "HRDTools"
+rootProject.name = "SinergiHRD"
 include(":app")

@@ -14,9 +14,18 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         LocalUserEntity::class,
         AssessmentPackageEntity::class,
         PackageAssignmentEntity::class,
-        AuditLogEntity::class
+        AuditLogEntity::class,
+        AssessmentIntegrityEntity::class,
+        ProctoringEventEntity::class,
+        QuestionTimingEntity::class,
+        RoleTemplateEntity::class,
+        KpiDefinitionEntity::class,
+        OperationalFitResultEntity::class,
+        CompensationScenarioEntity::class,
+        EmployeePerformanceEntity::class,
+        ModelCalibrationEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 abstract class HrdDatabase : RoomDatabase() {
@@ -92,12 +101,175 @@ abstract class HrdDatabase : RoomDatabase() {
             }
         }
 
+        private val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS assessment_integrity (
+                        sessionId TEXT NOT NULL PRIMARY KEY,
+                        participantId INTEGER NOT NULL,
+                        assessmentType TEXT NOT NULL,
+                        startedAt INTEGER NOT NULL,
+                        deadlineAt INTEGER NOT NULL,
+                        startedElapsedMs INTEGER NOT NULL,
+                        deadlineElapsedMs INTEGER NOT NULL,
+                        completedAt INTEGER NOT NULL,
+                        backgroundCount INTEGER NOT NULL,
+                        totalBackgroundDurationMs INTEGER NOT NULL,
+                        violationCount INTEGER NOT NULL,
+                        integrityStatus TEXT NOT NULL,
+                        autoSubmitReason TEXT NOT NULL,
+                        strictMode INTEGER NOT NULL,
+                        randomSeed INTEGER NOT NULL,
+                        currentQuestion INTEGER NOT NULL,
+                        lastBackgroundAt INTEGER NOT NULL
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_assessment_integrity_participantId ON assessment_integrity(participantId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_assessment_integrity_assessmentType ON assessment_integrity(assessmentType)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_assessment_integrity_startedAt ON assessment_integrity(startedAt)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS proctoring_events (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        sessionId TEXT NOT NULL,
+                        participantId INTEGER NOT NULL,
+                        assessmentType TEXT NOT NULL,
+                        eventType TEXT NOT NULL,
+                        questionIndex INTEGER NOT NULL,
+                        occurredAt INTEGER NOT NULL,
+                        durationMs INTEGER NOT NULL,
+                        details TEXT NOT NULL,
+                        FOREIGN KEY(sessionId) REFERENCES assessment_integrity(sessionId) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_proctoring_events_sessionId ON proctoring_events(sessionId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_proctoring_events_occurredAt ON proctoring_events(occurredAt)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_proctoring_events_eventType ON proctoring_events(eventType)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS question_timings (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        sessionId TEXT NOT NULL,
+                        participantId INTEGER NOT NULL,
+                        assessmentType TEXT NOT NULL,
+                        questionIndex INTEGER NOT NULL,
+                        openedAt INTEGER NOT NULL,
+                        lastOpenedAt INTEGER NOT NULL,
+                        firstAnsweredAt INTEGER NOT NULL,
+                        lastAnsweredAt INTEGER NOT NULL,
+                        totalDurationMs INTEGER NOT NULL,
+                        answerChanges INTEGER NOT NULL,
+                        backgroundCount INTEGER NOT NULL,
+                        answered INTEGER NOT NULL,
+                        FOREIGN KEY(sessionId) REFERENCES assessment_integrity(sessionId) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_question_timings_sessionId ON question_timings(sessionId)")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_question_timings_sessionId_questionIndex ON question_timings(sessionId, questionIndex)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS role_templates (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        name TEXT NOT NULL,
+                        description TEXT NOT NULL,
+                        preferredBehavior TEXT NOT NULL,
+                        active INTEGER NOT NULL,
+                        createdAt INTEGER NOT NULL
+                    )
+                """.trimIndent())
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS kpi_definitions (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        roleTemplateId INTEGER NOT NULL,
+                        name TEXT NOT NULL,
+                        metricKey TEXT NOT NULL,
+                        weight INTEGER NOT NULL,
+                        target REAL NOT NULL,
+                        direction TEXT NOT NULL,
+                        description TEXT NOT NULL,
+                        FOREIGN KEY(roleTemplateId) REFERENCES role_templates(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_kpi_definitions_roleTemplateId ON kpi_definitions(roleTemplateId)")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_kpi_definitions_roleTemplateId_metricKey ON kpi_definitions(roleTemplateId, metricKey)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS operational_fit_results (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        participantId INTEGER NOT NULL,
+                        roleTemplateId INTEGER NOT NULL,
+                        score INTEGER NOT NULL,
+                        status TEXT NOT NULL,
+                        rationale TEXT NOT NULL,
+                        metricBreakdown TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL,
+                        FOREIGN KEY(participantId) REFERENCES participants(id) ON UPDATE NO ACTION ON DELETE CASCADE,
+                        FOREIGN KEY(roleTemplateId) REFERENCES role_templates(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_operational_fit_results_participantId ON operational_fit_results(participantId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_operational_fit_results_roleTemplateId ON operational_fit_results(roleTemplateId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_operational_fit_results_createdAt ON operational_fit_results(createdAt)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS compensation_scenarios (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        roleTemplateId INTEGER NOT NULL,
+                        name TEXT NOT NULL,
+                        fixedPercent INTEGER NOT NULL,
+                        individualVariablePercent INTEGER NOT NULL,
+                        teamVariablePercent INTEGER NOT NULL,
+                        qualityGatePercent INTEGER NOT NULL,
+                        safetyGatePercent INTEGER NOT NULL,
+                        profitSharePercent INTEGER NOT NULL,
+                        notes TEXT NOT NULL,
+                        createdAt INTEGER NOT NULL,
+                        FOREIGN KEY(roleTemplateId) REFERENCES role_templates(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_compensation_scenarios_roleTemplateId ON compensation_scenarios(roleTemplateId)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS employee_performance (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        participantId INTEGER NOT NULL,
+                        roleTemplateId INTEGER NOT NULL,
+                        periodLabel TEXT NOT NULL,
+                        kpiScore INTEGER NOT NULL,
+                        qualityScore INTEGER NOT NULL,
+                        safetyScore INTEGER NOT NULL,
+                        notes TEXT NOT NULL,
+                        recordedAt INTEGER NOT NULL,
+                        FOREIGN KEY(participantId) REFERENCES participants(id) ON UPDATE NO ACTION ON DELETE CASCADE,
+                        FOREIGN KEY(roleTemplateId) REFERENCES role_templates(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_employee_performance_participantId ON employee_performance(participantId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_employee_performance_roleTemplateId ON employee_performance(roleTemplateId)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_employee_performance_recordedAt ON employee_performance(recordedAt)")
+
+                db.execSQL("""
+                    CREATE TABLE IF NOT EXISTS model_calibrations (
+                        id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                        roleTemplateId INTEGER NOT NULL,
+                        sampleSize INTEGER NOT NULL,
+                        correlationSummary TEXT NOT NULL,
+                        recommendation TEXT NOT NULL,
+                        calculatedAt INTEGER NOT NULL,
+                        FOREIGN KEY(roleTemplateId) REFERENCES role_templates(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                    )
+                """.trimIndent())
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_model_calibrations_roleTemplateId ON model_calibrations(roleTemplateId)")
+            }
+        }
+
         fun get(context: Context): HrdDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(
                 context.applicationContext,
                 HrdDatabase::class.java,
                 "hrd_tools.db"
-            ).addMigrations(MIGRATION_1_2).build().also { instance = it }
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build().also { instance = it }
         }
     }
 }

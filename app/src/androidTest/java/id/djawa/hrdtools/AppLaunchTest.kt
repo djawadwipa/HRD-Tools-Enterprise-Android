@@ -8,5 +8,5 @@ import org.junit.Test
 
 class AppLaunchTest {
     @get:Rule val rule=createAndroidComposeRule<MainActivity>()
-    @Test fun appLaunches(){rule.onNodeWithText("HRD Tools",substring=true).assertExists()}
+    @Test fun appLaunches(){rule.onNodeWithText("Sinergi HRD",substring=true).assertExists()}
 }

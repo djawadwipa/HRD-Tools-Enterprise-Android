@@ -35,7 +35,7 @@ object ReportExporter {
         context: Context,
         participant: ParticipantEntity,
         result: AssessmentResultEntity,
-        companyName: String = "HRD Tools Enterprise",
+        companyName: String = "Sinergi HRD Enterprise",
         assessorName: String = ""
     ): ByteArray {
         val document = PdfDocument()
@@ -44,21 +44,21 @@ object ReportExporter {
         canvas.drawColor(Color.WHITE)
 
         val titlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(16, 42, 67)
+            color = Color.rgb(27, 59, 90)
             textSize = 24f
             typeface = Typeface.DEFAULT_BOLD
         }
         val headingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(37, 99, 235)
+            color = Color.rgb(123, 157, 115)
             textSize = 18f
             typeface = Typeface.DEFAULT_BOLD
         }
         val bodyPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(30, 41, 59)
+            color = Color.rgb(33, 33, 33)
             textSize = 12f
         }
         val smallPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.rgb(71, 85, 105)
+            color = Color.rgb(117, 117, 117)
             textSize = 9f
         }
 
@@ -72,13 +72,13 @@ object ReportExporter {
             559f,
             150f,
             Paint().apply {
-                color = Color.rgb(6, 182, 212)
+                color = Color.rgb(212, 175, 55)
                 strokeWidth = 3f
             }
         )
 
         var y = 180f
-        canvas.drawText(companyName.ifBlank { "HRD Tools Enterprise" }, 36f, y, bodyPaint)
+        canvas.drawText(companyName.ifBlank { "Sinergi HRD Enterprise" }, 36f, y, bodyPaint)
         y += 18f
         if (assessorName.isNotBlank()) {
             canvas.drawText("Assessor: $assessorName", 36f, y, bodyPaint)
@@ -122,7 +122,7 @@ object ReportExporter {
         )
 
         canvas.drawText(
-            "HRD Tools Enterprise • Developed by ${context.getString(R.string.developer_name)} • ${context.getString(R.string.developer_email)}",
+            "Sinergi HRD Enterprise • Developed by ${context.getString(R.string.developer_name)} • ${context.getString(R.string.developer_email)}",
             36f,
             810f,
             smallPaint
@@ -203,11 +203,11 @@ object ReportExporter {
     fun json(
         participant: ParticipantEntity,
         result: AssessmentResultEntity,
-        companyName: String = "HRD Tools Enterprise",
+        companyName: String = "Sinergi HRD Enterprise",
         assessorName: String = ""
     ): ByteArray {
         val root = JSONObject()
-            .put("app", "HRD Tools Enterprise")
+            .put("app", "Sinergi HRD Enterprise")
             .put("developer", "Djawa Dwipa")
             .put("developerEmail", "fanyagung@gmail.com")
             .put("companyName", companyName)
@@ -240,11 +240,11 @@ object ReportExporter {
         context: Context,
         participant: ParticipantEntity,
         result: AssessmentResultEntity,
-        companyName: String = "HRD Tools Enterprise",
+        companyName: String = "Sinergi HRD Enterprise",
         assessorName: String = ""
     ) {
         val directory = File(context.cacheDir, "reports").apply { mkdirs() }
-        val file = File(directory, "HRD-Tools-${participant.code}-${result.type}.pdf")
+        val file = File(directory, "Sinergi-HRD-${participant.code}-${result.type}.pdf")
         file.writeBytes(pdf(context, participant, result, companyName, assessorName))
         val uri = FileProvider.getUriForFile(
             context,
@@ -263,7 +263,7 @@ object ReportExporter {
         context: Context,
         participant: ParticipantEntity,
         result: AssessmentResultEntity,
-        companyName: String = "HRD Tools Enterprise",
+        companyName: String = "Sinergi HRD Enterprise",
         assessorName: String = ""
     ) {
         val bytes = pdf(context, participant, result, companyName, assessorName)
@@ -276,7 +276,7 @@ object ReportExporter {
                 callback: LayoutResultCallback,
                 extras: Bundle?
             ) {
-                val info = PrintDocumentInfo.Builder("HRD-Tools-${participant.code}.pdf")
+                val info = PrintDocumentInfo.Builder("Sinergi-HRD-${participant.code}.pdf")
                     .setContentType(PrintDocumentInfo.CONTENT_TYPE_DOCUMENT)
                     .setPageCount(1)
                     .build()
@@ -298,6 +298,6 @@ object ReportExporter {
                 }
             }
         }
-        printManager.print("HRD Tools - ${participant.name}", adapter, null)
+        printManager.print("Sinergi HRD - ${participant.name}", adapter, null)
     }
 }

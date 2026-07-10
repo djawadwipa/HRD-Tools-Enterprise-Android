@@ -1,13 +1,30 @@
-# Audit Ringkas v2.0 Enterprise
+# Audit Implementasi — Sinergi HRD Enterprise v2.1
 
-- Project Android native Kotlin/Jetpack Compose; tidak menggunakan WebView atau framework web.
-- Logo HRD Tools tersedia di brand-assets, drawable, seluruh mipmap density, adaptive icon XML, splash, login, dashboard, About, dan PDF exporter.
-- Room Database dinaikkan ke versi 2 menggunakan migrasi eksplisit 1→2 tanpa destructive migration.
-- PIN tidak disimpan sebagai teks biasa; hashing menggunakan PBKDF2-HMAC-SHA256 dan salt acak.
-- Akun memiliki role Admin, Assessor, dan Viewer serta lockout setelah lima kegagalan login.
-- BiometricPrompt dan auto-lock tersedia sebagai opsi lokal.
-- Paket asesmen, assignment, comparison, CSV massal, audit trail, backup, dan restore telah dihubungkan ke repository dan UI.
-- Workflow GitHub Actions menjalankan test, lint, assembleDebug, dan upload artifact.
-- Tidak ada API key, token GitHub, keystore, atau password bawaan di repository.
+## Pemeriksaan struktur
 
-Build APK penuh harus divalidasi oleh GitHub Actions karena lingkungan pembuatan paket ini tidak memiliki Android SDK dan tidak dapat mengunduh Gradle distribution.
+- Project Android native; tidak ditemukan HTML, service worker, manifest PWA, React, Capacitor, atau WebView.
+- Application ID dipertahankan: `id.djawa.hrdtools`.
+- Room Database versi 3 dengan migrasi eksplisit 1→2 dan 2→3.
+- Workflow debug dan release tersedia.
+
+## Branding
+
+- Logo sumber pengguna disimpan di `brand-assets/logo_source_original.png`.
+- Aset mark, square, navy square, horizontal light/dark, dan monochrome tersedia.
+- Launcher icon seluruh density tersedia.
+- Splash, login, dashboard, About, dan PDF menggunakan logo Sinergi HRD.
+
+## Keamanan
+
+- BiometricPrompt.
+- USE_BIOMETRIC/USE_FINGERPRINT.
+- PIN PBKDF2 dengan salt acak.
+- FLAG_SECURE hanya selama sesi ujian sesuai setting.
+- FileProvider dan Storage Access Framework.
+
+## Etika
+
+- Tidak ada auto-reject berdasarkan kepribadian.
+- Tidak ada penentuan upah berdasarkan MBTI/DiSC.
+- Operational Fit menjelaskan bobot, data kurang, dan rationale.
+- Event proctoring dicatat sebagai indikator review, bukan tuduhan otomatis.

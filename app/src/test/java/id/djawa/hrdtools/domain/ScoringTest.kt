@@ -20,4 +20,10 @@ class ScoringTest {
         assertTrue(result.type.startsWith("I"))
     }
 
+    @Test fun unfinishedReferenceIsNotCountedAsTypingError(){
+        val r=Scoring.typing("hello world from sinergi","hello",60)
+        assertEquals(0,r.errors)
+        assertEquals(100.0,r.accuracy,0.01)
+        assertTrue(r.netWpm>0)
+    }
 }

@@ -1,9 +1,26 @@
 <resources>
-    <string name="app_name">HRD Tools Enterprise</string>
-    <string name="tagline">Assess People. Discover Potential.</string>
+    <string name="app_name">Sinergi HRD Enterprise</string>
+    <string name="tagline">Pengembangan Potensi &amp; Pemberdayaan Manusia</string>
     <string name="developer_name">Djawa Dwipa</string>
     <string name="developer_email">fanyagung@gmail.com</string>
     <string name="developer_label">Dikembangkan oleh Djawa Dwipa</string>
     <string name="contact_developer">Hubungi Developer</string>
-    <string name="enterprise_label">Enterprise Talent Assessment</string>
+    <string name="enterprise_label">Enterprise Talent &amp; Operational Insight</string>
+
+    <string-array name="mbti_scale_labels">
+        <item>1 • Sangat tidak sesuai</item>
+        <item>2 • Tidak sesuai</item>
+        <item>3 • Cenderung tidak sesuai</item>
+        <item>4 • Netral</item>
+        <item>5 • Cenderung sesuai</item>
+        <item>6 • Sesuai</item>
+        <item>7 • Sangat sesuai</item>
+    </string-array>
+    <string-array name="disc_scale_labels">
+        <item>1 • Sangat tidak sesuai</item>
+        <item>2 • Tidak sesuai</item>
+        <item>3 • Netral</item>
+        <item>4 • Sesuai</item>
+        <item>5 • Sangat sesuai</item>
+    </string-array>
 </resources>

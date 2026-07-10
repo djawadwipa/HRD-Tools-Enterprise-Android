@@ -24,7 +24,7 @@ fun ReportsScreen(vm: HrdViewModel) {
     val results by vm.results.collectAsStateWithLifecycle()
     val participants by vm.participants.collectAsStateWithLifecycle()
     val currentUser by vm.currentUser.collectAsStateWithLifecycle()
-    val companyName by vm.settings.companyName.collectAsStateWithLifecycle(initialValue = "HRD Tools Enterprise")
+    val companyName by vm.settings.companyName.collectAsStateWithLifecycle(initialValue = "Sinergi HRD Enterprise")
     val assessorName by vm.settings.assessorName.collectAsStateWithLifecycle(initialValue = "")
 
     LazyColumn(
@@ -105,21 +105,21 @@ private fun ReportRow(
                 IconButton(
                     onClick = {
                         pendingPdf = ReportExporter.pdf(context, participant, result, companyName, assessorName)
-                        pdfLauncher.launch("HRD-Tools-${participant.code}-${result.type}.pdf")
+                        pdfLauncher.launch("Sinergi-HRD-${participant.code}-${result.type}.pdf")
                     }
                 ) { Icon(Icons.Rounded.PictureAsPdf, contentDescription = "Export PDF") }
 
                 IconButton(
                     onClick = {
                         pendingCsv = ReportExporter.csv(participant, result)
-                        csvLauncher.launch("HRD-Tools-${participant.code}-${result.type}.csv")
+                        csvLauncher.launch("Sinergi-HRD-${participant.code}-${result.type}.csv")
                     }
                 ) { Icon(Icons.Rounded.TableView, contentDescription = "Export CSV") }
 
                 IconButton(
                     onClick = {
                         pendingJson = ReportExporter.json(participant, result, companyName, assessorName)
-                        jsonLauncher.launch("HRD-Tools-${participant.code}-${result.type}.json")
+                        jsonLauncher.launch("Sinergi-HRD-${participant.code}-${result.type}.json")
                     }
                 ) { Icon(Icons.Rounded.DataObject, contentDescription = "Export JSON") }
 

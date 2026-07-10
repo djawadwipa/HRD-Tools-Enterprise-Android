@@ -1,4 +1,4 @@
-name: Android Release APK
+name: Sinergi HRD Release APK
 on:
   workflow_dispatch:
 permissions:
@@ -18,6 +18,6 @@ jobs:
         run: ./gradlew assembleRelease --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: HRD-Tools-Enterprise-Unsigned-Release-APK
+          name: Sinergi-HRD-Enterprise-v2.1-Unsigned-Release-APK
           path: app/build/outputs/apk/release/app-release-unsigned.apk
           if-no-files-found: error

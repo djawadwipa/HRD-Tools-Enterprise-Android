@@ -1,9 +1,25 @@
 <resources>
-    <string name="app_name">HRD Tools Enterprise</string>
-    <string name="tagline">Assess People. Discover Potential.</string>
+    <string name="app_name">Sinergi HRD Enterprise</string>
+    <string name="tagline">Potential Development &amp; Human Empowerment</string>
     <string name="developer_name">Djawa Dwipa</string>
     <string name="developer_email">fanyagung@gmail.com</string>
     <string name="developer_label">Developed by Djawa Dwipa</string>
     <string name="contact_developer">Contact Developer</string>
-    <string name="enterprise_label">Enterprise Talent Assessment</string>
+    <string name="enterprise_label">Enterprise Talent &amp; Operational Insight</string>
+    <string-array name="mbti_scale_labels">
+        <item>1 • Strongly disagree</item>
+        <item>2 • Disagree</item>
+        <item>3 • Slightly disagree</item>
+        <item>4 • Neutral</item>
+        <item>5 • Slightly agree</item>
+        <item>6 • Agree</item>
+        <item>7 • Strongly agree</item>
+    </string-array>
+    <string-array name="disc_scale_labels">
+        <item>1 • Strongly disagree</item>
+        <item>2 • Disagree</item>
+        <item>3 • Neutral</item>
+        <item>4 • Agree</item>
+        <item>5 • Strongly agree</item>
+    </string-array>
 </resources>

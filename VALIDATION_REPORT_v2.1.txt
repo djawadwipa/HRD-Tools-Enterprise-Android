@@ -1,0 +1,33 @@
+SINERGI HRD ENTERPRISE v2.1 — VALIDATION REPORT
+Tanggal audit: 11 Juli 2026
+
+HASIL PEMERIKSAAN
+[PASS] 11 resource/manifest XML berhasil diparse.
+[PASS] 2 workflow GitHub Actions YAML berhasil diparse.
+[PASS] 21 aset PNG berhasil diverifikasi.
+[PASS] Tidak ditemukan WebView, React, Vite, Capacitor, Cordova, atau stack PWA pada source aplikasi.
+[PASS] Migrasi Room 2 -> 3 berisi 27 perintah SQL dan berhasil dieksekusi pada SQLite uji.
+[PASS] 9 tabel enterprise/proctoring ditemukan setelah migrasi.
+[PASS] Pemeriksaan parser Kotlin tidak menemukan unexpected token, unclosed syntax, atau redeclaration.
+[PASS] Smoke test JVM berhasil untuk MBTI, DiSC, IQ, Typing, IntegrityPolicy, dan PBKDF2 PIN.
+[PASS] Branding Sinergi HRD, launcher icon, adaptive icon, splash, logo light/dark, dan developer identity tersedia.
+[PASS] Workflow debug menjalankan unit test, lint, assembleDebug, dan upload artifact.
+
+FITUR YANG DIVERIFIKASI PADA SOURCE
+- Label bottom navigation satu baris: Beranda, Peserta, Asesmen, Laporan, Setelan.
+- Label skala MBTI 1–7 dan DiSC 1–5 lengkap.
+- Placeholder XXX dihapus dan empty state paket enterprise tersedia.
+- Back/gesture diblokir selama ujian aktif.
+- Timer monotonic, persistensi sesi, background detection, penalti, dan auto-submit tersedia.
+- Time-tracker per pertanyaan dan audit event proctoring tersedia.
+- Blokir paste pada Typing Test dan FLAG_SECURE selama ujian tersedia.
+- Fingerprint/Face Unlock melalui Android BiometricPrompt tersedia, dengan PIN sebagai fallback.
+- Screen pinning/lock task opsional tersedia.
+- Operational Fit, KPI role template, compensation scenario, dan performance calibration tersedia.
+- Backup/restore schema v3 mencakup data enterprise baru tanpa mengekspor hash PIN atau konfigurasi biometrik.
+
+BATAS VALIDASI LOKAL
+Gradle/Android APK penuh belum dapat dikompilasi di lingkungan ini karena distribusi Gradle dari services.gradle.org tidak dapat diunduh (DNS/network unavailable). Pemeriksaan final Android dilakukan oleh workflow GitHub Actions yang sudah disertakan.
+
+TARGET ARTIFACT GITHUB ACTIONS
+Sinergi-HRD-Enterprise-v2.1-Debug-APK

@@ -1,11 +1,16 @@
 package id.djawa.hrdtools.data
 
+import android.os.SystemClock
 import androidx.room.withTransaction
 import id.djawa.hrdtools.security.SecurityHasher
+import id.djawa.hrdtools.domain.IntegrityPolicy
 import id.djawa.hrdtools.util.CsvParticipants
 import kotlinx.coroutines.flow.Flow
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.UUID
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 class HrdRepository(private val db: HrdDatabase) {
     private val dao = db.dao()
@@ -16,6 +21,14 @@ class HrdRepository(private val db: HrdDatabase) {
     fun observePackages(): Flow<List<AssessmentPackageEntity>> = dao.observePackages()
     fun observeAssignments(): Flow<List<PackageAssignmentEntity>> = dao.observeAssignments()
     fun observeAuditLogs(): Flow<List<AuditLogEntity>> = dao.observeAuditLogs()
+    fun observeIntegrityRecords(): Flow<List<AssessmentIntegrityEntity>> = dao.observeIntegrityRecords()
+    fun observeProctoringEvents(): Flow<List<ProctoringEventEntity>> = dao.observeProctoringEvents()
+    fun observeRoleTemplates(): Flow<List<RoleTemplateEntity>> = dao.observeRoleTemplates()
+    fun observeKpiDefinitions(): Flow<List<KpiDefinitionEntity>> = dao.observeKpiDefinitions()
+    fun observeOperationalFitResults(): Flow<List<OperationalFitResultEntity>> = dao.observeOperationalFitResults()
+    fun observeCompensationScenarios(): Flow<List<CompensationScenarioEntity>> = dao.observeCompensationScenarios()
+    fun observeEmployeePerformance(): Flow<List<EmployeePerformanceEntity>> = dao.observeEmployeePerformance()
+    fun observeModelCalibrations(): Flow<List<ModelCalibrationEntity>> = dao.observeModelCalibrations()
 
     private suspend fun audit(actor: String, role: String, action: String, type: String, id: String = "", details: String = "") {
         dao.insertAudit(AuditLogEntity(actor = actor, role = role, action = action, entityType = type, entityId = id, details = details.take(1_000)))
@@ -153,11 +166,20 @@ class HrdRepository(private val db: HrdDatabase) {
 
     suspend fun clearAll(actor: String, role: String) = db.withTransaction {
         require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat menghapus seluruh data." }
+        dao.deleteModelCalibrations()
+        dao.deleteEmployeePerformance()
+        dao.deleteCompensationScenarios()
+        dao.deleteOperationalFitResults()
+        dao.deleteKpiDefinitions()
+        dao.deleteRoleTemplates()
+        dao.deleteQuestionTimings()
+        dao.deleteProctoringEvents()
+        dao.deleteIntegrityRecords()
         dao.deleteAssignments()
         dao.deletePackages()
         dao.deleteAllResults()
         dao.deleteAllParticipants()
-        audit(actor, role, "PURGE", "DATABASE", details = "Peserta, hasil, paket, dan assignment dihapus")
+        audit(actor, role, "PURGE", "DATABASE", details = "Data operasional, proctoring, peserta, hasil, paket, dan assignment dihapus")
     }
 
     suspend fun clearDemo(actor: String, role: String) = db.withTransaction {
@@ -195,198 +217,734 @@ class HrdRepository(private val db: HrdDatabase) {
         val results = dao.getResults()
         val packages = dao.getPackages()
         val assignments = dao.getAssignments()
+        val integrityRecords = dao.getIntegrityRecords()
+        val proctoringEvents = dao.getProctoringEvents()
+        val questionTimings = dao.getQuestionTimings()
+        val roleTemplates = dao.getRoleTemplates()
+        val kpis = dao.getKpiDefinitions()
+        val compensation = dao.getCompensationScenarios()
+        val performance = dao.getEmployeePerformance()
+        val operationalFits = dao.getOperationalFitResults()
+        val calibrations = dao.getModelCalibrations()
 
-        val participantArray = JSONArray()
-        participants.forEach { participant ->
-            participantArray.put(
-                JSONObject()
-                    .put("id", participant.id)
-                    .put("code", participant.code)
-                    .put("name", participant.name)
-                    .put("position", participant.position)
-                    .put("department", participant.department)
-                    .put("batch", participant.batch)
-                    .put("email", participant.email)
-                    .put("notes", participant.notes)
-                    .put("isDemo", participant.isDemo)
-                    .put("createdAt", participant.createdAt)
-            )
+        fun participantsJson() = JSONArray().apply {
+            participants.forEach { item -> put(JSONObject()
+                .put("id", item.id).put("code", item.code).put("name", item.name)
+                .put("position", item.position).put("department", item.department)
+                .put("batch", item.batch).put("email", item.email).put("notes", item.notes)
+                .put("isDemo", item.isDemo).put("createdAt", item.createdAt)) }
+        }
+        fun resultsJson() = JSONArray().apply {
+            results.forEach { item -> put(JSONObject()
+                .put("participantId", item.participantId).put("type", item.type)
+                .put("score", item.score).put("summary", item.summary).put("details", item.details)
+                .put("completedAt", item.completedAt).put("isDemo", item.isDemo)) }
+        }
+        fun packagesJson() = JSONArray().apply {
+            packages.forEach { item -> put(JSONObject()
+                .put("id", item.id).put("name", item.name).put("description", item.description)
+                .put("modules", item.modules).put("timeLimitMinutes", item.timeLimitMinutes)
+                .put("minimumScore", item.minimumScore).put("instructions", item.instructions)
+                .put("active", item.active).put("createdBy", item.createdBy).put("createdAt", item.createdAt)) }
+        }
+        fun assignmentsJson() = JSONArray().apply {
+            assignments.forEach { item -> put(JSONObject()
+                .put("packageId", item.packageId).put("participantId", item.participantId)
+                .put("assignedBy", item.assignedBy).put("status", item.status)
+                .put("dueAt", item.dueAt).put("assignedAt", item.assignedAt).put("completedAt", item.completedAt)) }
+        }
+        fun integrityJson() = JSONArray().apply {
+            integrityRecords.forEach { item -> put(JSONObject()
+                .put("sessionId", item.sessionId).put("participantId", item.participantId)
+                .put("assessmentType", item.assessmentType).put("startedAt", item.startedAt)
+                .put("deadlineAt", item.deadlineAt).put("startedElapsedMs", item.startedElapsedMs)
+                .put("deadlineElapsedMs", item.deadlineElapsedMs).put("completedAt", item.completedAt)
+                .put("backgroundCount", item.backgroundCount).put("totalBackgroundDurationMs", item.totalBackgroundDurationMs)
+                .put("violationCount", item.violationCount).put("integrityStatus", item.integrityStatus)
+                .put("autoSubmitReason", item.autoSubmitReason).put("strictMode", item.strictMode)
+                .put("randomSeed", item.randomSeed).put("currentQuestion", item.currentQuestion)
+                .put("lastBackgroundAt", item.lastBackgroundAt)) }
+        }
+        fun proctoringJson() = JSONArray().apply {
+            proctoringEvents.forEach { item -> put(JSONObject()
+                .put("sessionId", item.sessionId).put("participantId", item.participantId)
+                .put("assessmentType", item.assessmentType).put("eventType", item.eventType)
+                .put("questionIndex", item.questionIndex).put("occurredAt", item.occurredAt)
+                .put("durationMs", item.durationMs).put("details", item.details)) }
+        }
+        fun timingJson() = JSONArray().apply {
+            questionTimings.forEach { item -> put(JSONObject()
+                .put("sessionId", item.sessionId).put("participantId", item.participantId)
+                .put("assessmentType", item.assessmentType).put("questionIndex", item.questionIndex)
+                .put("openedAt", item.openedAt).put("lastOpenedAt", item.lastOpenedAt)
+                .put("firstAnsweredAt", item.firstAnsweredAt).put("lastAnsweredAt", item.lastAnsweredAt)
+                .put("totalDurationMs", item.totalDurationMs).put("answerChanges", item.answerChanges)
+                .put("backgroundCount", item.backgroundCount).put("answered", item.answered)) }
+        }
+        fun rolesJson() = JSONArray().apply {
+            roleTemplates.forEach { item -> put(JSONObject()
+                .put("id", item.id).put("name", item.name).put("description", item.description)
+                .put("preferredBehavior", item.preferredBehavior).put("active", item.active)
+                .put("createdAt", item.createdAt)) }
+        }
+        fun kpisJson() = JSONArray().apply {
+            kpis.forEach { item -> put(JSONObject()
+                .put("roleTemplateId", item.roleTemplateId).put("name", item.name)
+                .put("metricKey", item.metricKey).put("weight", item.weight).put("target", item.target)
+                .put("direction", item.direction).put("description", item.description)) }
+        }
+        fun fitJson() = JSONArray().apply {
+            operationalFits.forEach { item -> put(JSONObject()
+                .put("participantId", item.participantId).put("roleTemplateId", item.roleTemplateId)
+                .put("score", item.score).put("status", item.status).put("rationale", item.rationale)
+                .put("metricBreakdown", item.metricBreakdown).put("createdAt", item.createdAt)) }
+        }
+        fun compensationJson() = JSONArray().apply {
+            compensation.forEach { item -> put(JSONObject()
+                .put("roleTemplateId", item.roleTemplateId).put("name", item.name)
+                .put("fixedPercent", item.fixedPercent).put("individualVariablePercent", item.individualVariablePercent)
+                .put("teamVariablePercent", item.teamVariablePercent).put("qualityGatePercent", item.qualityGatePercent)
+                .put("safetyGatePercent", item.safetyGatePercent).put("profitSharePercent", item.profitSharePercent)
+                .put("notes", item.notes).put("createdAt", item.createdAt)) }
+        }
+        fun performanceJson() = JSONArray().apply {
+            performance.forEach { item -> put(JSONObject()
+                .put("participantId", item.participantId).put("roleTemplateId", item.roleTemplateId)
+                .put("periodLabel", item.periodLabel).put("kpiScore", item.kpiScore)
+                .put("qualityScore", item.qualityScore).put("safetyScore", item.safetyScore)
+                .put("notes", item.notes).put("recordedAt", item.recordedAt)) }
+        }
+        fun calibrationJson() = JSONArray().apply {
+            calibrations.forEach { item -> put(JSONObject()
+                .put("roleTemplateId", item.roleTemplateId).put("sampleSize", item.sampleSize)
+                .put("correlationSummary", item.correlationSummary).put("recommendation", item.recommendation)
+                .put("calculatedAt", item.calculatedAt)) }
         }
 
-        val resultArray = JSONArray()
-        results.forEach { result ->
-            resultArray.put(
-                JSONObject()
-                    .put("participantId", result.participantId)
-                    .put("type", result.type)
-                    .put("score", result.score)
-                    .put("summary", result.summary)
-                    .put("details", result.details)
-                    .put("completedAt", result.completedAt)
-                    .put("isDemo", result.isDemo)
-            )
-        }
-
-        val packageArray = JSONArray()
-        packages.forEach { item ->
-            packageArray.put(
-                JSONObject()
-                    .put("id", item.id)
-                    .put("name", item.name)
-                    .put("description", item.description)
-                    .put("modules", item.modules)
-                    .put("timeLimitMinutes", item.timeLimitMinutes)
-                    .put("minimumScore", item.minimumScore)
-                    .put("instructions", item.instructions)
-                    .put("active", item.active)
-                    .put("createdBy", item.createdBy)
-                    .put("createdAt", item.createdAt)
-            )
-        }
-
-        val assignmentArray = JSONArray()
-        assignments.forEach { item ->
-            assignmentArray.put(
-                JSONObject()
-                    .put("packageId", item.packageId)
-                    .put("participantId", item.participantId)
-                    .put("assignedBy", item.assignedBy)
-                    .put("status", item.status)
-                    .put("dueAt", item.dueAt)
-                    .put("assignedAt", item.assignedAt)
-                    .put("completedAt", item.completedAt)
-            )
-        }
-
-        audit(
-            actor,
-            role,
-            "EXPORT",
-            "BACKUP",
-            details = "${participants.size} peserta, ${results.size} hasil, ${packages.size} paket"
-        )
+        audit(actor, role, "EXPORT", "BACKUP", details =
+            "${participants.size} peserta, ${results.size} hasil, ${integrityRecords.size} sesi integritas, ${roleTemplates.size} template posisi")
         return JSONObject()
-            .put("schemaVersion", 2)
-            .put("app", "HRD Tools Enterprise")
+            .put("schemaVersion", 3)
+            .put("app", "Sinergi HRD Enterprise")
             .put("developer", "Djawa Dwipa")
             .put("exportedAt", System.currentTimeMillis())
-            .put("participants", participantArray)
-            .put("results", resultArray)
-            .put("packages", packageArray)
-            .put("assignments", assignmentArray)
-            .put("securityNote", "Akun pengguna, hash PIN, konfigurasi biometrik, dan audit log tidak diekspor.")
+            .put("participants", participantsJson())
+            .put("results", resultsJson())
+            .put("packages", packagesJson())
+            .put("assignments", assignmentsJson())
+            .put("integrityRecords", integrityJson())
+            .put("proctoringEvents", proctoringJson())
+            .put("questionTimings", timingJson())
+            .put("roleTemplates", rolesJson())
+            .put("kpiDefinitions", kpisJson())
+            .put("operationalFitResults", fitJson())
+            .put("compensationScenarios", compensationJson())
+            .put("employeePerformance", performanceJson())
+            .put("modelCalibrations", calibrationJson())
+            .put("securityNote", "Akun pengguna, hash PIN, konfigurasi biometrik, sesi login, dan audit log tidak diekspor.")
             .toString(2)
     }
 
     suspend fun restoreBackupJson(json: String, actor: String, role: String) = db.withTransaction {
         require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat melakukan restore." }
-        require(json.length <= 5_000_000) { "File backup melebihi batas 5 MB." }
+        require(json.length <= 20_000_000) { "File backup melebihi batas 20 MB." }
         val root = JSONObject(json)
         val schema = root.optInt("schemaVersion", -1)
-        require(schema in 1..2) { "Versi backup tidak didukung." }
+        require(schema in 1..3) { "Versi backup tidak didukung." }
         val participantJson = root.getJSONArray("participants")
         val resultJson = root.getJSONArray("results")
         val packageJson = root.optJSONArray("packages") ?: JSONArray()
         val assignmentJson = root.optJSONArray("assignments") ?: JSONArray()
+        val integrityJson = root.optJSONArray("integrityRecords") ?: JSONArray()
+        val proctoringJson = root.optJSONArray("proctoringEvents") ?: JSONArray()
+        val timingJson = root.optJSONArray("questionTimings") ?: JSONArray()
+        val roleJson = root.optJSONArray("roleTemplates") ?: JSONArray()
+        val kpiJson = root.optJSONArray("kpiDefinitions") ?: JSONArray()
+        val fitJson = root.optJSONArray("operationalFitResults") ?: JSONArray()
+        val compensationJson = root.optJSONArray("compensationScenarios") ?: JSONArray()
+        val performanceJson = root.optJSONArray("employeePerformance") ?: JSONArray()
+        val calibrationJson = root.optJSONArray("modelCalibrations") ?: JSONArray()
+
         require(participantJson.length() <= 10_000) { "Jumlah peserta terlalu besar." }
         require(resultJson.length() <= 100_000) { "Jumlah hasil terlalu besar." }
-        require(packageJson.length() <= 1_000) { "Jumlah paket terlalu besar." }
-        require(assignmentJson.length() <= 100_000) { "Jumlah assignment terlalu besar." }
+        require(integrityJson.length() <= 100_000) { "Jumlah sesi integritas terlalu besar." }
+        require(proctoringJson.length() <= 1_000_000) { "Jumlah event proctoring terlalu besar." }
+        require(timingJson.length() <= 1_000_000) { "Jumlah time-tracker terlalu besar." }
 
         val oldParticipantIds = mutableListOf<Long>()
         val participants = buildList {
             for (index in 0 until participantJson.length()) {
                 val item = participantJson.getJSONObject(index)
                 oldParticipantIds.add(item.getLong("id"))
-                add(
-                    ParticipantEntity(
-                        code = item.getString("code").take(50),
-                        name = item.getString("name").take(150),
-                        position = item.optString("position").take(150),
-                        department = item.optString("department").take(150),
-                        batch = item.optString("batch").take(100),
-                        email = item.optString("email").take(200),
-                        notes = item.optString("notes").take(2_000),
-                        isDemo = item.optBoolean("isDemo", false),
-                        createdAt = item.optLong("createdAt", System.currentTimeMillis())
-                    )
-                )
+                add(ParticipantEntity(
+                    code = item.getString("code").take(50), name = item.getString("name").take(150),
+                    position = item.optString("position").take(150), department = item.optString("department").take(150),
+                    batch = item.optString("batch").take(100), email = item.optString("email").take(200),
+                    notes = item.optString("notes").take(2_000), isDemo = item.optBoolean("isDemo", false),
+                    createdAt = item.optLong("createdAt", System.currentTimeMillis())
+                ))
             }
         }
 
+        dao.deleteModelCalibrations()
+        dao.deleteEmployeePerformance()
+        dao.deleteCompensationScenarios()
+        dao.deleteOperationalFitResults()
+        dao.deleteKpiDefinitions()
+        dao.deleteRoleTemplates()
+        dao.deleteQuestionTimings()
+        dao.deleteProctoringEvents()
+        dao.deleteIntegrityRecords()
         dao.deleteAssignments()
-        if (schema >= 2) dao.deletePackages()
+        dao.deletePackages()
         dao.deleteAllResults()
         dao.deleteAllParticipants()
 
         val newParticipantIds = dao.insertParticipants(participants)
         val participantIdMap = oldParticipantIds.zip(newParticipantIds).toMap()
 
-        val results = buildList {
+        val restoredResults = buildList {
             for (index in 0 until resultJson.length()) {
                 val item = resultJson.getJSONObject(index)
-                val newParticipantId = participantIdMap[item.getLong("participantId")] ?: continue
-                add(
-                    AssessmentResultEntity(
-                        participantId = newParticipantId,
-                        type = item.getString("type").take(30),
-                        score = item.getDouble("score").coerceIn(0.0, 1000.0),
-                        summary = item.getString("summary").take(500),
-                        details = item.optString("details").take(5_000),
-                        completedAt = item.optLong("completedAt", System.currentTimeMillis()),
-                        isDemo = item.optBoolean("isDemo", false)
-                    )
-                )
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                add(AssessmentResultEntity(
+                    participantId = participantId, type = item.getString("type").take(30),
+                    score = item.getDouble("score").coerceIn(0.0, 1000.0),
+                    summary = item.getString("summary").take(500), details = item.optString("details").take(5_000),
+                    completedAt = item.optLong("completedAt", System.currentTimeMillis()), isDemo = item.optBoolean("isDemo", false)
+                ))
             }
         }
-        dao.insertResults(results)
+        dao.insertResults(restoredResults)
 
         val packageIdMap = mutableMapOf<Long, Long>()
-        if (schema >= 2) {
-            for (index in 0 until packageJson.length()) {
-                val item = packageJson.getJSONObject(index)
-                val oldId = item.getLong("id")
-                val newId = dao.upsertPackage(
-                    AssessmentPackageEntity(
-                        name = item.getString("name").take(150),
-                        description = item.optString("description").take(1_000),
-                        modules = item.getString("modules").take(100),
-                        timeLimitMinutes = item.optInt("timeLimitMinutes", 60).coerceIn(5, 480),
-                        minimumScore = item.optInt("minimumScore", 0).coerceIn(0, 100),
-                        instructions = item.optString("instructions").take(2_000),
-                        active = item.optBoolean("active", true),
-                        createdBy = item.optString("createdBy", actor).take(100),
-                        createdAt = item.optLong("createdAt", System.currentTimeMillis())
-                    )
-                )
-                packageIdMap[oldId] = newId
-            }
+        for (index in 0 until packageJson.length()) {
+            val item = packageJson.getJSONObject(index)
+            val oldId = item.getLong("id")
+            val newId = dao.upsertPackage(AssessmentPackageEntity(
+                name = item.getString("name").take(150), description = item.optString("description").take(1_000),
+                modules = item.getString("modules").take(100), timeLimitMinutes = item.optInt("timeLimitMinutes", 60).coerceIn(5, 480),
+                minimumScore = item.optInt("minimumScore", 0).coerceIn(0, 100), instructions = item.optString("instructions").take(2_000),
+                active = item.optBoolean("active", true), createdBy = item.optString("createdBy", actor).take(100),
+                createdAt = item.optLong("createdAt", System.currentTimeMillis())
+            ))
+            packageIdMap[oldId] = newId
+        }
+        for (index in 0 until assignmentJson.length()) {
+            val item = assignmentJson.getJSONObject(index)
+            val packageId = packageIdMap[item.getLong("packageId")] ?: continue
+            val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+            dao.insertAssignment(PackageAssignmentEntity(
+                packageId = packageId, participantId = participantId, assignedBy = item.optString("assignedBy", actor).take(100),
+                status = item.optString("status", "ASSIGNED").take(30), dueAt = item.optLong("dueAt", 0),
+                assignedAt = item.optLong("assignedAt", System.currentTimeMillis()), completedAt = item.optLong("completedAt", 0)
+            ))
+        }
 
-            for (index in 0 until assignmentJson.length()) {
-                val item = assignmentJson.getJSONObject(index)
-                val packageId = packageIdMap[item.getLong("packageId")] ?: continue
+        val roleIdMap = mutableMapOf<Long, Long>()
+        for (index in 0 until roleJson.length()) {
+            val item = roleJson.getJSONObject(index)
+            val oldId = item.getLong("id")
+            val newId = dao.upsertRoleTemplate(RoleTemplateEntity(
+                name = item.getString("name").take(150), description = item.optString("description").take(2_000),
+                preferredBehavior = item.optString("preferredBehavior").take(500), active = item.optBoolean("active", true),
+                createdAt = item.optLong("createdAt", System.currentTimeMillis())
+            ))
+            roleIdMap[oldId] = newId
+        }
+        for (index in 0 until kpiJson.length()) {
+            val item = kpiJson.getJSONObject(index)
+            val roleId = roleIdMap[item.getLong("roleTemplateId")] ?: continue
+            dao.upsertKpiDefinition(KpiDefinitionEntity(
+                roleTemplateId = roleId, name = item.getString("name").take(150),
+                metricKey = item.getString("metricKey").take(80), weight = item.optInt("weight", 0).coerceIn(0, 100),
+                target = item.optDouble("target", 0.0), direction = item.optString("direction", "HIGHER_BETTER").take(30),
+                description = item.optString("description").take(1_000)
+            ))
+        }
+
+        if (schema >= 3) {
+            for (index in 0 until integrityJson.length()) {
+                val item = integrityJson.getJSONObject(index)
                 val participantId = participantIdMap[item.getLong("participantId")] ?: continue
-                dao.insertAssignment(
-                    PackageAssignmentEntity(
-                        packageId = packageId,
-                        participantId = participantId,
-                        assignedBy = item.optString("assignedBy", actor).take(100),
-                        status = item.optString("status", "ASSIGNED").take(30),
-                        dueAt = item.optLong("dueAt", 0),
-                        assignedAt = item.optLong("assignedAt", System.currentTimeMillis()),
-                        completedAt = item.optLong("completedAt", 0)
-                    )
-                )
+                dao.upsertIntegrity(AssessmentIntegrityEntity(
+                    sessionId = item.getString("sessionId").take(100), participantId = participantId,
+                    assessmentType = item.getString("assessmentType").take(30), startedAt = item.getLong("startedAt"),
+                    deadlineAt = item.getLong("deadlineAt"), startedElapsedMs = item.optLong("startedElapsedMs", 0),
+                    deadlineElapsedMs = item.optLong("deadlineElapsedMs", 0), completedAt = item.optLong("completedAt", 0),
+                    backgroundCount = item.optInt("backgroundCount", 0), totalBackgroundDurationMs = item.optLong("totalBackgroundDurationMs", 0),
+                    violationCount = item.optInt("violationCount", 0), integrityStatus = item.optString("integrityStatus", "COMPLETED").take(40),
+                    autoSubmitReason = item.optString("autoSubmitReason").take(100), strictMode = item.optBoolean("strictMode", true),
+                    randomSeed = item.optLong("randomSeed", 0), currentQuestion = item.optInt("currentQuestion", 0), lastBackgroundAt = 0
+                ))
+            }
+            for (index in 0 until proctoringJson.length()) {
+                val item = proctoringJson.getJSONObject(index)
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                val sessionId = item.getString("sessionId")
+                if (dao.getIntegrity(sessionId) == null) continue
+                dao.insertProctoringEvent(ProctoringEventEntity(
+                    sessionId = sessionId, participantId = participantId, assessmentType = item.getString("assessmentType").take(30),
+                    eventType = item.getString("eventType").take(60), questionIndex = item.optInt("questionIndex", -1),
+                    occurredAt = item.optLong("occurredAt", System.currentTimeMillis()), durationMs = item.optLong("durationMs", 0),
+                    details = item.optString("details").take(2_000)
+                ))
+            }
+            for (index in 0 until timingJson.length()) {
+                val item = timingJson.getJSONObject(index)
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                val sessionId = item.getString("sessionId")
+                if (dao.getIntegrity(sessionId) == null) continue
+                dao.upsertQuestionTiming(QuestionTimingEntity(
+                    sessionId = sessionId, participantId = participantId, assessmentType = item.getString("assessmentType").take(30),
+                    questionIndex = item.getInt("questionIndex"), openedAt = item.getLong("openedAt"),
+                    lastOpenedAt = item.optLong("lastOpenedAt", item.getLong("openedAt")), firstAnsweredAt = item.optLong("firstAnsweredAt", 0),
+                    lastAnsweredAt = item.optLong("lastAnsweredAt", 0), totalDurationMs = item.optLong("totalDurationMs", 0),
+                    answerChanges = item.optInt("answerChanges", 0), backgroundCount = item.optInt("backgroundCount", 0),
+                    answered = item.optBoolean("answered", false)
+                ))
+            }
+            for (index in 0 until fitJson.length()) {
+                val item = fitJson.getJSONObject(index)
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                val roleId = roleIdMap[item.getLong("roleTemplateId")] ?: continue
+                dao.insertOperationalFit(OperationalFitResultEntity(
+                    participantId = participantId, roleTemplateId = roleId, score = item.optInt("score", 0).coerceIn(0, 100),
+                    status = item.optString("status").take(100), rationale = item.optString("rationale").take(5_000),
+                    metricBreakdown = item.optString("metricBreakdown").take(10_000), createdAt = item.optLong("createdAt", System.currentTimeMillis())
+                ))
+            }
+            for (index in 0 until compensationJson.length()) {
+                val item = compensationJson.getJSONObject(index)
+                val roleId = roleIdMap[item.getLong("roleTemplateId")] ?: continue
+                dao.upsertCompensationScenario(CompensationScenarioEntity(
+                    roleTemplateId = roleId, name = item.getString("name").take(150),
+                    fixedPercent = item.optInt("fixedPercent", 0), individualVariablePercent = item.optInt("individualVariablePercent", 0),
+                    teamVariablePercent = item.optInt("teamVariablePercent", 0), qualityGatePercent = item.optInt("qualityGatePercent", 0),
+                    safetyGatePercent = item.optInt("safetyGatePercent", 0), profitSharePercent = item.optInt("profitSharePercent", 0),
+                    notes = item.optString("notes").take(3_000), createdAt = item.optLong("createdAt", System.currentTimeMillis())
+                ))
+            }
+            for (index in 0 until performanceJson.length()) {
+                val item = performanceJson.getJSONObject(index)
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                val roleId = roleIdMap[item.getLong("roleTemplateId")] ?: continue
+                dao.upsertEmployeePerformance(EmployeePerformanceEntity(
+                    participantId = participantId, roleTemplateId = roleId, periodLabel = item.getString("periodLabel").take(100),
+                    kpiScore = item.optInt("kpiScore", 0).coerceIn(0, 100), qualityScore = item.optInt("qualityScore", 0).coerceIn(0, 100),
+                    safetyScore = item.optInt("safetyScore", 0).coerceIn(0, 100), notes = item.optString("notes").take(3_000),
+                    recordedAt = item.optLong("recordedAt", System.currentTimeMillis())
+                ))
+            }
+            for (index in 0 until calibrationJson.length()) {
+                val item = calibrationJson.getJSONObject(index)
+                val roleId = roleIdMap[item.getLong("roleTemplateId")] ?: continue
+                dao.insertModelCalibration(ModelCalibrationEntity(
+                    roleTemplateId = roleId, sampleSize = item.optInt("sampleSize", 0),
+                    correlationSummary = item.optString("correlationSummary").take(5_000),
+                    recommendation = item.optString("recommendation").take(5_000),
+                    calculatedAt = item.optLong("calculatedAt", System.currentTimeMillis())
+                ))
             }
         }
 
-        audit(
-            actor,
-            role,
-            "RESTORE",
-            "BACKUP",
-            details = "${participants.size} peserta, ${results.size} hasil, ${packageIdMap.size} paket"
+        audit(actor, role, "RESTORE", "BACKUP", details =
+            "${participants.size} peserta, ${restoredResults.size} hasil, ${integrityJson.length()} sesi integritas, ${roleIdMap.size} template posisi")
+    }
+
+
+    suspend fun startAssessmentSession(
+        participantId: Long,
+        assessmentType: String,
+        durationSeconds: Int,
+        strictMode: Boolean,
+        preferredSessionId: String = ""
+    ): AssessmentIntegrityEntity = db.withTransaction {
+        if (preferredSessionId.isNotBlank()) {
+            val existing = dao.getIntegrity(preferredSessionId)
+            if (existing != null && existing.completedAt == 0L) return@withTransaction existing
+        }
+        val now = System.currentTimeMillis()
+        val elapsed = SystemClock.elapsedRealtime()
+        val session = AssessmentIntegrityEntity(
+            sessionId = UUID.randomUUID().toString(),
+            participantId = participantId,
+            assessmentType = assessmentType,
+            startedAt = now,
+            deadlineAt = now + durationSeconds.coerceAtLeast(30) * 1_000L,
+            startedElapsedMs = elapsed,
+            deadlineElapsedMs = elapsed + durationSeconds.coerceAtLeast(30) * 1_000L,
+            strictMode = strictMode,
+            randomSeed = System.nanoTime()
         )
+        dao.upsertIntegrity(session)
+        dao.insertProctoringEvent(
+            ProctoringEventEntity(
+                sessionId = session.sessionId,
+                participantId = participantId,
+                assessmentType = assessmentType,
+                eventType = "SESSION_STARTED",
+                details = "strictMode=$strictMode;durationSeconds=$durationSeconds"
+            )
+        )
+        audit(actor = "Assessment Engine", role = "SYSTEM", action = "START", type = "ASSESSMENT_SESSION", id = session.sessionId, details = "$assessmentType participant=$participantId")
+        session
+    }
+
+    suspend fun getIntegrity(sessionId: String): AssessmentIntegrityEntity? = dao.getIntegrity(sessionId)
+
+    suspend fun recordQuestionOpened(sessionId: String, questionIndex: Int) = db.withTransaction {
+        val session = dao.getIntegrity(sessionId) ?: return@withTransaction
+        val now = System.currentTimeMillis()
+        val existing = dao.getQuestionTiming(sessionId, questionIndex)
+        dao.upsertQuestionTiming(
+            existing?.copy(lastOpenedAt = now) ?: QuestionTimingEntity(
+                sessionId = sessionId,
+                participantId = session.participantId,
+                assessmentType = session.assessmentType,
+                questionIndex = questionIndex,
+                openedAt = now,
+                lastOpenedAt = now
+            )
+        )
+        dao.upsertIntegrity(session.copy(currentQuestion = questionIndex))
+    }
+
+    suspend fun recordQuestionClosed(sessionId: String, questionIndex: Int) = db.withTransaction {
+        val item = dao.getQuestionTiming(sessionId, questionIndex) ?: return@withTransaction
+        if (item.lastOpenedAt <= 0L) return@withTransaction
+        val now = System.currentTimeMillis()
+        val duration = (now - item.lastOpenedAt).coerceAtLeast(0L)
+        dao.upsertQuestionTiming(item.copy(totalDurationMs = item.totalDurationMs + duration, lastOpenedAt = 0L))
+    }
+
+    suspend fun recordQuestionAnswered(sessionId: String, questionIndex: Int) = db.withTransaction {
+        val session = dao.getIntegrity(sessionId) ?: return@withTransaction
+        val now = System.currentTimeMillis()
+        val existing = dao.getQuestionTiming(sessionId, questionIndex)
+        val base = existing ?: QuestionTimingEntity(
+            sessionId = sessionId,
+            participantId = session.participantId,
+            assessmentType = session.assessmentType,
+            questionIndex = questionIndex,
+            openedAt = now,
+            lastOpenedAt = now
+        )
+        dao.upsertQuestionTiming(
+            base.copy(
+                firstAnsweredAt = if (base.firstAnsweredAt == 0L) now else base.firstAnsweredAt,
+                lastAnsweredAt = now,
+                answerChanges = if (base.answered) base.answerChanges + 1 else base.answerChanges,
+                answered = true
+            )
+        )
+    }
+
+    suspend fun recordBackgroundStart(sessionId: String, questionIndex: Int) = db.withTransaction {
+        val session = dao.getIntegrity(sessionId) ?: return@withTransaction
+        if (session.completedAt > 0L || session.lastBackgroundAt > 0L) return@withTransaction
+        val now = System.currentTimeMillis()
+        dao.upsertIntegrity(session.copy(lastBackgroundAt = now, currentQuestion = questionIndex))
+        val timing = dao.getQuestionTiming(sessionId, questionIndex)
+        if (timing != null) dao.upsertQuestionTiming(timing.copy(backgroundCount = timing.backgroundCount + 1))
+        dao.insertProctoringEvent(
+            ProctoringEventEntity(
+                sessionId = sessionId,
+                participantId = session.participantId,
+                assessmentType = session.assessmentType,
+                eventType = "APP_BACKGROUND",
+                questionIndex = questionIndex,
+                occurredAt = now,
+                details = "Aplikasi meninggalkan foreground"
+            )
+        )
+    }
+
+    suspend fun recordBackgroundReturn(
+        sessionId: String,
+        questionIndex: Int,
+        penaltySeconds: Int,
+        maxViolations: Int
+    ): AssessmentIntegrityEntity? = db.withTransaction {
+        val session = dao.getIntegrity(sessionId) ?: return@withTransaction null
+        if (session.completedAt > 0L || session.lastBackgroundAt <= 0L) return@withTransaction session
+        val now = System.currentTimeMillis()
+        val duration = (now - session.lastBackgroundAt).coerceAtLeast(0L)
+        val violations = session.violationCount + 1
+        val penaltyMs = penaltySeconds.coerceAtLeast(0) * 1_000L
+        val updated = session.copy(
+            backgroundCount = session.backgroundCount + 1,
+            totalBackgroundDurationMs = session.totalBackgroundDurationMs + duration,
+            violationCount = violations,
+            deadlineAt = (session.deadlineAt - penaltyMs).coerceAtLeast(now),
+            deadlineElapsedMs = (session.deadlineElapsedMs - penaltyMs).coerceAtLeast(SystemClock.elapsedRealtime()),
+            integrityStatus = if (violations >= maxViolations.coerceAtLeast(1)) "INVALID" else "REVIEW",
+            currentQuestion = questionIndex,
+            lastBackgroundAt = 0L
+        )
+        dao.upsertIntegrity(updated)
+        dao.insertProctoringEvent(
+            ProctoringEventEntity(
+                sessionId = sessionId,
+                participantId = session.participantId,
+                assessmentType = session.assessmentType,
+                eventType = "APP_RETURNED",
+                questionIndex = questionIndex,
+                occurredAt = now,
+                durationMs = duration,
+                details = "violation=$violations;penaltySeconds=$penaltySeconds"
+            )
+        )
+        updated
+    }
+
+    suspend fun recordBlockedAction(
+        sessionId: String,
+        questionIndex: Int,
+        action: String,
+        countAsViolation: Boolean,
+        maxViolations: Int
+    ): AssessmentIntegrityEntity? = db.withTransaction {
+        val session = dao.getIntegrity(sessionId) ?: return@withTransaction null
+        if (session.completedAt > 0L) return@withTransaction session
+        val violations = session.violationCount + if (countAsViolation) 1 else 0
+        val updated = session.copy(
+            violationCount = violations,
+            integrityStatus = IntegrityPolicy.status(violations, maxViolations, completed = false)
+        )
+        dao.upsertIntegrity(updated)
+        dao.insertProctoringEvent(
+            ProctoringEventEntity(
+                sessionId = sessionId,
+                participantId = session.participantId,
+                assessmentType = session.assessmentType,
+                eventType = action,
+                questionIndex = questionIndex,
+                details = "Tindakan diblokir oleh mode ujian"
+            )
+        )
+        updated
+    }
+
+    suspend fun completeAssessmentSession(
+        sessionId: String,
+        reason: String,
+        maxViolations: Int
+    ): AssessmentIntegrityEntity? = db.withTransaction {
+        val session = dao.getIntegrity(sessionId) ?: return@withTransaction null
+        if (session.completedAt > 0L) return@withTransaction session
+        val status = IntegrityPolicy.status(session.violationCount, maxViolations, completed = true)
+        val completed = session.copy(
+            completedAt = System.currentTimeMillis(),
+            integrityStatus = status,
+            autoSubmitReason = reason,
+            lastBackgroundAt = 0L
+        )
+        dao.upsertIntegrity(completed)
+        dao.insertProctoringEvent(
+            ProctoringEventEntity(
+                sessionId = sessionId,
+                participantId = session.participantId,
+                assessmentType = session.assessmentType,
+                eventType = "SESSION_COMPLETED",
+                questionIndex = session.currentQuestion,
+                details = "reason=$reason;status=$status;violations=${session.violationCount}"
+            )
+        )
+        audit("Assessment Engine", "SYSTEM", "COMPLETE", "ASSESSMENT_SESSION", sessionId, "status=$status;reason=$reason")
+        completed
+    }
+
+    suspend fun ensureDefaultOperationalTemplates() = db.withTransaction {
+        if (dao.roleTemplateCount() > 0) return@withTransaction
+        data class Seed(val role: RoleTemplateEntity, val kpis: List<KpiDefinitionEntity>, val comp: CompensationScenarioEntity)
+        val seeds = listOf(
+            Triple(
+                RoleTemplateEntity(name = "Sales & Business Development", description = "Peran target, relasi, negosiasi, dan disiplin pipeline.", preferredBehavior = "D/I"),
+                listOf(
+                    Triple("Orientasi hasil", "DISC_D", 15), Triple("Komunikasi persuasif", "DISC_I", 20),
+                    Triple("Penalaran", "IQ", 25), Triple("Kecepatan administrasi", "TYPING", 10), Triple("Akurasi pelaporan", "ACCURACY", 30)
+                ),
+                intArrayOf(60, 25, 5, 5, 0, 5)
+            ),
+            Triple(
+                RoleTemplateEntity(name = "Administrasi & Data Entry", description = "Peran yang menuntut ketelitian, konsistensi, dan produktivitas dokumen.", preferredBehavior = "C/S"),
+                listOf(
+                    Triple("Ketelitian prosedur", "DISC_C", 15), Triple("Konsistensi kerja", "DISC_S", 10),
+                    Triple("Penalaran", "IQ", 20), Triple("Kecepatan mengetik", "TYPING", 25), Triple("Akurasi input", "ACCURACY", 30)
+                ),
+                intArrayOf(80, 5, 5, 7, 0, 3)
+            ),
+            Triple(
+                RoleTemplateEntity(name = "Warehouse & Logistics", description = "Peran operasi yang menuntut akurasi, disiplin, keselamatan, dan throughput.", preferredBehavior = "C/S/D"),
+                listOf(
+                    Triple("Kepatuhan standar", "DISC_C", 20), Triple("Stabilitas eksekusi", "DISC_S", 15),
+                    Triple("Kecepatan keputusan", "DISC_D", 10), Triple("Penalaran", "IQ", 35), Triple("Akurasi", "ACCURACY", 20)
+                ),
+                intArrayOf(75, 5, 10, 5, 5, 0)
+            ),
+            Triple(
+                RoleTemplateEntity(name = "Customer Service", description = "Peran layanan yang menyeimbangkan empati, resolusi, dan ketepatan pencatatan.", preferredBehavior = "I/S/C"),
+                listOf(
+                    Triple("Komunikasi", "DISC_I", 20), Triple("Kesabaran", "DISC_S", 15),
+                    Triple("Ketelitian", "DISC_C", 15), Triple("Penalaran", "IQ", 20), Triple("Akurasi dokumentasi", "ACCURACY", 30)
+                ),
+                intArrayOf(75, 5, 10, 7, 0, 3)
+            ),
+            Triple(
+                RoleTemplateEntity(name = "Supervisor Operasional", description = "Peran kepemimpinan lini dengan fokus target, kualitas, disiplin, dan tindak lanjut.", preferredBehavior = "D/C/S"),
+                listOf(
+                    Triple("Ketegasan", "DISC_D", 20), Triple("Pengendalian mutu", "DISC_C", 20),
+                    Triple("Stabilitas tim", "DISC_S", 10), Triple("Penalaran", "IQ", 40), Triple("Akurasi", "ACCURACY", 10)
+                ),
+                intArrayOf(70, 10, 10, 5, 5, 0)
+            )
+        )
+        seeds.forEach { (role, metrics, comp) ->
+            val roleId = dao.upsertRoleTemplate(role)
+            metrics.forEach { (name, key, weight) ->
+                dao.upsertKpiDefinition(KpiDefinitionEntity(roleTemplateId = roleId, name = name, metricKey = key, weight = weight, description = "Bobot dapat disesuaikan oleh Admin."))
+            }
+            dao.upsertCompensationScenario(
+                CompensationScenarioEntity(
+                    roleTemplateId = roleId,
+                    name = "Skema Awal ${role.name}",
+                    fixedPercent = comp[0], individualVariablePercent = comp[1], teamVariablePercent = comp[2],
+                    qualityGatePercent = comp[3], safetyGatePercent = comp[4], profitSharePercent = comp[5],
+                    notes = "Skenario desain organisasi. Validasi dengan kebijakan perusahaan, hukum ketenagakerjaan, margin, dan kendali nyata pemegang jabatan."
+                )
+            )
+        }
+        audit("System", "SYSTEM", "SEED", "OPERATIONAL_TEMPLATES", details = "5 template peran dibuat")
+    }
+
+    suspend fun upsertRoleTemplate(item: RoleTemplateEntity, actor: String, role: String): Long {
+        require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat mengubah template posisi." }
+        require(item.name.isNotBlank()) { "Nama posisi wajib diisi." }
+        val id = dao.upsertRoleTemplate(item.copy(name = item.name.trim().take(150), description = item.description.trim().take(1_500)))
+        audit(actor, role, if (item.id == 0L) "CREATE" else "UPDATE", "ROLE_TEMPLATE", (if (item.id == 0L) id else item.id).toString(), item.name)
+        return id
+    }
+
+    suspend fun upsertKpi(item: KpiDefinitionEntity, actor: String, role: String): Long {
+        require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat mengubah bobot KPI." }
+        val id = dao.upsertKpiDefinition(item.copy(weight = item.weight.coerceIn(0, 100), name = item.name.trim().take(150)))
+        audit(actor, role, "UPDATE", "KPI_DEFINITION", id.toString(), "${item.name}=${item.weight}%")
+        return id
+    }
+
+    suspend fun calculateOperationalFit(participantId: Long, roleTemplateId: Long, actor: String, role: String): OperationalFitResultEntity {
+        val participant = dao.getParticipant(participantId) ?: error("Peserta tidak ditemukan.")
+        val roleTemplate = dao.getRoleTemplate(roleTemplateId) ?: error("Template posisi tidak ditemukan.")
+        val kpis = dao.getKpisForRole(roleTemplateId)
+        require(kpis.isNotEmpty()) { "Template posisi belum memiliki bobot metrik." }
+        val latest = dao.getResultsForParticipant(participantId).groupBy { it.type }.mapValues { it.value.maxByOrNull(AssessmentResultEntity::completedAt) }
+        val iq = latest["IQ"]?.score?.coerceIn(0.0, 100.0)
+        val typingWpm = latest["TYPING"]?.score?.coerceAtLeast(0.0)
+        val typingScore = typingWpm?.let { (it / 70.0 * 100.0).coerceIn(0.0, 100.0) }
+        val accuracy = latest["TYPING"]?.details?.let { Regex("Akurasi\\s+(\\d{1,3})", RegexOption.IGNORE_CASE).find(it)?.groupValues?.getOrNull(1)?.toDoubleOrNull() }
+        val disc = latest["DISC"]?.summary.orEmpty().uppercase()
+        val mbti = latest["MBTI"]?.summary.orEmpty().uppercase()
+        fun behavior(letter: String): Double? = if (disc.isBlank()) null else if (disc.contains(letter)) 90.0 else 45.0
+        fun metric(key: String): Double? = when (key) {
+            "IQ" -> iq
+            "TYPING" -> typingScore
+            "ACCURACY" -> accuracy
+            "DISC_D" -> behavior("D")
+            "DISC_I" -> behavior("I")
+            "DISC_S" -> behavior("S")
+            "DISC_C" -> behavior("C")
+            else -> null
+        }
+        var weighted = 0.0
+        var usedWeight = 0
+        val breakdown = mutableListOf<String>()
+        kpis.forEach { kpi ->
+            val score = metric(kpi.metricKey)
+            if (score != null) {
+                weighted += score * kpi.weight
+                usedWeight += kpi.weight
+                breakdown += "${kpi.name}=${score.roundToInt()} (bobot ${kpi.weight}%)"
+            } else {
+                breakdown += "${kpi.name}=belum tersedia"
+            }
+        }
+        val finalScore = if (usedWeight == 0) 0 else (weighted / usedWeight).roundToInt().coerceIn(0, 100)
+        val status = when {
+            usedWeight < 60 -> "DATA BELUM LENGKAP"
+            finalScore >= 80 -> "KESELARASAN KUAT"
+            finalScore >= 65 -> "KESELARASAN CUKUP"
+            else -> "PERLU VALIDASI LANJUTAN"
+        }
+        val rationale = buildString {
+            append("Indikator untuk ${roleTemplate.name}. ")
+            append("DiSC: ${disc.ifBlank { "belum tersedia" }}; MBTI: ${mbti.ifBlank { "belum tersedia" }}. ")
+            append("Kepribadian digunakan sebagai konteks komunikasi, bukan auto-reject. ")
+            append("Validasi melalui wawancara, simulasi kerja, referensi, dan KPI aktual setelah onboarding.")
+        }
+        val result = OperationalFitResultEntity(
+            participantId = participantId,
+            roleTemplateId = roleTemplateId,
+            score = finalScore,
+            status = status,
+            rationale = rationale,
+            metricBreakdown = breakdown.joinToString("; ")
+        )
+        dao.insertOperationalFit(result)
+        audit(actor, role, "CALCULATE", "OPERATIONAL_FIT", participantId.toString(), "${participant.name} -> ${roleTemplate.name}: $finalScore")
+        return result
+    }
+
+    suspend fun saveCompensationScenario(item: CompensationScenarioEntity, actor: String, role: String): Long {
+        require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat menyimpan skenario kompensasi." }
+        require(item.totalPercent() == 100) { "Total komponen kompensasi harus 100%." }
+        val id = dao.upsertCompensationScenario(item)
+        audit(actor, role, "UPSERT", "COMPENSATION_SCENARIO", id.toString(), "${item.name}; total=100%")
+        return id
+    }
+
+    suspend fun saveEmployeePerformance(item: EmployeePerformanceEntity, actor: String, role: String): Long {
+        require(role != UserRole.VIEWER.name) { "Viewer tidak dapat memasukkan KPI aktual." }
+        val id = dao.upsertEmployeePerformance(item.copy(kpiScore = item.kpiScore.coerceIn(0, 100), qualityScore = item.qualityScore.coerceIn(0, 100), safetyScore = item.safetyScore.coerceIn(0, 100)))
+        audit(actor, role, "UPSERT", "EMPLOYEE_PERFORMANCE", id.toString(), "period=${item.periodLabel};kpi=${item.kpiScore}")
+        return id
+    }
+
+    suspend fun calibrateRole(roleTemplateId: Long, actor: String, role: String): ModelCalibrationEntity {
+        require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat menjalankan kalibrasi." }
+        val performance = dao.getPerformanceForRole(roleTemplateId)
+        val fits = dao.getOperationalFitForRole(roleTemplateId).groupBy { it.participantId }.mapValues { it.value.maxByOrNull(OperationalFitResultEntity::createdAt) }
+        val pairs = performance.mapNotNull { perf ->
+            val fit = fits[perf.participantId] ?: return@mapNotNull null
+            fit.score.toDouble() to ((perf.kpiScore + perf.qualityScore + perf.safetyScore) / 3.0)
+        }
+        val result = if (pairs.size < 5) {
+            ModelCalibrationEntity(
+                roleTemplateId = roleTemplateId,
+                sampleSize = pairs.size,
+                correlationSummary = "Belum dihitung",
+                recommendation = "Minimal 5 pasangan data asesmen dan KPI aktual diperlukan. Jangan menyimpulkan korelasi dari sampel kecil."
+            )
+        } else {
+            val xs = pairs.map { it.first }; val ys = pairs.map { it.second }
+            val mx = xs.average(); val my = ys.average()
+            val numerator = pairs.sumOf { (x, y) -> (x - mx) * (y - my) }
+            val denom = sqrt(xs.sumOf { (it - mx) * (it - mx) } * ys.sumOf { (it - my) * (it - my) })
+            val r = if (denom == 0.0) 0.0 else numerator / denom
+            ModelCalibrationEntity(
+                roleTemplateId = roleTemplateId,
+                sampleSize = pairs.size,
+                correlationSummary = "Korelasi internal r=${"%.2f".format(r)}",
+                recommendation = when {
+                    r >= 0.6 -> "Hubungan awal terlihat kuat. Tetap audit bias, konsistensi KPI, dan validasi lintas periode."
+                    r >= 0.3 -> "Hubungan awal moderat. Tinjau ulang bobot dan tambah sampel."
+                    else -> "Hubungan awal lemah. Jangan gunakan skor sebagai prediktor; revisi definisi KPI dan bobot."
+                }
+            )
+        }
+        dao.insertModelCalibration(result)
+        audit(actor, role, "CALIBRATE", "OPERATIONAL_MODEL", roleTemplateId.toString(), "sample=${pairs.size};${result.correlationSummary}")
+        return result
     }
 
 }

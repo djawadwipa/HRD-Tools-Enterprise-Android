@@ -1,14 +1,24 @@
-# Build Validation — HRD Tools Enterprise v2.0
+# Build Validation — Sinergi HRD Enterprise v2.1
 
-## Pemeriksaan yang berhasil dijalankan
+## Lulus pada lingkungan lokal
 
-- Pemeriksaan sintaks seluruh file Kotlin dengan compiler parser: tidak ditemukan error `expecting`, unexpected token, atau redeclaration.
-- Kompilasi JVM untuk `SecurityHasher`, `CsvParticipants`, question bank, dan scoring engine berhasil.
-- Uji runtime PBKDF2 dan parser CSV quoted field berhasil.
-- Seluruh XML resource dan AndroidManifest divalidasi sebagai XML yang well-formed.
-- Seluruh logo PNG terdeteksi valid: horizontal 1800×480 dan square 1024×1024.
-- Pemeriksaan ZIP dilakukan dengan `unzip -t`.
+- XML Android: valid.
+- YAML GitHub Actions: valid.
+- Aset PNG: valid.
+- Migrasi Room 2 → 3: 27 perintah SQL berhasil dijalankan pada SQLite uji.
+- Smoke test JVM: MBTI, DiSC, IQ, Typing, IntegrityPolicy, dan PBKDF2 PIN lulus.
+- Pemeriksaan parser Kotlin: tidak ditemukan kesalahan sintaks seperti `unexpected tokens`, `unclosed`, atau `redeclaration`.
+- Tidak ditemukan stack web terlarang pada source aplikasi.
 
-## Batasan lingkungan
+## Build APK penuh
 
-Build Gradle/Android penuh tidak dapat dijalankan di lingkungan ini karena Android SDK tidak tersedia dan akses unduhan Gradle diblokir. Workflow `.github/workflows/android-debug-apk.yml` disiapkan sebagai validasi final pada GitHub Actions.
+`./gradlew --version` telah dicoba, tetapi lingkungan audit tidak dapat mengunduh Gradle 8.9 karena `services.gradle.org` tidak dapat diakses. Karena itu, saya tidak menyatakan bahwa APK telah dibuild secara lokal.
+
+Workflow `.github/workflows/android-debug-apk.yml` akan menjalankan:
+
+1. `testDebugUnitTest`
+2. `lintDebug`
+3. `assembleDebug`
+4. upload `app-debug.apk`
+
+Nama artifact: `Sinergi-HRD-Enterprise-v2.1-Debug-APK`.

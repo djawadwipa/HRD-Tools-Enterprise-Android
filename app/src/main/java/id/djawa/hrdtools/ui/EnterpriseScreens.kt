@@ -21,17 +21,59 @@ import java.text.SimpleDateFormat
 import java.util.*
 
 @Composable
-fun EnterpriseHubScreen(vm: HrdViewModel, onBack: () -> Unit, onUsers: () -> Unit, onPackages: () -> Unit, onCompare: () -> Unit, onAudit: () -> Unit, onSecurity: () -> Unit) {
+fun EnterpriseHubScreen(
+    vm: HrdViewModel,
+    onBack: () -> Unit,
+    onUsers: () -> Unit,
+    onPackages: () -> Unit,
+    onCompare: () -> Unit,
+    onAudit: () -> Unit,
+    onSecurity: () -> Unit,
+    onIntegrity: () -> Unit,
+    onOperational: () -> Unit,
+    onCompensation: () -> Unit,
+    onCalibration: () -> Unit
+) {
     val user by vm.currentUser.collectAsStateWithLifecycle()
-    Scaffold(topBar = { TopAppBar(title = { Text("Enterprise Center") }, navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, null) } }) }) { padding ->
-        LazyColumn(Modifier.fillMaxSize().padding(padding), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text("Sinergi HRD Enterprise") },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Rounded.ArrowBack, null) } }
+            )
+        }
+    ) { padding ->
+        LazyColumn(
+            Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             item { BrandHeader(compact = true) }
-            item { Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) { Text("Sesi aktif", fontWeight = FontWeight.Bold); Text("${user?.displayName ?: "-"} • ${user?.role ?: "-"}") } } }
-            if (user?.role == UserRole.ADMIN.name) item { EnterpriseMenu("Manajemen Pengguna", "Akun lokal, peran, dan status akses", Icons.Rounded.AdminPanelSettings, onUsers) }
-            if (user?.role != UserRole.VIEWER.name) item { EnterpriseMenu("Paket Asesmen", "Susun modul, waktu, nilai minimum, dan instruksi", Icons.Rounded.Inventory2, onPackages) }
+            item {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text("Sesi aktif", fontWeight = FontWeight.Bold)
+                        Text("${user?.displayName ?: "-"} • ${user?.role ?: "-"}")
+                    }
+                }
+            }
+            if (user?.role == UserRole.ADMIN.name) {
+                item { EnterpriseMenu("Manajemen Pengguna", "Akun lokal, peran, dan status akses", Icons.Rounded.AdminPanelSettings, onUsers) }
+            }
+            if (user?.role != UserRole.VIEWER.name) {
+                item { EnterpriseMenu("Paket Asesmen", "Susun modul, waktu, nilai minimum, dan instruksi", Icons.Rounded.Inventory2, onPackages) }
+            }
+            item { EnterpriseMenu("Integritas & Proctoring", "Pindah aplikasi, pelanggaran, dan status sesi", Icons.Rounded.VerifiedUser, onIntegrity) }
+            item { EnterpriseMenu("Operational Fit Insight", "Pemetaan profil, kemampuan, KPI, dan template posisi", Icons.Rounded.Analytics, onOperational) }
+            if (user?.role == UserRole.ADMIN.name) {
+                item { EnterpriseMenu("Komisi & Profit-Sharing", "Desain komponen tetap, variabel, quality, safety, dan laba", Icons.Rounded.Payments, onCompensation) }
+                item { EnterpriseMenu("Kalibrasi KPI Aktual", "Bandingkan asesmen awal dengan performa setelah onboarding", Icons.Rounded.Science, onCalibration) }
+            }
             item { EnterpriseMenu("Perbandingan Peserta", "Bandingkan hingga lima profil dan skor", Icons.Rounded.CompareArrows, onCompare) }
-            if (user?.role == UserRole.ADMIN.name) item { EnterpriseMenu("Audit Trail", "Jejak login, perubahan data, ekspor, dan restore", Icons.Rounded.History, onAudit) }
-            item { EnterpriseMenu("Security Center", "PIN, biometrik, auto-lock, dan branding perusahaan", Icons.Rounded.Security, onSecurity) }
+            if (user?.role == UserRole.ADMIN.name) {
+                item { EnterpriseMenu("Audit Trail", "Jejak login, perubahan data, ekspor, dan restore", Icons.Rounded.History, onAudit) }
+            }
+            item { EnterpriseMenu("Security Center", "PIN, fingerprint/face unlock, auto-lock, dan kebijakan ujian", Icons.Rounded.Security, onSecurity) }
         }
     }
 }
