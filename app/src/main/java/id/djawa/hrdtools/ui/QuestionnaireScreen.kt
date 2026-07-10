@@ -417,3 +417,60 @@ fun QuestionnaireScreen(
         )
     }
 }
+
+@Composable
+private fun ResultScreen(
+    label: String,
+    title: String,
+    details: String,
+    bars: Map<String, Int>,
+    onBack: () -> Unit
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(22.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        item {
+            Text(
+                text = "Hasil $label",
+                style = MaterialTheme.typography.titleMedium
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = title,
+                style = MaterialTheme.typography.displaySmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Text(text = details)
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            ScoreBars(bars = bars)
+
+            Spacer(modifier = Modifier.height(28.dp))
+
+            Card {
+                Text(
+                    text = "Disclaimer: hasil bersifat indikatif, bukan diagnosis psikologis, dan tidak boleh menjadi satu-satunya dasar keputusan kerja.",
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(20.dp))
+
+            Button(
+                onClick = onBack,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(text = "Simpan & Kembali")
+            }
+        }
+    }
+}
