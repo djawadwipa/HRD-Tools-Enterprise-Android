@@ -1,0 +1,27 @@
+package id.djawa.hrdtools.data
+
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(
+    tableName = "assessment_results",
+    foreignKeys = [ForeignKey(
+        entity = ParticipantEntity::class,
+        parentColumns = ["id"],
+        childColumns = ["participantId"],
+        onDelete = ForeignKey.CASCADE
+    )],
+    indices = [Index("participantId"), Index("type")]
+)
+data class AssessmentResultEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val participantId: Long,
+    val type: String,
+    val score: Double,
+    val summary: String,
+    val details: String,
+    val completedAt: Long = System.currentTimeMillis(),
+    val isDemo: Boolean = false
+)

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">HRD Tools Enterprise</string>
+    <string name="tagline">Assess People. Discover Potential.</string>
+    <string name="developer_name">Djawa Dwipa</string>
+    <string name="developer_email">fanyagung@gmail.com</string>
+    <string name="developer_label">Developed by Djawa Dwipa</string>
+    <string name="contact_developer">Contact Developer</string>
+    <string name="enterprise_label">Enterprise Talent Assessment</string>
+</resources>
