@@ -1,0 +1,52 @@
+[
+  {
+    "Kategori": "Kuat",
+    "Narasi Otomatis": "Peserta menunjukkan akurasi penalaran yang kuat pada sebagian besar tugas dalam instrumen ini. Verifikasi tetap diperlukan untuk memastikan kemampuan tersebut diterapkan secara konsisten pada konteks pekerjaan.",
+    "Tindak Lanjut": "Verifikasi dengan work sample atau wawancara bukti untuk jabatan sasaran."
+  },
+  {
+    "Kategori": "Memadai",
+    "Narasi Otomatis": "Peserta menunjukkan dasar penalaran yang memadai untuk persoalan kerja umum. Wawancara dan work sample disarankan untuk menilai penerapan pada tuntutan jabatan.",
+    "Tindak Lanjut": "Periksa variasi per dimensi dan relevansinya terhadap pekerjaan."
+  },
+  {
+    "Kategori": "Berkembang",
+    "Narasi Otomatis": "Peserta menunjukkan sebagian dasar penalaran, namun akurasi belum stabil pada seluruh tipe tugas. Hasil perlu ditindaklanjuti dengan klarifikasi kondisi tes dan tugas praktis yang relevan.",
+    "Tindak Lanjut": "Klarifikasi kondisi tes dan lakukan tugas praktis yang relevan."
+  },
+  {
+    "Kategori": "Perlu Verifikasi Lebih Lanjut",
+    "Narasi Otomatis": "Hasil saat ini belum memberikan bukti yang cukup untuk menarik kesimpulan kerja. Periksa pemahaman instruksi, bahasa, kondisi fisik, kecemasan tes, atau gangguan administrasi.",
+    "Tindak Lanjut": "Periksa administrasi, bahasa, kondisi peserta, dan metode alternatif."
+  },
+  {
+    "Kategori": "Dimensi",
+    "Narasi Otomatis": "Indikator Kekuatan",
+    "Tindak Lanjut": "Kontribusi"
+  },
+  {
+    "Kategori": "Pemahaman Pola",
+    "Narasi Otomatis": "Cepat mengenali urutan dan aturan perubahan",
+    "Tindak Lanjut": "Membantu identifikasi tren, anomali, dan perbaikan proses."
+  },
+  {
+    "Kategori": "Logika dan Kesimpulan",
+    "Narasi Otomatis": "Membedakan kesimpulan pasti dari asumsi",
+    "Tindak Lanjut": "Mendukung keputusan hati-hati dan evaluasi sebab-akibat."
+  },
+  {
+    "Kategori": "Pengolahan Informasi",
+    "Narasi Otomatis": "Akurat membaca angka, aturan, dan perbandingan",
+    "Tindak Lanjut": "Mendukung ketelitian laporan, administrasi, dan kontrol data."
+  },
+  {
+    "Kategori": "Pemecahan Masalah",
+    "Narasi Otomatis": "Memilih tindakan yang sesuai tujuan dan kendala",
+    "Tindak Lanjut": "Mendukung prioritas, mitigasi risiko, dan efisiensi."
+  },
+  {
+    "Kategori": "Konsistensi Penalaran",
+    "Narasi Otomatis": "Stabil menerapkan prinsip yang sama",
+    "Tindak Lanjut": "Mendukung kepatuhan prosedur dan keputusan yang dapat dipertanggungjawabkan."
+  }
+]

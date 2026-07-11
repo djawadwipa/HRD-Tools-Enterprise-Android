@@ -1,123 +1,73 @@
-# Sinergi HRD Enterprise v2.1 — Android Native
+# Sinergi HRD Enterprise v3.0
 
-**Pengembangan Potensi & Pemberdayaan Manusia**
+**Custom Assessment Engine — Android Native**
 
-Sinergi HRD Enterprise adalah aplikasi Android native untuk asesmen awal SDM, pengelolaan peserta, proctoring, analitik keselarasan operasional, desain skenario kompensasi, dan kalibrasi dengan KPI aktual.
+Sinergi HRD Enterprise v3.0 mengganti empat instrumen aktif lama dengan empat instrumen milik Sinergi HRD:
 
-> Aplikasi ini bukan diagnosis psikologis dan tidak boleh menjadi satu-satunya dasar penerimaan, penolakan, promosi, pemberhentian, atau penentuan upah.
+1. **16 Tipe Preferensi Kerja** — `SHRD-M1-WP16`
+2. **4 Gaya Perilaku Kerja** — `SHRD-M2-WBS4`
+3. **Tes Penalaran Kognitif Nonklinis** — `SHRD-M3-RC40`
+4. **Tes Kecepatan dan Akurasi Kerja** — `SHRD-M4-SAW`
 
-## Developer
+Project tetap merupakan aplikasi Android native murni: Kotlin, Jetpack Compose, Material 3, Room Database, DataStore, Android BiometricPrompt, dan GitHub Actions. Tidak menggunakan WebView, PWA, React, Vite, Capacitor, Cordova, atau wrapper browser.
 
-- **Nick Name:** Djawa Dwipa
-- **Email:** fanyagung@gmail.com
+## Prinsip sumber instrumen
 
-## Teknologi
+- DOCX adalah sumber resmi tujuan, petunjuk, pertanyaan, interpretasi, wawancara, rekomendasi, dan disclaimer.
+- XLSX adalah sumber resmi bobot, kunci, reverse scoring, normalisasi, kategori, quality flag, dan golden test.
+- APK tidak membuka Excel saat peserta mengerjakan tes.
+- Data build disimpan sebagai JSON tervalidasi, dimuat ke Room, lalu dihitung oleh Kotlin scoring engine.
 
-- Kotlin
-- Jetpack Compose dan Material 3
-- MVVM
-- Room Database versi 3
-- DataStore Preferences
-- Kotlin Coroutines dan StateFlow
-- Android BiometricPrompt
-- Android Print Framework, FileProvider, dan Storage Access Framework
-- Gradle Kotlin DSL
-
-Tidak menggunakan React, HTML, JavaScript web, WebView, Capacitor, Cordova, TWA, atau PWA.
-
-## Modul asesmen
-
-- MBTI 16 Personalities: 32 pertanyaan orisinal, skala 1–7 lengkap.
-- DiSC Personality Test: 24 indikator perilaku, skala 1–5 lengkap.
-- Tes IQ dan Penalaran: 20 soal nonklinis dengan pengacakan soal dan opsi.
-- Typing Test: timer, Net WPM, Gross WPM, CPM, akurasi, dan error rate.
-
-## Perbaikan v2.1
-
-### UI dan branding
-
-- Nama aplikasi menjadi **Sinergi HRD Enterprise**.
-- Logo terlampir tertanam pada launcher, adaptive icon, splash, login, setup admin, dashboard, About, dan PDF.
-- Palet Corporate Navy `#1B3B5A`, Sage Green `#7B9D73`, dan Soft Gold `#D4AF37`.
-- Label navigasi bawah dipendekkan menjadi Beranda, Peserta, Asesmen, Laporan, dan Setelan agar tidak terpotong.
-- Placeholder peserta dihapus dan empty state paket enterprise diperjelas.
-- Card dan tombol menggunakan radius 8–16 dp dengan white space lebih lega.
-- Tipografi menggunakan geometric system sans fallback agar project tidak membawa file font eksternal.
-
-### Proctoring dan integritas asesmen
-
-- Mode ujian ketat aktif secara default.
-- Back dan gesture back diblokir selama sesi.
-- Navigasi bawah disembunyikan selama asesmen.
-- Timer dimulai saat tes dibuka dan tidak berhenti saat aplikasi masuk background.
-- Timer menggunakan monotonic elapsed time dengan fallback wall clock setelah reboot.
-- Pindah aplikasi dicatat beserta durasi, nomor pertanyaan, penalti waktu, dan jumlah pelanggaran.
-- Batas pelanggaran dan penalti waktu dapat diatur Admin.
-- Submit otomatis ketika waktu habis atau batas pelanggaran tercapai.
-- `FLAG_SECURE` melindungi layar ujian dari screenshot/casting pada perangkat yang mendukung.
-- Opsi Kiosk/Screen Pinning mengunci aplikasi selama tes; pada perangkat Device Owner yang di-allowlist, Android dapat menjalankan Lock Task Mode penuh.
-- Copy/paste, autofill massal, dan input massal diblokir pada Typing Test.
-- Waktu buka, waktu jawaban pertama, durasi total, perubahan jawaban, dan kejadian background dicatat per pertanyaan.
-- Laporan integritas memakai status `VALID`, `REVIEW`, atau `INVALID`; status adalah indikator pemeriksaan, bukan tuduhan otomatis.
-
-### Biometrik
-
-- Login cepat dengan fingerprint atau pengenalan wajah melalui dialog biometrik sistem Android.
-- Aktivasi biometrik membutuhkan autentikasi biometrik yang berhasil.
-- PIN lokal tetap tersedia sebagai jalur login alternatif.
-- Auto-lock tidak memutus sesi asesmen yang masih aktif.
-
-### Operational Fit Insight
-
-- Template posisi Sales, Administrasi/Data Entry, Warehouse/Logistics, Customer Service, dan Supervisor Operasional.
-- Bobot KPI dapat disesuaikan Admin.
-- Hasil IQ, Typing, akurasi, dan dimensi DiSC dipetakan menjadi **Indikator Keselarasan Peran**.
-- MBTI dan DiSC digunakan sebagai konteks komunikasi/perilaku, bukan auto-reject.
-- Setiap hasil menampilkan skor, breakdown metrik, data yang belum tersedia, alasan, dan rekomendasi validasi.
-
-### Komisi, profit-sharing, dan kalibrasi
-
-- Skenario gaji tetap, variabel individu, bonus tim, quality gate, safety gate, dan profit-sharing.
-- Total komponen harus 100% sebelum dapat disimpan.
-- Kepribadian tidak digunakan untuk menentukan upah.
-- KPI aktual, kualitas, dan keselamatan dapat dicatat per periode.
-- Kalibrasi internal baru menghitung korelasi setelah tersedia minimal lima pasangan data.
-
-### Backup v3
-
-Backup JSON versi 3 mencakup peserta, hasil, paket, assignment, integritas, event proctoring, timing per pertanyaan, template posisi, KPI, operational fit, kompensasi, performa aktual, dan kalibrasi. Akun, hash PIN, konfigurasi biometrik, sesi login, dan audit log sengaja tidak diekspor.
-
-## Keamanan dan role
-
-- Role: Admin, Assessor, Viewer.
-- PIN 6–12 digit di-hash dengan PBKDF2-HMAC-SHA256 dan salt acak.
-- Lockout sementara setelah lima login gagal.
-- Audit trail untuk login, perubahan data, asesmen, proctoring, impor, ekspor, backup, dan restore.
-- Tidak meminta akses kontak, SMS, call log, kamera, mikrofon, atau lokasi.
-
-## Struktur utama
+## Arsitektur asesmen
 
 ```text
-Sinergi-HRD-Native-Android-v2.1/
-├── .github/workflows/
-├── app/src/main/java/id/djawa/hrdtools/
-│   ├── data/
-│   ├── domain/
-│   ├── security/
-│   ├── settings/
-│   ├── ui/
-│   └── util/
-├── app/src/main/res/
-├── brand-assets/
-├── TERMUX_UPDATE_v2.1.md
-├── RELEASE_NOTES_v2.1.md
-├── MIGRATION_NOTES_v2.1.md
-└── README.md
+Custom Assessment Engine
+├── BIPOLAR_PREFERENCE       → Modul 1
+├── MULTI_STYLE_POMP         → Modul 2
+├── KEYED_CORRECTNESS        → Modul 3
+└── TIMED_SPEED_ACCURACY     → Modul 4
 ```
 
-Package `id.djawa.hrdtools` dan nama database `hrd_tools.db` sengaja dipertahankan agar APK v2.1 dapat memperbarui instalasi v2.0 tanpa membuat aplikasi atau database baru.
+M1 dan M2 memakai generic questionnaire runner. M3 memakai objective test runner dengan timer 45 menit. M4 memakai performance runner khusus dengan latihan, timer A/B/C, empat blok fokus D masing-masing dua menit, distinction `OMITTED` dan `NOT_REACHED`, serta perpindahan subtes/blok otomatis.
+
+## Fitur utama
+
+- Empat instrumen Sinergi HRD ditanam tetap di APK.
+- Autosave dan pemulihan sesi.
+- Time-tracker per pertanyaan.
+- Timer persisten dan deteksi pindah aplikasi.
+- Back-navigation lock ketika tes aktif.
+- Screenshot protection selama sesi sesuai pengaturan.
+- Quality flag dan integrity status.
+- Hasil per dimensi, kategori, profil, interpretasi, serta catatan verifikasi.
+- Legacy Assessment v2.1 tetap dapat dibuka dan diekspor, tetapi tidak dipakai untuk sesi baru.
+- Login PIN, fingerprint/biometrik wajah yang didukung Android, role Admin/Assessor/Viewer, audit trail, paket asesmen, Operational Fit, KPI, kompensasi, backup/restore, PDF/CSV/print/share, serta branding Sinergi HRD tetap dipertahankan.
+
+## Struktur data asesmen
+
+```text
+app/src/main/assets/assessments/
+├── catalog.json
+├── m1_wp16/
+├── m2_wbs4/
+├── m3_reasoning/
+└── m4_speed_accuracy/
+```
+
+Setiap folder berisi `manifest.json`, `assessment.json`, `questions.json`, `dimensions.json`, `scoring.json`, `score_bands.json`, `result_profiles.json`, dan `test_cases.json`. Manifest menyimpan assessment ID, versi instrumen, versi skoring, schema, jumlah butir, strategi, serta checksum SHA-256. Loader memverifikasi daftar file, nama file aman, jumlah butir, kunci jawaban, dimensi, dan checksum sebelum paket dimuat.
+
+## Database dan kompatibilitas
+
+- `applicationId`: `id.djawa.hrdtools`
+- Database: `hrd_tools.db`
+- Room database version: **4**
+- Migrasi: `MIGRATION_3_4`
+- Tidak memakai `fallbackToDestructiveMigration()`.
+- Hasil lama bertipe MBTI, DISC, IQ, dan TYPING diberi flag `isLegacy = true`.
 
 ## Build lokal
+
+Persyaratan: Android Studio stabil, JDK 17, Android SDK 35.
 
 ```bash
 chmod +x gradlew
@@ -126,37 +76,54 @@ chmod +x gradlew
 ./gradlew assembleDebug
 ```
 
-APK debug:
+APK debug dihasilkan pada:
 
 ```text
 app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Build GitHub Actions
+## GitHub Actions
 
-Workflow:
+Workflow debug:
 
 ```text
 .github/workflows/android-debug-apk.yml
 ```
 
-Setelah push ke `main`, buka **Actions → Sinergi HRD Debug APK**. Artifact:
+Artifact:
 
 ```text
-Sinergi-HRD-Enterprise-v2.1-Debug-APK
+Sinergi-HRD-Custom-v3.0-Debug-APK
 ```
 
-## Update melalui Termux
-
-Ikuti [TERMUX_UPDATE_v2.1.md](TERMUX_UPDATE_v2.1.md). Repository tujuan:
+Workflow release unsigned:
 
 ```text
-https://github.com/djawadwipa/HRD-Tools-Enterprise-Android.git
+.github/workflows/android-release-apk.yml
 ```
 
-## Batasan penting
+Artifact:
 
-- Aplikasi Android biasa dapat memblokir navigasi internal dan mencatat perpindahan background, tetapi tidak dapat menghilangkan Home/Recent Apps secara mutlak pada semua HP pribadi.
-- Penguncian satu aplikasi secara penuh membutuhkan perangkat perusahaan yang dikelola melalui Device Owner/Lock Task Mode.
-- MBTI, DiSC, dan skor penalaran di project ini adalah instrumen screening orisinal/nonklinis, bukan alat psikometri berlisensi.
-- Operational Fit adalah dukungan keputusan yang transparan, bukan prediksi keberhasilan atau auto-reject.
+```text
+Sinergi-HRD-Custom-v3.0-Unsigned-Release-APK
+```
+
+## Pengujian
+
+- Golden tests untuk empat strategi skoring.
+- Integrity policy tests.
+- PIN hashing tests.
+- CSV parser tests.
+- Migration 3→4 instrumented test.
+- JSON package validation dan checksum verification.
+
+Lihat `GOLDEN_TEST_REPORT.md`, `MIGRATION_REPORT_v3.0.md`, dan `BUILD_VALIDATION_v3.0.md`.
+
+## Batasan pilot
+
+Keempat instrumen berstatus pilot dan non-diagnostik. Hasil tidak boleh menjadi satu-satunya dasar menerima, menolak, mempromosikan, memutasi, memberhentikan, atau menentukan kompensasi seseorang. Validasi reliabilitas, validitas, fairness, analisis butir, dan norma lokal tetap diperlukan sebelum penggunaan berisiko tinggi.
+
+## Developer
+
+**Nick Name:** Djawa Dwipa  
+**Email:** fanyagung@gmail.com

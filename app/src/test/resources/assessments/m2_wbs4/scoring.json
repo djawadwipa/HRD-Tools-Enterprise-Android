@@ -1,0 +1,25 @@
+{
+  "reverseQuestionIds": [
+    "M2-Q049",
+    "M2-Q050",
+    "M2-Q051",
+    "M2-Q052",
+    "M2-Q053",
+    "M2-Q054",
+    "M2-Q055",
+    "M2-Q056",
+    "M2-Q057",
+    "M2-Q058",
+    "M2-Q059",
+    "M2-Q060",
+    "M2-Q061",
+    "M2-Q062",
+    "M2-Q063",
+    "M2-Q064"
+  ],
+  "straightLineReviewThreshold": 0.85,
+  "rawMin": 16,
+  "rawMax": 80,
+  "pompFormula": "((raw - 16) / 64) * 100",
+  "closeBlendMaxGap": 5.0
+}

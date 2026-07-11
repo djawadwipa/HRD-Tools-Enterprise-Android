@@ -13,6 +13,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import id.djawa.hrdtools.HrdViewModel
+import id.djawa.hrdtools.domain.AssessmentType
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -27,6 +28,6 @@ import java.util.*
         item{Spacer(Modifier.height(18.dp));Card(Modifier.padding(horizontal=16.dp).fillMaxWidth()){Column(Modifier.padding(18.dp)){Text("Mulai Asesmen",style=MaterialTheme.typography.titleLarge,fontWeight=FontWeight.Bold);Text("Jalankan asesmen dengan timer persisten, proctoring, dan insight operasional secara offline.");Spacer(Modifier.height(12.dp));Button(onClick=onStart,enabled=user?.role!="VIEWER"){Icon(Icons.Rounded.PlayArrow,null);Spacer(Modifier.width(8.dp));Text("Buka Asesmen")}}}}
         item{Text("Aktivitas terbaru",Modifier.padding(20.dp,22.dp,20.dp,8.dp),style=MaterialTheme.typography.titleMedium,fontWeight=FontWeight.Bold)}
         if(results.isEmpty()) item{Text("Belum ada hasil. Tambahkan peserta atau aktifkan data demo.",Modifier.padding(horizontal=20.dp))}
-        items(results.take(6)){r->val person=participants.firstOrNull{it.id==r.participantId};ListItem(headlineContent={Text("${r.type} • ${r.summary}")},supportingContent={Text("${person?.name?:"Peserta"} • ${SimpleDateFormat("dd MMM yyyy, HH:mm",Locale("id")).format(Date(r.completedAt))}")})}
+        items(results.take(6)){r->val person=participants.firstOrNull{it.id==r.participantId};ListItem(headlineContent={Text("${AssessmentType.displayLabel(r.type, r.isLegacy)} • ${r.summary}")},supportingContent={Text("${person?.name?:"Peserta"} • ${SimpleDateFormat("dd MMM yyyy, HH:mm",Locale("id")).format(Date(r.completedAt))}")})}
     }
 }

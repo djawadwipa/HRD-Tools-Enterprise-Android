@@ -1,0 +1,141 @@
+[
+  {
+    "assessmentId": "SHRD-M1-WP16",
+    "code": "WP16",
+    "name": "16 Tipe Preferensi Kerja",
+    "instrumentVersion": "1.1.0",
+    "scoringVersion": "1.1.0",
+    "schemaVersion": 1,
+    "strategy": "BIPOLAR_PREFERENCE",
+    "questionCount": 64,
+    "durationSeconds": 0,
+    "estimatedDuration": "10–15 menit",
+    "strictCountdown": false,
+    "randomizeQuestions": false,
+    "randomizeOptions": false,
+    "instructions": "Jawablah berdasarkan cara Anda paling sering bekerja dalam enam bulan terakhir, bukan jawaban yang dianggap ideal. Tidak ada tipe yang lebih baik. Seluruh 64 pernyataan wajib dijawab.",
+    "disclaimer": "Instrumen pilot non-diagnostik. Hasil memetakan preferensi kerja dan harus diverifikasi melalui wawancara, observasi, rekam kinerja, dan bukti lain.",
+    "resultType": "PREFERENCE_PROFILE",
+    "files": [
+      "assessment.json",
+      "questions.json",
+      "dimensions.json",
+      "scoring.json",
+      "score_bands.json",
+      "result_profiles.json",
+      "test_cases.json"
+    ],
+    "checksumSha256": "1cdfe8929255ebcb67cb703ba939c204274fb90602e60664acc2301d362e5b49"
+  },
+  {
+    "assessmentId": "SHRD-M2-WBS4",
+    "code": "WBS4",
+    "name": "4 Gaya Perilaku Kerja",
+    "instrumentVersion": "1.1.0",
+    "scoringVersion": "1.1.0",
+    "schemaVersion": 1,
+    "strategy": "MULTI_STYLE_POMP",
+    "questionCount": 64,
+    "durationSeconds": 0,
+    "estimatedDuration": "12–18 menit",
+    "strictCountdown": false,
+    "randomizeQuestions": false,
+    "randomizeOptions": false,
+    "instructions": "Jawablah sesuai perilaku kerja yang paling sering muncul selama enam bulan terakhir. Semua gaya dapat muncul dan tidak ada gaya yang secara universal lebih baik. Seluruh 64 pernyataan wajib dijawab.",
+    "disclaimer": "Instrumen pemetaan perilaku kerja non-diagnostik. Tidak boleh menjadi satu-satunya dasar keputusan ketenagakerjaan.",
+    "resultType": "BEHAVIOR_STYLE",
+    "files": [
+      "assessment.json",
+      "questions.json",
+      "dimensions.json",
+      "scoring.json",
+      "score_bands.json",
+      "result_profiles.json",
+      "test_cases.json"
+    ],
+    "checksumSha256": "ee16791bcd0cebe00b7d46b427e8e4b11fe753fd4daae4c3172e42ed040375ac"
+  },
+  {
+    "assessmentId": "SHRD-M3-RC40",
+    "code": "REASONING",
+    "name": "Tes Penalaran Kognitif Nonklinis",
+    "instrumentVersion": "1.1-pilot",
+    "scoringVersion": "1.1-pilot",
+    "schemaVersion": 1,
+    "strategy": "KEYED_CORRECTNESS",
+    "questionCount": 40,
+    "durationSeconds": 2700,
+    "estimatedDuration": "45 menit",
+    "strictCountdown": true,
+    "randomizeQuestions": true,
+    "randomizeOptions": true,
+    "instructions": "Pilih satu jawaban terbaik untuk setiap soal. Kerjakan secara mandiri. Timer berjalan selama 45 menit dan tes berakhir otomatis ketika waktu habis.",
+    "disclaimer": "Skor adalah indikator penalaran nonklinis, bukan IQ klinis dan bukan pengganti asesmen profesional oleh psikolog.",
+    "resultType": "REASONING_SCORE",
+    "files": [
+      "assessment.json",
+      "questions.json",
+      "dimensions.json",
+      "scoring.json",
+      "score_bands.json",
+      "result_profiles.json",
+      "test_cases.json"
+    ],
+    "checksumSha256": "24ee6aeef1880b918aaee567c75d8f373abbba3a61b988573143d10ed1a8f198"
+  },
+  {
+    "assessmentId": "SHRD-M4-SAW",
+    "code": "SPEED_ACCURACY",
+    "name": "Tes Kecepatan dan Akurasi Kerja",
+    "instrumentVersion": "3.0-PILOT",
+    "scoringVersion": "3.0-PILOT",
+    "schemaVersion": 1,
+    "strategy": "TIMED_SPEED_ACCURACY",
+    "questionCount": 159,
+    "practiceCount": 10,
+    "durationSeconds": 1320,
+    "estimatedDuration": "22 menit aktif + ±3 menit latihan",
+    "strictCountdown": true,
+    "randomizeQuestions": false,
+    "randomizeOptions": false,
+    "instructions": "Kerjakan secepat mungkin tanpa mengorbankan ketelitian. Setiap subtes memiliki batas waktu sendiri dan berpindah otomatis ketika waktu habis.",
+    "disclaimer": "Instrumen kerja nonklinis. Indeks pilot bukan norma psikometrik final dan tidak boleh menjadi satu-satunya dasar keputusan ketenagakerjaan.",
+    "resultType": "PERFORMANCE_PROFILE",
+    "subtests": [
+      {
+        "id": "A",
+        "name": "Pencocokan Kode",
+        "durationSeconds": 240,
+        "activeItems": 40
+      },
+      {
+        "id": "B",
+        "name": "Verifikasi Data",
+        "durationSeconds": 300,
+        "activeItems": 30
+      },
+      {
+        "id": "C",
+        "name": "Deteksi Kesalahan",
+        "durationSeconds": 300,
+        "activeItems": 25
+      },
+      {
+        "id": "D",
+        "name": "Fokus Berkelanjutan",
+        "durationSeconds": 480,
+        "activeItems": 64
+      }
+    ],
+    "files": [
+      "assessment.json",
+      "questions.json",
+      "dimensions.json",
+      "scoring.json",
+      "score_bands.json",
+      "result_profiles.json",
+      "test_cases.json"
+    ],
+    "checksumSha256": "ea21654645712b1ba09e0e1bc965bb2e1243e93365065de2a54c55c32a3e2ea4"
+  }
+]

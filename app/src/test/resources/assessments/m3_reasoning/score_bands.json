@@ -1,0 +1,82 @@
+[
+  {
+    "Min Skor": 32,
+    "Max Skor": 40,
+    "Kategori": "Kuat",
+    "Min %": 0.8,
+    "Max %": 1,
+    "Interpretasi": "Menunjukkan akurasi penalaran yang kuat pada instrumen ini. Tetap verifikasi penerapan dalam tugas nyata."
+  },
+  {
+    "Min Skor": 24,
+    "Max Skor": 31,
+    "Kategori": "Memadai",
+    "Min %": 0.6,
+    "Max %": 0.775,
+    "Interpretasi": "Menunjukkan kemampuan yang cukup untuk menangani persoalan kerja umum, dengan variasi pada area tertentu."
+  },
+  {
+    "Min Skor": 16,
+    "Max Skor": 23,
+    "Kategori": "Berkembang",
+    "Min %": 0.4,
+    "Max %": 0.575,
+    "Interpretasi": "Menunjukkan beberapa dasar penalaran, tetapi memerlukan dukungan, latihan, atau verifikasi pada tugas relevan."
+  },
+  {
+    "Min Skor": 0,
+    "Max Skor": 15,
+    "Kategori": "Perlu Verifikasi Lebih Lanjut",
+    "Min %": 0,
+    "Max %": 0.375,
+    "Interpretasi": "Hasil belum memberikan bukti memadai. Periksa kondisi tes, pemahaman instruksi, bahasa, dan lakukan verifikasi alternatif."
+  },
+  {
+    "Min Skor": "Min Area",
+    "Max Skor": "Max Area",
+    "Kategori": "Label",
+    "Min %": "Makna",
+    "Max %": null,
+    "Interpretasi": null
+  },
+  {
+    "Min Skor": 7,
+    "Max Skor": 8,
+    "Kategori": "Kekuatan Relatif",
+    "Min %": "Akurasi tinggi pada tipe tugas area tersebut.",
+    "Max %": null,
+    "Interpretasi": null
+  },
+  {
+    "Min Skor": 5,
+    "Max Skor": 6,
+    "Kategori": "Cukup Stabil",
+    "Min %": "Dasar penalaran cukup terlihat, meski belum konsisten pada seluruh tingkat kesulitan.",
+    "Max %": null,
+    "Interpretasi": null
+  },
+  {
+    "Min Skor": 3,
+    "Max Skor": 4,
+    "Kategori": "Perlu Penguatan",
+    "Min %": "Akurasi bervariasi; perlu latihan atau verifikasi dengan tugas kerja.",
+    "Max %": null,
+    "Interpretasi": null
+  },
+  {
+    "Min Skor": 0,
+    "Max Skor": 2,
+    "Kategori": "Perlu Verifikasi",
+    "Min %": "Bukti performa terbatas; periksa kondisi administrasi dan gunakan metode alternatif.",
+    "Max %": null,
+    "Interpretasi": null
+  },
+  {
+    "Min Skor": "Catatan tata kelola: setelah pilot, cut score harus ditinjau berdasarkan distribusi skor, reliabilitas, validitas, fairness, adverse impact, dan konsekuensi keputusan.",
+    "Max Skor": null,
+    "Kategori": null,
+    "Min %": null,
+    "Max %": null,
+    "Interpretasi": null
+  }
+]

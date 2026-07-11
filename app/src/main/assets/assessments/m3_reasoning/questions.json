@@ -1,0 +1,1442 @@
+[
+  {
+    "id": "M3-Q001",
+    "order": 1,
+    "text": "2, 5, 8, 11, ...",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "13",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "14",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "15",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "16",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Pola bertambah 3; angka berikutnya 14."
+  },
+  {
+    "id": "M3-Q002",
+    "order": 2,
+    "text": "81, 27, 9, 3, ...",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "0",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "1",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "2",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "6",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Setiap angka dibagi 3; berikutnya 1."
+  },
+  {
+    "id": "M3-Q003",
+    "order": 3,
+    "text": "4, 7, 13, 22, 34, ...",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "45",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "47",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "49",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "51",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Selisihnya +3, +6, +9, +12; berikutnya +15 = 49."
+  },
+  {
+    "id": "M3-Q004",
+    "order": 4,
+    "text": "1, 4, 2, 8, 3, 12, 4, ...",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "14",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "15",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "16",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "20",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Pola berpasangan: n lalu 4n; setelah 4 adalah 16."
+  },
+  {
+    "id": "M3-Q005",
+    "order": 5,
+    "text": "AB, DE, GH, JK, ...",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "LM",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "MN",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "NO",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "OP",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Pasangan melompat satu huruf: AB, DE, GH, JK, MN."
+  },
+  {
+    "id": "M3-Q006",
+    "order": 6,
+    "text": "Sebuah simbol berubah menurut aturan: lingkaran → segitiga → persegi → lingkaran. Jika posisi ke-8 dimulai dari lingkaran sebagai posisi ke-1, simbolnya adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Lingkaran",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Segitiga",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Persegi",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak dapat ditentukan",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Siklus 3; posisi 7 lingkaran, posisi 8 segitiga."
+  },
+  {
+    "id": "M3-Q007",
+    "order": 7,
+    "text": "6, 12, 11, 22, 21, 42, ...",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "40",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "41",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "43",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "44",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Bergantian ×2 lalu −1; setelah 42 menjadi 41."
+  },
+  {
+    "id": "M3-Q008",
+    "order": 8,
+    "text": "Jika pola jumlah pekerjaan harian adalah 10, 12, 11, 13, 12, 14, maka angka berikutnya paling konsisten adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "13",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "14",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "15",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "16",
+        "value": 3
+      }
+    ],
+    "correctOption": "A",
+    "dimensionId": "POLA",
+    "dimensionName": "Pemahaman Pola",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Bergantian +2 dan −1; setelah 14 menjadi 13."
+  },
+  {
+    "id": "M3-Q009",
+    "order": 9,
+    "text": "Semua petugas gudang mengikuti briefing keselamatan. Rina adalah petugas gudang. Kesimpulan yang pasti adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Rina memimpin briefing",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Rina mengikuti briefing keselamatan",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Rina bekerja pada shift pagi",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Rina selalu mematuhi semua aturan",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Kesimpulan langsung dari premis universal."
+  },
+  {
+    "id": "M3-Q010",
+    "order": 10,
+    "text": "Tidak ada dokumen rahasia yang boleh dikirim melalui akun pribadi. Berkas X adalah dokumen rahasia. Maka:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Berkas X boleh dikirim bila mendesak",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Berkas X tidak boleh dikirim melalui akun pribadi",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Berkas X harus dicetak",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Berkas X boleh dikirim oleh manajer",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Larangan berlaku untuk semua dokumen rahasia."
+  },
+  {
+    "id": "M3-Q011",
+    "order": 11,
+    "text": "Jika mesin berhenti, alarm menyala. Alarm tidak menyala. Kesimpulan paling logis adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Mesin pasti berhenti",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Mesin tidak berhenti",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Alarm rusak",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak ada operator",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Modus tollens: bila P maka Q; tidak Q berarti tidak P."
+  },
+  {
+    "id": "M3-Q012",
+    "order": 12,
+    "text": "Jika permintaan naik, stok pengaman ditambah. Stok pengaman ditambah. Kesimpulan yang tepat adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Permintaan pasti naik",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Permintaan mungkin naik, tetapi bisa ada alasan lain",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Permintaan pasti turun",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak ada hubungan antara keduanya",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Mengafirmasi akibat tidak membuktikan sebab tunggal."
+  },
+  {
+    "id": "M3-Q013",
+    "order": 13,
+    "text": "Semua supervisor dapat menyetujui lembur. Sebagian orang yang dapat menyetujui lembur bekerja dari rumah. Kesimpulan yang pasti adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Semua supervisor bekerja dari rumah",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Sebagian supervisor bekerja dari rumah",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Tidak dapat dipastikan apakah supervisor bekerja dari rumah",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak ada supervisor bekerja dari rumah",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Kelompok “sebagian orang” tidak pasti berasal dari supervisor."
+  },
+  {
+    "id": "M3-Q014",
+    "order": 14,
+    "text": "Proyek selesai tepat waktu hanya jika material datang sebelum Senin. Material datang hari Selasa. Maka:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Proyek pasti selesai tepat waktu",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Syarat waktu tidak terpenuhi",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Material tidak dibutuhkan",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak ada kesimpulan apa pun",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Syarat perlu tidak terpenuhi."
+  },
+  {
+    "id": "M3-Q015",
+    "order": 15,
+    "text": "Sebagian laporan terlambat karena data vendor belum lengkap. Laporan Y terlambat. Kesimpulan paling hati-hati:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Data vendor Y pasti belum lengkap",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Keterlambatan Y mungkin disebabkan data vendor, tetapi belum pasti",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Laporan Y pasti salah",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Vendor Y harus diganti",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "“Sebagian” tidak memungkinkan generalisasi ke semua laporan."
+  },
+  {
+    "id": "M3-Q016",
+    "order": 16,
+    "text": "Jika audit menemukan selisih, dilakukan pemeriksaan ulang. Jika pemeriksaan ulang menemukan kesalahan, data diperbaiki. Audit menemukan selisih dan pemeriksaan ulang menemukan kesalahan. Maka:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Data diperbaiki",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Audit dibatalkan",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Selisih diabaikan",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak ada tindakan",
+        "value": 3
+      }
+    ],
+    "correctOption": "A",
+    "dimensionId": "LOGIKA",
+    "dimensionName": "Logika dan Kesimpulan",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Rantai kondisi terpenuhi hingga perbaikan data."
+  },
+  {
+    "id": "M3-Q017",
+    "order": 17,
+    "text": "Data produksi tiga hari: Senin 120 unit, Selasa 135 unit, Rabu 128 unit. Hari dengan produksi tertinggi adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Senin",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Selasa",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Rabu",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Sama",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "135 adalah nilai tertinggi."
+  },
+  {
+    "id": "M3-Q018",
+    "order": 18,
+    "text": "Target mingguan 500 unit. Realisasi hari 1–4 adalah 95, 110, 105, dan 100 unit. Minimal produksi hari ke-5 agar target tercapai adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "80",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "85",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "90",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "95",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Total empat hari 410; kebutuhan 90."
+  },
+  {
+    "id": "M3-Q019",
+    "order": 19,
+    "text": "Aturan: pesanan prioritas diproses sebelum pesanan reguler. P1 dan P2 prioritas; R1 reguler. Urutan yang memenuhi aturan adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "R1–P1–P2",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "P1–R1–P2",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "P2–P1–R1",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "R1–P2–P1",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Kedua pesanan prioritas harus sebelum reguler."
+  },
+  {
+    "id": "M3-Q020",
+    "order": 20,
+    "text": "Tabel waktu proses: A = 12 menit, B = 9 menit, C = 15 menit, D = 8 menit. Dua proses tercepat adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "A dan B",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "B dan D",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "C dan D",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "A dan D",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "8 dan 9 menit adalah dua yang tercepat."
+  },
+  {
+    "id": "M3-Q021",
+    "order": 21,
+    "text": "Sebuah tim memiliki 24 tiket. Pagi diselesaikan 7, siang 9, dan 3 tiket dibatalkan. Tiket yang masih aktif adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "5",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "6",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "7",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "8",
+        "value": 3
+      }
+    ],
+    "correctOption": "A",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "24 − 7 − 9 − 3 = 5."
+  },
+  {
+    "id": "M3-Q022",
+    "order": 22,
+    "text": "Instruksi: tandai “Perlu Cek” bila nilai lebih dari 50 dan status belum disetujui. Data Z bernilai 62 dengan status belum disetujui. Label yang tepat:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Disetujui",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Perlu Cek",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Selesai",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak Berlaku",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Kedua kondisi terpenuhi."
+  },
+  {
+    "id": "M3-Q023",
+    "order": 23,
+    "text": "Empat nilai adalah 72, 68, 75, dan 65. Rata-ratanya adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "68",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "69",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "70",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "71",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Jumlah 280 dibagi 4 = 70."
+  },
+  {
+    "id": "M3-Q024",
+    "order": 24,
+    "text": "Daftar jadwal: Tim A 08.00, Tim B 09.30, Tim C 08.45, Tim D 10.00. Tim yang dijadwalkan kedua adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Tim A",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Tim B",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Tim C",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tim D",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "INFORMASI",
+    "dimensionName": "Pengolahan Informasi",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Urutan waktu: A, C, B, D."
+  },
+  {
+    "id": "M3-Q025",
+    "order": 25,
+    "text": "Server utama mengalami gangguan dan transaksi berhenti. Prosedur menyatakan: aktifkan server cadangan, informasikan tim, lalu dokumentasikan kejadian. Langkah pertama adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Membuat laporan lengkap",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Mengaktifkan server cadangan",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Menunggu instruksi pelanggan",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Menghapus transaksi gagal",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Prioritas pertama memulihkan layanan sesuai prosedur."
+  },
+  {
+    "id": "M3-Q026",
+    "order": 26,
+    "text": "Anda memiliki dua tugas: laporan jatuh tempo pukul 12.00 dan rapat rutin pukul 15.00 yang dapat dipindahkan. Pukul 10.30 laporan baru 60% selesai. Tindakan paling tepat:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Menghadiri rapat lebih awal",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Fokus menyelesaikan laporan dan menjadwal ulang rapat bila perlu",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Menunda laporan hingga besok",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Mengerjakan tugas lain yang lebih mudah",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Mengutamakan tenggat terdekat dan fleksibilitas rapat."
+  },
+  {
+    "id": "M3-Q027",
+    "order": 27,
+    "text": "Tiga mesin menghasilkan output sama. Mesin A memakai 10 kWh, B 8 kWh, C 12 kWh. Untuk efisiensi energi, pilihan utama adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "A",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "B",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "C",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Semua sama",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Output sama, energi terendah adalah B."
+  },
+  {
+    "id": "M3-Q028",
+    "order": 28,
+    "text": "Keluhan pelanggan meningkat setelah perubahan proses. Data penyebab belum tersedia. Langkah awal terbaik:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Menyalahkan operator",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Mengembalikan semua proses tanpa analisis",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Mengumpulkan data keluhan dan membandingkan sebelum–sesudah",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Mengabaikan karena perubahan masih baru",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Keputusan berbasis data harus mendahului tindakan besar."
+  },
+  {
+    "id": "M3-Q029",
+    "order": 29,
+    "text": "Dua pekerjaan membutuhkan alat yang sama. Pekerjaan X berdurasi 2 jam dan tenggat hari ini; Y berdurasi 1 jam dan tenggat besok. Urutan paling rasional:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Y lalu X",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "X lalu Y",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Keduanya bersamaan",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tunda keduanya",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Tenggat hari ini memiliki prioritas lebih tinggi."
+  },
+  {
+    "id": "M3-Q030",
+    "order": 30,
+    "text": "Stok bahan tinggal untuk dua hari. Pengiriman berikutnya berpotensi terlambat tiga hari. Tindakan paling tepat:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Menggunakan stok tanpa perubahan",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Menghentikan komunikasi",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Menilai konsumsi, mencari pasokan alternatif, dan memprioritaskan kebutuhan kritis",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Menunggu sampai stok habis",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Mengurangi risiko melalui analisis konsumsi, alternatif, dan prioritas."
+  },
+  {
+    "id": "M3-Q031",
+    "order": 31,
+    "text": "Kesalahan input berulang pada kolom yang sama. Solusi paling berkelanjutan adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Mempercepat input",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Menambah teguran tanpa analisis",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Menganalisis akar penyebab dan memperbaiki kontrol input",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Menghapus kolom tersebut tanpa persetujuan",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Perbaikan sistem dan akar penyebab lebih berkelanjutan."
+  },
+  {
+    "id": "M3-Q032",
+    "order": 32,
+    "text": "Tim harus memilih vendor. Vendor A termurah tetapi gagal memenuhi standar wajib. Vendor B sedikit lebih mahal dan memenuhi semua standar. Pilihan terbaik:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Vendor A karena termurah",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Vendor B karena memenuhi persyaratan wajib",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Undi secara acak",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tunda tanpa batas",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "MASALAH",
+    "dimensionName": "Pemecahan Masalah",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Persyaratan wajib mengalahkan selisih harga."
+  },
+  {
+    "id": "M3-Q033",
+    "order": 33,
+    "text": "Aturan: setiap permintaan di atas Rp5 juta memerlukan dua persetujuan. Permintaan sebesar Rp7 juta baru memiliki satu persetujuan. Status yang konsisten adalah:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Dapat diproses penuh",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Memerlukan satu persetujuan lagi",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Tidak membutuhkan persetujuan",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Otomatis ditolak",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "Jumlah persetujuan belum memenuhi aturan."
+  },
+  {
+    "id": "M3-Q034",
+    "order": 34,
+    "text": "Aturan: hanya tiket berstatus “Selesai” yang dapat ditutup. Tiket K masih berstatus “Diproses”. Tindakan konsisten:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Menutup tiket K",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Mengubah status tanpa bukti",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Tidak menutup tiket K sebelum selesai",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Menghapus tiket K",
+        "value": 3
+      }
+    ],
+    "correctOption": "C",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Status belum memenuhi syarat penutupan."
+  },
+  {
+    "id": "M3-Q035",
+    "order": 35,
+    "text": "Jika dua data berbeda, sumber resmi terbaru digunakan. Data A berasal dari memo lama; Data B berasal dari sistem resmi yang diperbarui hari ini. Gunakan:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Data A",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Data B",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Rata-rata keduanya",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Tidak menggunakan data apa pun",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Aturan mengutamakan sumber resmi terbaru."
+  },
+  {
+    "id": "M3-Q036",
+    "order": 36,
+    "text": "Semua barang keluar harus memiliki bukti serah terima. Barang Q belum memiliki bukti. Keputusan yang konsisten:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Tetap keluarkan barang",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Tahan barang sampai bukti tersedia",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Ubah aturan untuk barang Q",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Catat setelah barang keluar tanpa persetujuan",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Barang tidak boleh keluar sebelum syarat dipenuhi."
+  },
+  {
+    "id": "M3-Q037",
+    "order": 37,
+    "text": "Pada soal sebelumnya, aturan menyatakan pesanan prioritas diproses sebelum reguler. Kini tersedia P3 prioritas dan R2 reguler. Urutan konsisten:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "R2–P3",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "P3–R2",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Keduanya bebas",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "R2 saja",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menengah",
+    "rationale": "Prinsip yang sama: prioritas sebelum reguler."
+  },
+  {
+    "id": "M3-Q038",
+    "order": 38,
+    "text": "Kebijakan menyatakan nilai di bawah 70 perlu remedial. Nilai peserta 69. Kesimpulan konsisten:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Tidak perlu remedial",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Perlu remedial",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Lulus otomatis",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Nilai diubah menjadi 70",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Dasar",
+    "rationale": "69 berada di bawah batas 70."
+  },
+  {
+    "id": "M3-Q039",
+    "order": 39,
+    "text": "Jika risiko tinggi, tindakan harus disetujui manajer. Risiko tindakan M dinilai tinggi dan belum disetujui. Tindakan konsisten:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Lanjutkan segera",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Tunda hingga persetujuan diperoleh",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Turunkan label risiko tanpa kajian",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Abaikan prosedur karena mendesak",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Syarat persetujuan belum terpenuhi."
+  },
+  {
+    "id": "M3-Q040",
+    "order": 40,
+    "text": "Prinsip kerja: perubahan keputusan harus didasarkan pada informasi baru yang relevan. Tidak ada informasi baru sejak keputusan kemarin. Sikap paling konsisten:",
+    "type": "SINGLE_CHOICE",
+    "options": [
+      {
+        "code": "A",
+        "label": "Mengubah keputusan karena suasana hati",
+        "value": 0
+      },
+      {
+        "code": "B",
+        "label": "Mempertahankan keputusan sambil tetap terbuka pada bukti baru",
+        "value": 1
+      },
+      {
+        "code": "C",
+        "label": "Mengikuti pendapat terakhir tanpa alasan",
+        "value": 2
+      },
+      {
+        "code": "D",
+        "label": "Membatalkan semua keputusan",
+        "value": 3
+      }
+    ],
+    "correctOption": "B",
+    "dimensionId": "KONSISTENSI",
+    "dimensionName": "Konsistensi Penalaran",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "difficulty": "Menantang",
+    "rationale": "Konsistensi berarti tidak berubah tanpa dasar baru, sambil tetap terbuka terhadap bukti."
+  }
+]

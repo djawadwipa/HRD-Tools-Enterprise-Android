@@ -130,10 +130,10 @@ fun AboutScreen(onBack: () -> Unit) {
                 Column(Modifier.padding(18.dp)) {
                     Text("Batasan Psikometrik", fontWeight = FontWeight.Bold)
                     Text(
-                        "Instrumen di aplikasi ini menggunakan pertanyaan orisinal untuk " +
-                            "screening awal. MBTI dan DiSC adalah kerangka preferensi, sedangkan " +
-                            "skor penalaran adalah estimasi nonklinis. Untuk keputusan berisiko " +
-                            "tinggi, gunakan alat tervalidasi dan psikolog yang berwenang."
+                        "Empat instrumen Sinergi HRD merupakan instrumen pilot non-diagnostik. " +
+                            "Hasil menggambarkan kecenderungan atau performa pada kondisi tes, bukan label permanen. " +
+                            "Untuk keputusan berisiko tinggi, gabungkan dengan wawancara terstruktur, work sample, " +
+                            "rekam kinerja, validasi psikometrik, dan tenaga profesional yang berwenang."
                     )
                 }
             }

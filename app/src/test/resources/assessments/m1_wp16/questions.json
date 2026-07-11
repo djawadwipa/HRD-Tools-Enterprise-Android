@@ -1,0 +1,2562 @@
+[
+  {
+    "id": "M1-Q001",
+    "order": 1,
+    "text": "Saya mudah membangun energi melalui diskusi langsung dengan rekan kerja.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q002",
+    "order": 2,
+    "text": "Saya lebih mudah menyusun pikiran setelah memiliki waktu bekerja sendiri.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q003",
+    "order": 3,
+    "text": "Saya memulai percakapan untuk mempercepat koordinasi pekerjaan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q004",
+    "order": 4,
+    "text": "Saya memilih mengamati situasi sebelum banyak berbicara.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q005",
+    "order": 5,
+    "text": "Saya berpikir lebih jernih ketika dapat membicarakan ide dengan orang lain.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q006",
+    "order": 6,
+    "text": "Saya merasa produktif ketika memiliki periode fokus tanpa interaksi.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q007",
+    "order": 7,
+    "text": "Saya nyaman menjadi pihak yang membuka diskusi dalam kelompok.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q008",
+    "order": 8,
+    "text": "Saya lebih menyukai komunikasi tertulis untuk menyiapkan respons yang matang.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q009",
+    "order": 9,
+    "text": "Saya cepat mengenal orang baru yang terkait dengan pekerjaan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q010",
+    "order": 10,
+    "text": "Saya membatasi interaksi agar energi kerja tetap terjaga.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q011",
+    "order": 11,
+    "text": "Saya cenderung melibatkan orang sejak tahap awal sebuah pekerjaan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q012",
+    "order": 12,
+    "text": "Saya cenderung menyelesaikan bagian awal pekerjaan sendiri sebelum meminta masukan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KR",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q013",
+    "order": 13,
+    "text": "Saya lebih percaya informasi yang dapat diperiksa melalui fakta dan contoh.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "P",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q014",
+    "order": 14,
+    "text": "Saya tertarik melihat kemungkinan yang belum tampak dalam data saat ini.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "V",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q015",
+    "order": 15,
+    "text": "Saya memahami tugas lebih cepat melalui contoh penerapan yang nyata.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "P",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q016",
+    "order": 16,
+    "text": "Saya sering menghubungkan informasi yang terpisah menjadi pola baru.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "V",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q017",
+    "order": 17,
+    "text": "Saya memperhatikan detail yang berpengaruh langsung pada hasil.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "P",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q018",
+    "order": 18,
+    "text": "Saya menikmati membayangkan bagaimana suatu sistem dapat berkembang.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "V",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q019",
+    "order": 19,
+    "text": "Saya lebih suka solusi yang sudah terbukti dapat digunakan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "P",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q020",
+    "order": 20,
+    "text": "Saya tertarik mencoba pendekatan baru meskipun belum banyak contoh.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "V",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q021",
+    "order": 21,
+    "text": "Saya menilai ide dari kegunaan praktisnya dalam waktu dekat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "P",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q022",
+    "order": 22,
+    "text": "Saya menilai ide dari potensi jangka panjangnya.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "V",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q023",
+    "order": 23,
+    "text": "Saya mudah melihat apa yang benar-benar terjadi di lapangan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "P",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q024",
+    "order": 24,
+    "text": "Saya mudah melihat makna atau konsekuensi di balik suatu kejadian.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "PV",
+    "targetPole": "V",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q025",
+    "order": 25,
+    "text": "Saya menggunakan kriteria yang konsisten ketika membandingkan pilihan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "A",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q026",
+    "order": 26,
+    "text": "Saya mempertimbangkan dampak keputusan terhadap orang yang terlibat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q027",
+    "order": 27,
+    "text": "Saya dapat menyampaikan keputusan yang tidak populer bila alasannya kuat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "A",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q028",
+    "order": 28,
+    "text": "Saya berusaha menjaga martabat dan hubungan ketika membuat keputusan sulit.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q029",
+    "order": 29,
+    "text": "Saya mencari kelemahan logika sebelum menyetujui suatu usulan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "A",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q030",
+    "order": 30,
+    "text": "Saya mencari kebutuhan dan nilai yang mungkin belum terucapkan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q031",
+    "order": 31,
+    "text": "Saya merasa nyaman memisahkan masalah pribadi dari evaluasi pekerjaan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "A",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q032",
+    "order": 32,
+    "text": "Saya memberi ruang pada kondisi pribadi ketika menilai situasi kerja.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q033",
+    "order": 33,
+    "text": "Saya lebih yakin pada keputusan yang dapat dijelaskan dengan alasan objektif.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "A",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q034",
+    "order": 34,
+    "text": "Saya lebih yakin pada keputusan yang selaras dengan nilai dan dampak manusia.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q035",
+    "order": 35,
+    "text": "Dalam perbedaan pendapat, saya fokus pada kualitas argumen.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "A",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q036",
+    "order": 36,
+    "text": "Dalam perbedaan pendapat, saya fokus pada cara menjaga dialog tetap aman.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AH",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q037",
+    "order": 37,
+    "text": "Saya merasa lebih tenang ketika rencana dan tenggat telah ditetapkan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "T",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q038",
+    "order": 38,
+    "text": "Saya merasa lebih hidup ketika masih tersedia beberapa pilihan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "F",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q039",
+    "order": 39,
+    "text": "Saya cenderung menyelesaikan satu tahap sebelum membuka pekerjaan baru.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "T",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q040",
+    "order": 40,
+    "text": "Saya nyaman mengubah urutan kerja ketika menemukan peluang yang lebih baik.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "F",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q041",
+    "order": 41,
+    "text": "Saya membuat daftar prioritas dan memantau penyelesaiannya.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "T",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q042",
+    "order": 42,
+    "text": "Saya menyesuaikan prioritas secara spontan sesuai perkembangan situasi.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "F",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q043",
+    "order": 43,
+    "text": "Saya menyukai keputusan yang menutup ketidakjelasan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "T",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q044",
+    "order": 44,
+    "text": "Saya menyukai proses yang memungkinkan keputusan diperbaiki sambil berjalan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "F",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q045",
+    "order": 45,
+    "text": "Saya menjaga jadwal agar pekerjaan tidak melebar.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "T",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q046",
+    "order": 46,
+    "text": "Saya bekerja efektif ketika diberi kebebasan menentukan ritme sendiri.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "F",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q047",
+    "order": 47,
+    "text": "Saya biasanya menyiapkan kebutuhan sebelum pekerjaan dimulai.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "T",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q048",
+    "order": 48,
+    "text": "Saya sering menemukan cara terbaik setelah mulai mengerjakan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "TF",
+    "targetPole": "F",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q049",
+    "order": 49,
+    "text": "Saya bekerja lebih stabil ketika prioritas utama dinyatakan dengan jelas.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q050",
+    "order": 50,
+    "text": "Saya tetap nyaman walau pembagian peran belum jelas.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q051",
+    "order": 51,
+    "text": "Saya membutuhkan kriteria keberhasilan yang dapat dipahami sejak awal.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q052",
+    "order": 52,
+    "text": "Saya mudah bergerak meskipun prosedur belum tersedia.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q053",
+    "order": 53,
+    "text": "Saya ingin mengetahui batas kewenangan sebelum mengambil keputusan penting.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q054",
+    "order": 54,
+    "text": "Ketidakpastian mengenai cara kerja jarang mengganggu produktivitas saya.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q055",
+    "order": 55,
+    "text": "Perubahan prioritas mendadak membuat saya perlu menyusun ulang kendali kerja.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q056",
+    "order": 56,
+    "text": "Saya dapat bekerja lancar walau arahan berubah-ubah.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "KS",
+    "targetPole": "KS",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q057",
+    "order": 57,
+    "text": "Saya menyesuaikan cara menjelaskan sesuai kebutuhan rekan yang berbeda.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q058",
+    "order": 58,
+    "text": "Saya sulit mengubah cara kerja ketika anggota tim memiliki pendekatan berbeda.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q059",
+    "order": 59,
+    "text": "Saya aktif meminta umpan balik untuk memperbaiki kolaborasi.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q060",
+    "order": 60,
+    "text": "Saya cenderung bertahan pada gaya komunikasi saya meski tidak efektif bagi orang lain.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q061",
+    "order": 61,
+    "text": "Saya dapat bekerja produktif dengan orang yang prioritasnya berbeda dari saya.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q062",
+    "order": 62,
+    "text": "Perbedaan gaya kerja mudah membuat saya menarik diri dari kolaborasi.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q063",
+    "order": 63,
+    "text": "Saya mengklarifikasi kesepakatan agar perbedaan tidak menjadi konflik.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M1-Q064",
+    "order": 64,
+    "text": "Saya jarang membahas ulang cara kerja tim setelah terjadi salah paham.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Sesuai",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Sesuai",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Netral / Tergantung Situasi",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Sesuai",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Sesuai",
+        "value": 5
+      }
+    ],
+    "dimensionId": "AT",
+    "targetPole": "AT",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  }
+]

@@ -123,7 +123,7 @@ fun PackagesScreen(vm: HrdViewModel, onBack: () -> Unit) {
             items(packages, key = { it.id }) { item ->
                 Card(Modifier.padding(horizontal = 16.dp, vertical = 7.dp).fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
-                        Row { Column(Modifier.weight(1f)) { Text(item.name, fontWeight = FontWeight.Bold); Text(item.description); Text("Modul: ${item.moduleList().joinToString(" • ")}", style = MaterialTheme.typography.bodySmall); Text("${item.timeLimitMinutes} menit • Minimum ${item.minimumScore} • ${if (item.active) "Aktif" else "Nonaktif"}", style = MaterialTheme.typography.bodySmall) }; IconButton(onClick = { editing = item; show = true }) { Icon(Icons.Rounded.Edit, null) }; if (currentUser?.role == UserRole.ADMIN.name) IconButton(onClick = { vm.deletePackage(item) { message = it } }) { Icon(Icons.Rounded.Delete, null) } }
+                        Row { Column(Modifier.weight(1f)) { Text(item.name, fontWeight = FontWeight.Bold); Text(item.description); Text("Modul: ${item.moduleList().mapNotNull { AssessmentType.fromStored(it)?.label }.joinToString(" • ")}", style = MaterialTheme.typography.bodySmall); Text("${item.timeLimitMinutes} menit • Minimum ${item.minimumScore} • ${if (item.active) "Aktif" else "Nonaktif"}", style = MaterialTheme.typography.bodySmall) }; IconButton(onClick = { editing = item; show = true }) { Icon(Icons.Rounded.Edit, null) }; if (currentUser?.role == UserRole.ADMIN.name) IconButton(onClick = { vm.deletePackage(item) { message = it } }) { Icon(Icons.Rounded.Delete, null) } }
                     }
                 }
             }
@@ -133,11 +133,11 @@ fun PackagesScreen(vm: HrdViewModel, onBack: () -> Unit) {
 }
 
 @Composable private fun PackageDialog(existing: AssessmentPackageEntity?, onDismiss: () -> Unit, onSave: (String, String, Set<String>, Int, Int, String, Boolean) -> Unit) {
-    var name by remember(existing) { mutableStateOf(existing?.name.orEmpty()) }; var desc by remember(existing) { mutableStateOf(existing?.description.orEmpty()) }; var modules by remember(existing) { mutableStateOf(existing?.moduleList()?.toSet() ?: setOf("MBTI")) }; var time by remember(existing) { mutableIntStateOf(existing?.timeLimitMinutes ?: 60) }; var min by remember(existing) { mutableIntStateOf(existing?.minimumScore ?: 0) }; var instructions by remember(existing) { mutableStateOf(existing?.instructions.orEmpty()) }; var active by remember(existing) { mutableStateOf(existing?.active ?: true) }
+    var name by remember(existing) { mutableStateOf(existing?.name.orEmpty()) }; var desc by remember(existing) { mutableStateOf(existing?.description.orEmpty()) }; var modules by remember(existing) { mutableStateOf(existing?.moduleList()?.mapNotNull { AssessmentType.fromStored(it)?.name }?.toSet() ?: setOf(AssessmentType.WP16.name)) }; var time by remember(existing) { mutableIntStateOf(existing?.timeLimitMinutes ?: 60) }; var min by remember(existing) { mutableIntStateOf(existing?.minimumScore ?: 0) }; var instructions by remember(existing) { mutableStateOf(existing?.instructions.orEmpty()) }; var active by remember(existing) { mutableStateOf(existing?.active ?: true) }
     AlertDialog(onDismissRequest = onDismiss, title = { Text(if (existing == null) "Paket Baru" else "Edit Paket") }, text = { LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { OutlinedTextField(name, { name = it }, label = { Text("Nama paket") }) }
         item { OutlinedTextField(desc, { desc = it }, label = { Text("Deskripsi") }) }
-        item { Text("Modul", fontWeight = FontWeight.Bold); FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { AssessmentType.entries.forEach { type -> FilterChip(selected = modules.contains(type.name), onClick = { modules = if (modules.contains(type.name)) modules - type.name else modules + type.name }, label = { Text(type.name) }) } } }
+        item { Text("Modul", fontWeight = FontWeight.Bold); FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { AssessmentType.entries.forEach { type -> FilterChip(selected = modules.contains(type.name), onClick = { modules = if (modules.contains(type.name)) modules - type.name else modules + type.name }, label = { Text(type.label) }) } } }
         item { Text("Batas waktu: $time menit"); Slider(value = time.toFloat(), onValueChange = { time = it.toInt() }, valueRange = 5f..240f, steps = 46) }
         item { Text("Nilai minimum: $min"); Slider(value = min.toFloat(), onValueChange = { min = it.toInt() }, valueRange = 0f..100f, steps = 19) }
         item { OutlinedTextField(instructions, { instructions = it }, label = { Text("Instruksi") }, minLines = 2) }
@@ -154,7 +154,7 @@ fun ComparisonScreen(vm: HrdViewModel, onBack: () -> Unit) {
             item { FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) { participants.forEach { person -> FilterChip(selected = selected.contains(person.id), onClick = { selected = selected.toMutableSet().apply { if (contains(person.id)) remove(person.id) else if (size < 5) add(person.id) }.toSet() }, label = { Text(person.name) }) } } }
             items(participants.filter { selected.contains(it.id) }) { person ->
                 val latest = results.filter { it.participantId == person.id }.groupBy { it.type }.mapValues { it.value.maxByOrNull(AssessmentResultEntity::completedAt) }
-                Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) { Text(person.name, fontWeight = FontWeight.Bold); Text("${person.position} • ${person.batch}"); Spacer(Modifier.height(8.dp)); listOf("MBTI", "DISC", "IQ", "TYPING").forEach { type -> val result = latest[type]; Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text(type); Text(result?.summary ?: "Belum ada") } } } }
+                Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(16.dp)) { Text(person.name, fontWeight = FontWeight.Bold); Text("${person.position} • ${person.batch}"); Spacer(Modifier.height(8.dp)); AssessmentType.entries.forEach { type -> val result = latest[type.name]; Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text(type.label); Text(result?.summary ?: "Belum ada") } } } }
             }
         }
     }

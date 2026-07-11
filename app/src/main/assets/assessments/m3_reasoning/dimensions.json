@@ -1,0 +1,62 @@
+[
+  {
+    "Code": "POLA",
+    "Nama Dimensi": "Pemahaman Pola",
+    "Definisi": "Kemampuan mengenali aturan, urutan, hubungan, atau perubahan yang berulang dan memilih kelanjutan yang paling konsisten.",
+    "Indikator Kerja": "Mengenali tren, urutan proses, anomali, dan pola berulang.",
+    "Butir": "M3-Q001, M3-Q002, M3-Q003, M3-Q004, M3-Q005, M3-Q006, M3-Q007, M3-Q008",
+    "Jumlah": 8,
+    "Skor Min": 0,
+    "Skor Maks": 8,
+    "Kekuatan/Contribution": "Cepat mengenali urutan dan aturan perubahan - Membantu identifikasi tren, anomali, dan perbaikan proses.",
+    "Risiko/Pengembangan": "Mungkin lebih lambat mengenali tren atau perubahan berulang - Latihan identifikasi pola, grafik, tren, dan anomali proses."
+  },
+  {
+    "Code": "LOGIKA",
+    "Nama Dimensi": "Logika dan Kesimpulan",
+    "Definisi": "Kemampuan mengevaluasi hubungan antarpernyataan, membedakan kepastian dari kemungkinan, dan menarik kesimpulan yang didukung informasi.",
+    "Indikator Kerja": "Menguji asumsi, memisahkan fakta/opini, dan menyimpulkan secara hati-hati.",
+    "Butir": "M3-Q009, M3-Q010, M3-Q011, M3-Q012, M3-Q013, M3-Q014, M3-Q015, M3-Q016",
+    "Jumlah": 8,
+    "Skor Min": 0,
+    "Skor Maks": 8,
+    "Kekuatan/Contribution": "Membedakan kesimpulan pasti dari asumsi - Mendukung keputusan hati-hati dan evaluasi sebab-akibat.",
+    "Risiko/Pengembangan": "Berpotensi menarik kesimpulan terlalu cepat atau menganggap kemungkinan sebagai kepastian - Latihan argumentasi, sebab-akibat, asumsi, dan pengujian hipotesis."
+  },
+  {
+    "Code": "INFORMASI",
+    "Nama Dimensi": "Pengolahan Informasi",
+    "Definisi": "Kemampuan membaca data sederhana, membandingkan informasi, mengikuti aturan, dan menentukan hasil secara akurat.",
+    "Indikator Kerja": "Membaca tabel, mengikuti instruksi, membandingkan data, dan memeriksa ketepatan.",
+    "Butir": "M3-Q017, M3-Q018, M3-Q019, M3-Q020, M3-Q021, M3-Q022, M3-Q023, M3-Q024",
+    "Jumlah": 8,
+    "Skor Min": 0,
+    "Skor Maks": 8,
+    "Kekuatan/Contribution": "Akurat membaca angka, aturan, dan perbandingan - Mendukung ketelitian laporan, administrasi, dan kontrol data.",
+    "Risiko/Pengembangan": "Berpotensi melewatkan detail, angka, atau syarat instruksi - Checklist, double-check, latihan tabel, dan teknik pembacaan terstruktur."
+  },
+  {
+    "Code": "MASALAH",
+    "Nama Dimensi": "Pemecahan Masalah",
+    "Definisi": "Kemampuan memilih langkah, prioritas, atau solusi paling masuk akal berdasarkan kendala yang tersedia.",
+    "Indikator Kerja": "Menentukan prioritas, mempertimbangkan kendala, dan memilih tindakan efektif.",
+    "Butir": "M3-Q025, M3-Q026, M3-Q027, M3-Q028, M3-Q029, M3-Q030, M3-Q031, M3-Q032",
+    "Jumlah": 8,
+    "Skor Min": 0,
+    "Skor Maks": 8,
+    "Kekuatan/Contribution": "Memilih tindakan yang sesuai tujuan dan kendala - Mendukung prioritas, mitigasi risiko, dan efisiensi.",
+    "Risiko/Pengembangan": "Berpotensi memilih tindakan tanpa cukup mempertimbangkan tujuan atau kendala - Latihan studi kasus, prioritas, akar penyebab, dan skenario risiko."
+  },
+  {
+    "Code": "KONSISTENSI",
+    "Nama Dimensi": "Konsistensi Penalaran",
+    "Definisi": "Kemampuan mempertahankan prinsip jawaban pada butir yang ekuivalen, menghindari kontradiksi, dan bekerja secara stabil.",
+    "Indikator Kerja": "Menjaga standar keputusan serta tidak mudah berubah tanpa informasi baru.",
+    "Butir": "M3-Q033, M3-Q034, M3-Q035, M3-Q036, M3-Q037, M3-Q038, M3-Q039, M3-Q040",
+    "Jumlah": 8,
+    "Skor Min": 0,
+    "Skor Maks": 8,
+    "Kekuatan/Contribution": "Stabil menerapkan prinsip yang sama - Mendukung kepatuhan prosedur dan keputusan yang dapat dipertanggungjawabkan.",
+    "Risiko/Pengembangan": "Keputusan dapat berubah tanpa dasar yang jelas atau aturan diterapkan tidak stabil - Gunakan decision log, kriteria keputusan, dan review berkala."
+  }
+]

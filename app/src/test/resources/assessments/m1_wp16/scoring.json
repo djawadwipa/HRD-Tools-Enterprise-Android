@@ -1,0 +1,17 @@
+{
+  "reverseQuestionIds": [
+    "M1-Q050",
+    "M1-Q052",
+    "M1-Q054",
+    "M1-Q056",
+    "M1-Q058",
+    "M1-Q060",
+    "M1-Q062",
+    "M1-Q064"
+  ],
+  "straightLineReviewThreshold": 0.8,
+  "balanceMin": 47,
+  "balanceMax": 53,
+  "formula": "50 + 12.5 * (meanPole1 - meanPole2)",
+  "contextFormula": "25 * (meanScored - 1)"
+}

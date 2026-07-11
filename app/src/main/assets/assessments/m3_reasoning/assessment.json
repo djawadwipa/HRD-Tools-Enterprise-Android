@@ -1,0 +1,18 @@
+{
+  "assessmentId": "SHRD-M3-RC40",
+  "code": "REASONING",
+  "name": "Tes Penalaran Kognitif Nonklinis",
+  "instrumentVersion": "1.1-pilot",
+  "scoringVersion": "1.1-pilot",
+  "schemaVersion": 1,
+  "strategy": "KEYED_CORRECTNESS",
+  "questionCount": 40,
+  "durationSeconds": 2700,
+  "estimatedDuration": "45 menit",
+  "strictCountdown": true,
+  "randomizeQuestions": true,
+  "randomizeOptions": true,
+  "instructions": "Pilih satu jawaban terbaik untuk setiap soal. Kerjakan secara mandiri. Timer berjalan selama 45 menit dan tes berakhir otomatis ketika waktu habis.",
+  "disclaimer": "Skor adalah indikator penalaran nonklinis, bukan IQ klinis dan bukan pengganti asesmen profesional oleh psikolog.",
+  "resultType": "REASONING_SCORE"
+}

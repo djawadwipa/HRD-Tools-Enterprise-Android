@@ -1,0 +1,82 @@
+[
+  {
+    "metric": "PILOT_INDEX",
+    "lower_inclusive": 85,
+    "upper_inclusive": 100,
+    "category": "Sangat Tinggi",
+    "interpretasi": "Indeks pilot sangat kuat; tetap verifikasi konteks jabatan.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "PILOT_INDEX",
+    "lower_inclusive": 75,
+    "upper_inclusive": 84.99,
+    "category": "Tinggi",
+    "interpretasi": "Di atas standar pilot yang dikonfigurasi.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "PILOT_INDEX",
+    "lower_inclusive": 60,
+    "upper_inclusive": 74.99,
+    "category": "Sedang",
+    "interpretasi": "Berada pada rentang memadai.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "PILOT_INDEX",
+    "lower_inclusive": 40,
+    "upper_inclusive": 59.99,
+    "category": "Perlu Verifikasi",
+    "interpretasi": "Baca bersama kondisi administrasi dan bukti lain.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "PILOT_INDEX",
+    "lower_inclusive": 0,
+    "upper_inclusive": 39.99,
+    "category": "Rendah",
+    "interpretasi": "Relatif rendah dalam kondisi tes; bukan otomatis tidak layak.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "CONSISTENCY",
+    "lower_inclusive": 85,
+    "upper_inclusive": 100,
+    "category": "Sangat stabil",
+    "interpretasi": "Variasi kecil; tidak ada penurunan material.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "CONSISTENCY",
+    "lower_inclusive": 70,
+    "upper_inclusive": 84.99,
+    "category": "Stabil",
+    "interpretasi": "Variasi wajar tanpa perubahan mutu mengkhawatirkan.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "CONSISTENCY",
+    "lower_inclusive": 55,
+    "upper_inclusive": 69.99,
+    "category": "Cukup stabil",
+    "interpretasi": "Perubahan perlu dibaca bersama pola kesalahan.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "CONSISTENCY",
+    "lower_inclusive": 40,
+    "upper_inclusive": 54.99,
+    "category": "Kurang stabil",
+    "interpretasi": "Verifikasi distraksi, strategi, dan ketahanan fokus.",
+    "status": "PILOT"
+  },
+  {
+    "metric": "CONSISTENCY",
+    "lower_inclusive": 0,
+    "upper_inclusive": 39.99,
+    "category": "Tidak stabil",
+    "interpretasi": "Jangan gunakan tanpa pemeriksaan kondisi dan tes lanjutan.",
+    "status": "PILOT"
+  }
+]

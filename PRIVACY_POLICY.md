@@ -1,38 +1,29 @@
-# Kebijakan Privasi — Sinergi HRD Enterprise
+# Kebijakan Privasi — Sinergi HRD Enterprise v3.0
 
-**Developer:** Djawa Dwipa  
-**Email:** fanyagung@gmail.com
+Sinergi HRD memproses data peserta, jawaban asesmen, waktu respons, event integritas, hasil, dan catatan assessor secara lokal pada perangkat kecuali organisasi menambahkan layanan sinkronisasi terpisah.
 
-Sinergi HRD Enterprise memproses profil peserta, jawaban, hasil asesmen, timing pertanyaan, event proctoring, KPI, dan analitik operasional secara lokal pada perangkat.
+## Data yang dapat disimpan
 
-## Data yang disimpan
-
-- Profil peserta dan kode peserta
-- Jawaban dan hasil asesmen
-- Waktu per pertanyaan
-- Perpindahan aplikasi dan tindakan yang diblokir selama ujian
-- Paket asesmen dan assignment
-- Template posisi, bobot KPI, operational fit, skenario kompensasi, dan KPI aktual
-- Akun lokal, role, hash PIN, dan audit trail
-
-## Proctoring
-
-Sistem mencatat kejadian teknis seperti aplikasi masuk background, durasi di luar aplikasi, tindakan paste yang diblokir, dan timeout. Data ini adalah indikator pemeriksaan dan tidak secara otomatis membuktikan kecurangan.
-
-Aplikasi tidak menyalakan kamera atau mikrofon untuk proctoring. Aplikasi tidak membaca isi clipboard global. Pada layar ujian, sistem dapat mengaktifkan proteksi screenshot/casting.
+- identitas minimum peserta;
+- jawaban asesmen;
+- waktu dan perubahan jawaban;
+- sesi, pindah aplikasi, dan status integritas;
+- skor, kategori, profil, dan interpretasi;
+- catatan assessor, paket, KPI, serta Operational Fit;
+- audit tindakan administrator.
 
 ## Biometrik
 
-Fingerprint atau pengenalan wajah diproses oleh dialog biometrik sistem Android. Aplikasi tidak menerima atau menyimpan template biometrik. Aplikasi hanya menerima hasil berhasil/gagal dari sistem.
-
-## Izin
-
-Aplikasi tidak meminta akses kontak, SMS, call log, lokasi, kamera, atau mikrofon. File ekspor dipilih melalui mekanisme dokumen Android dan dibagikan melalui FileProvider.
+Aplikasi menggunakan Android BiometricPrompt. Template fingerprint atau wajah tidak dibaca atau disimpan oleh aplikasi; verifikasi dikelola oleh sistem Android.
 
 ## Backup
 
-Backup JSON tidak menyertakan akun pengguna, hash PIN, konfigurasi biometrik, sesi login, atau audit log. Pengguna bertanggung jawab menjaga file backup karena dapat memuat data peserta dan asesmen.
+Backup dapat memuat peserta, asesmen, jawaban, hasil, paket, proctoring, dan konfigurasi operasional. Hash PIN, kredensial pengguna, konfigurasi biometrik, sesi login, dan audit log tidak diekspor. Pengguna bertanggung jawab menyimpan file backup secara aman.
 
-## Hak pengguna
+## Penggunaan hasil
 
-Admin dapat mengekspor, menghapus, membackup, atau merestore data lokal. Penghapusan aplikasi dapat menghapus data lokal yang belum dibackup.
+Hasil asesmen bersifat non-diagnostik dan tidak boleh menjadi satu-satunya dasar keputusan ketenagakerjaan berisiko tinggi.
+
+## Kontak
+
+Djawa Dwipa — fanyagung@gmail.com

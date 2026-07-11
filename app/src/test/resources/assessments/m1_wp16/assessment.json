@@ -1,0 +1,18 @@
+{
+  "assessmentId": "SHRD-M1-WP16",
+  "code": "WP16",
+  "name": "16 Tipe Preferensi Kerja",
+  "instrumentVersion": "1.1.0",
+  "scoringVersion": "1.1.0",
+  "schemaVersion": 1,
+  "strategy": "BIPOLAR_PREFERENCE",
+  "questionCount": 64,
+  "durationSeconds": 0,
+  "estimatedDuration": "10–15 menit",
+  "strictCountdown": false,
+  "randomizeQuestions": false,
+  "randomizeOptions": false,
+  "instructions": "Jawablah berdasarkan cara Anda paling sering bekerja dalam enam bulan terakhir, bukan jawaban yang dianggap ideal. Tidak ada tipe yang lebih baik. Seluruh 64 pernyataan wajib dijawab.",
+  "disclaimer": "Instrumen pilot non-diagnostik. Hasil memetakan preferensi kerja dan harus diverifikasi melalui wawancara, observasi, rekam kinerja, dan bukti lain.",
+  "resultType": "PREFERENCE_PROFILE"
+}

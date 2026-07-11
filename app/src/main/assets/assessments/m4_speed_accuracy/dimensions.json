@@ -1,0 +1,66 @@
+[
+  {
+    "dimension_id": "KETELITIAN_VISUAL",
+    "nama": "Ketelitian visual",
+    "tipe": "Item",
+    "definisi_operasional": "Membedakan kode identik dan kode yang berubah.",
+    "indikator_utama": "Akurasi subtes A; tipe kesalahan.",
+    "sumber_data": "Subtes A"
+  },
+  {
+    "dimension_id": "VERIFIKASI_DATA",
+    "nama": "Verifikasi data",
+    "tipe": "Item",
+    "definisi_operasional": "Membandingkan data sumber dan input.",
+    "indikator_utama": "Akurasi subtes B; false accept/reject.",
+    "sumber_data": "Subtes B"
+  },
+  {
+    "dimension_id": "DETEKSI_ANOMALI",
+    "nama": "Deteksi anomali",
+    "tipe": "Item",
+    "definisi_operasional": "Menemukan lokasi kesalahan administratif.",
+    "indikator_utama": "Ketepatan lokasi; false negative.",
+    "sumber_data": "Subtes C"
+  },
+  {
+    "dimension_id": "FOKUS_BERKELANJUTAN",
+    "nama": "Fokus berkelanjutan",
+    "tipe": "Item + log",
+    "definisi_operasional": "Mempertahankan aturan respons pada tugas repetitif.",
+    "indikator_utama": "Akurasi/blok; omission; pola penurunan.",
+    "sumber_data": "Subtes D"
+  },
+  {
+    "dimension_id": "KECEPATAN_KERJA",
+    "nama": "Kecepatan kerja",
+    "tipe": "Turunan",
+    "definisi_operasional": "Jumlah respons atau jawaban benar per menit.",
+    "indikator_utama": "C/T dan R/T.",
+    "sumber_data": "Seluruh respons"
+  },
+  {
+    "dimension_id": "KONSISTENSI",
+    "nama": "Konsistensi",
+    "tipe": "Turunan",
+    "definisi_operasional": "Stabilitas throughput dan akurasi antarempat blok.",
+    "indikator_utama": "CV throughput; rentang akurasi; decline.",
+    "sumber_data": "Subtes D"
+  },
+  {
+    "dimension_id": "STABILITAS_PERFORMA",
+    "nama": "Stabilitas performa",
+    "tipe": "Turunan",
+    "definisi_operasional": "Perubahan level kerja dari awal ke akhir.",
+    "indikator_utama": "Persentase perubahan blok 1 ke blok 4.",
+    "sumber_data": "Subtes D"
+  },
+  {
+    "dimension_id": "JUMLAH_KESALAHAN",
+    "nama": "Jumlah kesalahan",
+    "tipe": "Turunan",
+    "definisi_operasional": "Frekuensi respons yang menyimpang dari kunci.",
+    "indikator_utama": "Wrong count; error ratio.",
+    "sumber_data": "Seluruh respons"
+  }
+]

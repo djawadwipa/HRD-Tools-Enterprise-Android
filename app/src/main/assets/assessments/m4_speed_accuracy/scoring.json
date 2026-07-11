@@ -1,0 +1,31 @@
+{
+  "parameters": {
+    "assessment_version": "3.0-PILOT",
+    "active_items": 159,
+    "practice_items": 10,
+    "active_duration": 22,
+    "focus_block_duration": 2,
+    "minimum_valid_focus_blocks": 4,
+    "max_material_interruption": 30,
+    "minimum_presented_fraction": 0.5,
+    "target_correct_speed": 6,
+    "speed_high_threshold": 85,
+    "speed_low_threshold": 65,
+    "accuracy_high_threshold": 95,
+    "accuracy_low_threshold": 90,
+    "consistency_stable_threshold": 70,
+    "risk_high_accuracy_threshold": 85,
+    "unit_test_tolerance": 0.01
+  },
+  "formulas": {
+    "completionSpeed": "C / T",
+    "correctSpeed": "R / T",
+    "accuracy": "R / (R + W) * 100",
+    "errorRatio": "W / (R + W) * 100",
+    "trueOmission": "O / presented * 100",
+    "notReached": "U / N * 100",
+    "speedNorm": "min(100, correctSpeed / targetCorrectSpeed * 100)",
+    "consistency": "0.50*throughputStability + 0.30*accuracyStability + 0.20*declineControl",
+    "pilotIndex": "0.35*speedNorm + 0.45*accuracy + 0.20*consistency"
+  }
+}

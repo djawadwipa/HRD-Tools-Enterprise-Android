@@ -1,0 +1,2562 @@
+[
+  {
+    "id": "M2-Q001",
+    "order": 1,
+    "text": "Saya menetapkan sasaran yang menantang dan mengejar hasil yang terukur.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q002",
+    "order": 2,
+    "text": "Saya mudah membangun hubungan kerja dengan orang yang baru dikenal.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q003",
+    "order": 3,
+    "text": "Saya menjaga ritme kerja yang konsisten dari awal sampai akhir.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q004",
+    "order": 4,
+    "text": "Saya memeriksa data penting sebelum menyimpulkan atau menyampaikan hasil.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q005",
+    "order": 5,
+    "text": "Saya dapat menghidupkan diskusi dan meningkatkan energi kelompok.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q006",
+    "order": 6,
+    "text": "Saya menggunakan standar yang jelas untuk menilai kualitas pekerjaan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q007",
+    "order": 7,
+    "text": "Saya bergerak cepat ketika melihat peluang untuk memperbaiki hasil.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q008",
+    "order": 8,
+    "text": "Saya sabar mendampingi orang lain mempelajari proses atau tugas baru.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q009",
+    "order": 9,
+    "text": "Orang lain dapat mengandalkan saya untuk menindaklanjuti komitmen.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q010",
+    "order": 10,
+    "text": "Saya bersedia mengambil keputusan meskipun informasi belum sepenuhnya lengkap.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q011",
+    "order": 11,
+    "text": "Saya cepat melihat ketidakkonsistenan, kesalahan, atau informasi yang hilang.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q012",
+    "order": 12,
+    "text": "Saya menyesuaikan cara berkomunikasi agar orang lain merasa terlibat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q013",
+    "order": 13,
+    "text": "Saya meminta bukti yang cukup sebelum menerima sebuah klaim.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q014",
+    "order": 14,
+    "text": "Saya memberi dukungan praktis ketika rekan kerja menghadapi kesulitan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q015",
+    "order": 15,
+    "text": "Saya memengaruhi orang lain melalui antusiasme, cerita, atau gambaran besar.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q016",
+    "order": 16,
+    "text": "Saya langsung menghadapi hambatan yang mengganggu pencapaian target.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q017",
+    "order": 17,
+    "text": "Saya memprioritaskan pekerjaan yang memberi dampak terbesar.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q018",
+    "order": 18,
+    "text": "Saya secara aktif menjaga jaringan hubungan kerja.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q019",
+    "order": 19,
+    "text": "Saya nyaman bekerja dengan proses yang jelas dan dapat diprediksi.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q020",
+    "order": 20,
+    "text": "Saya menyusun langkah kerja secara rinci untuk mengurangi kesalahan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q021",
+    "order": 21,
+    "text": "Saya mencari peluang untuk berkolaborasi daripada bekerja sepenuhnya sendiri.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q022",
+    "order": 22,
+    "text": "Saya mendokumentasikan keputusan dan perubahan penting.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q023",
+    "order": 23,
+    "text": "Saya tetap bersemangat ketika ada unsur kompetisi atau tantangan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q024",
+    "order": 24,
+    "text": "Saya mendengarkan sampai tuntas sebelum memberi tanggapan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q025",
+    "order": 25,
+    "text": "Saya mampu menjaga ketenangan ketika tekanan kerja meningkat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q026",
+    "order": 26,
+    "text": "Dalam situasi ambigu, saya cenderung mengambil kendali agar pekerjaan bergerak.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q027",
+    "order": 27,
+    "text": "Saya memperhatikan presisi ketika hasil pekerjaan akan digunakan orang lain.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q028",
+    "order": 28,
+    "text": "Saya terbiasa menyampaikan apresiasi dan pengakuan kepada rekan kerja.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q029",
+    "order": 29,
+    "text": "Saya mempertimbangkan risiko dan konsekuensi sebelum menjalankan rencana.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q030",
+    "order": 30,
+    "text": "Saya berusaha menjaga kerja sama ketika muncul perbedaan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q031",
+    "order": 31,
+    "text": "Saya membantu tim melihat kemungkinan positif ketika suasana menurun.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q032",
+    "order": 32,
+    "text": "Saya berani mempertanyakan cara lama yang menghambat pencapaian.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q033",
+    "order": 33,
+    "text": "Saya mempertahankan dorongan kerja sampai sasaran tercapai.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q034",
+    "order": 34,
+    "text": "Saya melibatkan pihak yang relevan sebelum dukungan mereka benar-benar dibutuhkan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q035",
+    "order": 35,
+    "text": "Saya menyesuaikan diri terhadap perubahan secara bertahap dan terencana.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q036",
+    "order": 36,
+    "text": "Saya meminta definisi atau kriteria yang lebih jelas ketika instruksi ambigu.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q037",
+    "order": 37,
+    "text": "Saya peka terhadap suasana sosial dan dinamika hubungan dalam tim.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q038",
+    "order": 38,
+    "text": "Saya menggunakan pengecekan kualitas sebelum pekerjaan dinyatakan selesai.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q039",
+    "order": 39,
+    "text": "Saya menilai kemajuan terutama dari output dan hasil yang terlihat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q040",
+    "order": 40,
+    "text": "Saya memegang komitmen jangka panjang meskipun hasilnya tidak langsung terlihat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q041",
+    "order": 41,
+    "text": "Saya memastikan transisi pekerjaan tidak membuat orang lain kehilangan arah.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q042",
+    "order": 42,
+    "text": "Saya bersedia membicarakan kesenjangan kinerja secara langsung.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q043",
+    "order": 43,
+    "text": "Saya berusaha memisahkan fakta, asumsi, dan pendapat dalam diskusi.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q044",
+    "order": 44,
+    "text": "Saya nyaman mempresentasikan ide di depan kelompok.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q045",
+    "order": 45,
+    "text": "Saya lebih nyaman ketika memiliki waktu untuk menelaah pekerjaan penting.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q046",
+    "order": 46,
+    "text": "Saya menyukai rutinitas yang membantu tim bekerja secara konsisten.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q047",
+    "order": 47,
+    "text": "Saya dapat membangun dukungan informal untuk sebuah gagasan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q048",
+    "order": 48,
+    "text": "Saya bekerja paling efektif ketika diberi ruang mengambil tindakan.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "NORMAL",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q049",
+    "order": 49,
+    "text": "Saya biasanya menunggu kepastian lengkap sebelum mulai bertindak.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q050",
+    "order": 50,
+    "text": "Saya lebih menyukai interaksi kerja sesedikit mungkin.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q051",
+    "order": 51,
+    "text": "Saya cepat bosan ketika harus mengikuti rutinitas yang sama.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q052",
+    "order": 52,
+    "text": "Saya nyaman mengirim hasil kerja tanpa pemeriksaan akhir.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q053",
+    "order": 53,
+    "text": "Saya jarang membagikan gagasan kecuali diminta secara langsung.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q054",
+    "order": 54,
+    "text": "Kesalahan kecil biasanya tidak perlu diperhatikan selama target utama tercapai.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q055",
+    "order": 55,
+    "text": "Walaupun tenggat mendesak, saya menghindari mendorong ritme kerja orang lain.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q056",
+    "order": 56,
+    "text": "Perubahan mendadak biasanya tidak mengganggu ritme kerja saya.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q057",
+    "order": 57,
+    "text": "Saya sering mengganti metode di tengah pekerjaan tanpa alasan yang kuat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q058",
+    "order": 58,
+    "text": "Saya lebih nyaman bila orang lain menentukan prioritas utama pekerjaan saya.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q059",
+    "order": 59,
+    "text": "Saya lebih mengandalkan intuisi meskipun data menunjukkan arah berbeda.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q060",
+    "order": 60,
+    "text": "Saya merasa sulit memulai percakapan dengan orang yang belum saya kenal.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q061",
+    "order": 61,
+    "text": "Prosedur boleh dilewati bila hal itu membuat pekerjaan lebih cepat.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_K",
+    "targetPole": "K",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q062",
+    "order": 62,
+    "text": "Saya lebih menyukai intensitas singkat daripada kesinambungan kerja.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_S",
+    "targetPole": "S",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q063",
+    "order": 63,
+    "text": "Saya tetap fokus pada tugas meskipun hubungan kerja menjadi terganggu.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_R",
+    "targetPole": "R",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  },
+  {
+    "id": "M2-Q064",
+    "order": 64,
+    "text": "Ketika keputusan saya ditentang, saya cenderung segera mundur dari posisi tersebut.",
+    "type": "LIKERT",
+    "options": [
+      {
+        "code": "OPT-1",
+        "label": "Sangat Tidak Menggambarkan",
+        "value": 1
+      },
+      {
+        "code": "OPT-2",
+        "label": "Tidak Menggambarkan",
+        "value": 2
+      },
+      {
+        "code": "OPT-3",
+        "label": "Kadang-kadang / Netral",
+        "value": 3
+      },
+      {
+        "code": "OPT-4",
+        "label": "Menggambarkan",
+        "value": 4
+      },
+      {
+        "code": "OPT-5",
+        "label": "Sangat Menggambarkan",
+        "value": 5
+      }
+    ],
+    "dimensionId": "M2_H",
+    "targetPole": "H",
+    "scoreDirection": "REVERSE",
+    "weight": 1.0,
+    "required": true,
+    "active": true,
+    "version": "1.1.0"
+  }
+]

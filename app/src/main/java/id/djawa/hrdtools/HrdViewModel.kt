@@ -102,7 +102,24 @@ class HrdViewModel(
         if (role() != UserRole.VIEWER.name) repository.deleteResult(result, actor(), role())
     }
 
-    fun saveResult(participantId: Long, type: String, score: Double, summary: String, details: String) = viewModelScope.launch {
+    fun saveResult(
+        participantId: Long,
+        type: String,
+        score: Double,
+        summary: String,
+        details: String,
+        instrumentVersion: String = "",
+        scoringVersion: String = "",
+        schemaVersion: String = "1",
+        definitionChecksum: String = "",
+        sessionId: String = "",
+        isLegacy: Boolean = false,
+        category: String = "",
+        profileCode: String = "",
+        resultStatus: String = "COMPLETED",
+        qualityStatus: String = "OK",
+        dimensionScores: Map<String, Double> = emptyMap()
+    ) = viewModelScope.launch {
         if (role() != UserRole.VIEWER.name) {
             repository.insertResult(
                 AssessmentResultEntity(
@@ -110,10 +127,21 @@ class HrdViewModel(
                     type = type,
                     score = score,
                     summary = summary,
-                    details = details
+                    details = details,
+                    instrumentVersion = instrumentVersion,
+                    scoringVersion = scoringVersion,
+                    schemaVersion = schemaVersion,
+                    definitionChecksum = definitionChecksum,
+                    sessionId = sessionId,
+                    isLegacy = isLegacy
                 ),
                 actor(),
-                role()
+                role(),
+                category = category,
+                profileCode = profileCode,
+                resultStatus = resultStatus,
+                qualityStatus = qualityStatus,
+                dimensionScores = dimensionScores
             )
         }
     }
@@ -143,6 +171,9 @@ class HrdViewModel(
         return session
     }
 
+    suspend fun getCustomResponsesForSession(sessionId: String) =
+        repository.getCustomResponsesForSession(sessionId)
+
     suspend fun recordQuestionOpened(sessionId: String, questionIndex: Int) =
         repository.recordQuestionOpened(sessionId, questionIndex)
 
@@ -151,6 +182,14 @@ class HrdViewModel(
 
     suspend fun recordQuestionAnswered(sessionId: String, questionIndex: Int) =
         repository.recordQuestionAnswered(sessionId, questionIndex)
+
+    suspend fun recordCustomResponse(
+        sessionId: String,
+        questionId: String,
+        selectedOption: String,
+        numericValue: Double?,
+        status: String = "ANSWERED"
+    ) = repository.recordCustomResponse(sessionId, questionId, selectedOption, numericValue, status)
 
     suspend fun recordBackgroundStart(sessionId: String, questionIndex: Int) =
         repository.recordBackgroundStart(sessionId, questionIndex)

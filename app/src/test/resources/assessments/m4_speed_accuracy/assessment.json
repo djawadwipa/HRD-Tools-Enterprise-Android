@@ -1,0 +1,45 @@
+{
+  "assessmentId": "SHRD-M4-SAW",
+  "code": "SPEED_ACCURACY",
+  "name": "Tes Kecepatan dan Akurasi Kerja",
+  "instrumentVersion": "3.0-PILOT",
+  "scoringVersion": "3.0-PILOT",
+  "schemaVersion": 1,
+  "strategy": "TIMED_SPEED_ACCURACY",
+  "questionCount": 159,
+  "practiceCount": 10,
+  "durationSeconds": 1320,
+  "estimatedDuration": "22 menit aktif + ±3 menit latihan",
+  "strictCountdown": true,
+  "randomizeQuestions": false,
+  "randomizeOptions": false,
+  "instructions": "Kerjakan secepat mungkin tanpa mengorbankan ketelitian. Setiap subtes memiliki batas waktu sendiri dan berpindah otomatis ketika waktu habis.",
+  "disclaimer": "Instrumen kerja nonklinis. Indeks pilot bukan norma psikometrik final dan tidak boleh menjadi satu-satunya dasar keputusan ketenagakerjaan.",
+  "resultType": "PERFORMANCE_PROFILE",
+  "subtests": [
+    {
+      "id": "A",
+      "name": "Pencocokan Kode",
+      "durationSeconds": 240,
+      "activeItems": 40
+    },
+    {
+      "id": "B",
+      "name": "Verifikasi Data",
+      "durationSeconds": 300,
+      "activeItems": 30
+    },
+    {
+      "id": "C",
+      "name": "Deteksi Kesalahan",
+      "durationSeconds": 300,
+      "activeItems": 25
+    },
+    {
+      "id": "D",
+      "name": "Fokus Berkelanjutan",
+      "durationSeconds": 480,
+      "activeItems": 64
+    }
+  ]
+}

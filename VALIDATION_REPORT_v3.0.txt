@@ -1,0 +1,113 @@
+SINERGI HRD ENTERPRISE v3.0 — VALIDATION REPORT
+Custom Assessment Engine
+Date: 2026-07-11
+
+1. SOURCE INSTRUMENTS
+- 16 Tipe Preferensi Kerja.docx / .xlsx
+- 4 Gaya Perilaku Kerja.docx / .xlsx
+- Test Penalaran Kognitif Nonklinis.docx / .xlsx
+- Kecepatan Akurasi.docx / .xlsx
+
+Workbook inventory:
+- M1: 13 sheets; 530 formulas.
+- M2: 14 sheets; 870 formulas.
+- M3: 14 sheets; 2,042 formulas.
+- M4: 17 sheets; 1,072 formulas.
+
+2. RUNTIME ASSESSMENT PACKAGE
+- M1: 64 active questions.
+- M2: 64 active questions.
+- M3: 40 active questions.
+- M4: 159 active questions + 10 practice questions.
+- Total: 327 active scored items + 10 practice items.
+- JSON files: 33 including global catalog.
+- Duplicate question IDs: none.
+- Duplicate option codes within a question: none.
+- Correct-answer keys: all found in their option sets.
+- Dimension references: valid.
+- Manifest active item counts: match package data.
+
+3. PACKAGE INTEGRITY
+Calculated SHA-256 values:
+- m1_wp16: 1cdfe8929255ebcb67cb703ba939c204274fb90602e60664acc2301d362e5b49
+- m2_wbs4: ee16791bcd0cebe00b7d46b427e8e4b11fe753fd4daae4c3172e42ed040375ac
+- m3_reasoning: 24ee6aeef1880b918aaee567c75d8f373abbba3a61b988573143d10ed1a8f198
+- m4_speed_accuracy: ea21654645712b1ba09e0e1bc965bb2e1243e93365065de2a54c55c32a3e2ea4
+
+Result: CHECKSUM_VERIFICATION_OK.
+Runtime loader validates safe filenames, duplicate package entries, checksum,
+assessment ID, active item count, duplicate question/option IDs, correct keys,
+and dimension references before loading an assessment.
+
+4. GOLDEN SCORING TESTS
+- M1: 6 golden cases.
+- M2: 7 golden cases.
+- M3: 8 golden cases.
+- M4: 4 golden cases.
+- Total: 25 cases.
+
+Kotlin/JVM compilation and execution result:
+GOLDEN_TESTS_OK
+
+Additional pure JVM checks:
+- Integrity policy and persistent timer policy: PASS.
+- PBKDF2 PIN hash/verify and PIN validation: PASS.
+- CSV quoted-comma import/export: PASS.
+
+5. MODULE 4 PERFORMANCE RUNNER
+- Practice is separated from scored items.
+- A, B, and C have independent timers.
+- D is divided into D1–D4, each with a fixed two-minute timer.
+- Automatic block/subtest transition is implemented.
+- OMITTED and NOT_REACHED are stored separately.
+- Correct-speed uses effective active-session time.
+- Four focus blocks feed the consistency calculation.
+- A session is withheld when all required focus blocks are not started or an
+  integrity policy invalidates the session.
+
+6. DATABASE MIGRATION
+- Room schema version: 4.
+- Migration path: MIGRATION_3_4.
+- Six metadata/legacy columns added to assessment_results.
+- Legacy MBTI/DISC/IQ/TYPING records are marked isLegacy=1.
+- Existing package module IDs are mapped to WP16/WBS4/REASONING/SPEED_ACCURACY.
+- 11 custom-assessment tables created.
+
+SQLite validation result:
+MIGRATION_3_4_SQLITE_OK 11 tables 39 statements
+
+No fallbackToDestructiveMigration() is used.
+
+7. RESOURCE AND WORKFLOW VALIDATION
+- Android XML files parsed: 11 — PASS.
+- GitHub Actions YAML files parsed: 2 — PASS.
+- PNG brand/launcher assets verified: 21 — PASS.
+- WebView/PWA/React/Vite/Capacitor/Cordova source scan: none found.
+- Active UI label scan: no active MBTI/DiSC/IQ/Typing labels; remaining matches
+  are restricted to legacy migration/report compatibility.
+- Placeholder scan (XXX/TODO/Coming Soon): none found in app source.
+- Static Kotlin parser/signature-pattern scan: no suspicious parse,
+  redeclaration, named-argument, or missing-argument patterns found.
+
+8. FULL ANDROID GRADLE BUILD
+Command attempted:
+./gradlew testDebugUnitTest lintDebug assembleDebug
+
+The environment could not download Gradle 8.9 because external DNS/network
+access was unavailable. Exact primary error:
+java.net.UnknownHostException: services.gradle.org
+
+Therefore this report does NOT claim that a full Android APK was built locally.
+The included GitHub Actions workflow will run unit tests, lint, and assembleDebug
+in GitHub. Expected debug artifact name:
+Sinergi-HRD-Custom-v3.0-Debug-APK
+
+9. FINAL STATUS
+- Source package prepared for GitHub/Android Studio.
+- Four custom instruments replace the four active v2.1 instruments.
+- v2.1 results remain available as Legacy Assessment v2.1.
+- Branding, PIN, biometric access, roles, proctoring, reports, backup/restore,
+  Operational Fit, and enterprise features are retained or remapped.
+- Instruments remain pilot, non-diagnostic products and require empirical
+  reliability, validity, fairness, item analysis, and local norms before
+  high-stakes use.

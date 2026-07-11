@@ -37,14 +37,14 @@ fun AssessmentsScreen(
         Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = 24.dp)
     ) {
-        item { ScreenHeader("Asesmen", "Pilih peserta, tes individual, atau paket Sinergi Enterprise.") }
+        item { ScreenHeader("Asesmen", "Pilih peserta, instrumen individual, atau paket Sinergi Enterprise.") }
         item {
             Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
                 Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Icon(Icons.Rounded.VerifiedUser, null, tint = MaterialTheme.colorScheme.secondary)
                     Column {
                         Text(if (strictMode) "Mode Ujian Ketat Aktif" else "Mode Ujian Standar", style = MaterialTheme.typography.titleMedium)
-                        Text("Timer mulai saat tes dibuka. Back, pindah aplikasi, dan paste dicatat sesuai kebijakan Admin.", style = MaterialTheme.typography.bodySmall)
+                        Text("Timer dan proctoring mengikuti kebijakan masing-masing instrumen.", style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }
@@ -90,7 +90,10 @@ fun AssessmentsScreen(
                             Column(Modifier.padding(16.dp)) {
                                 Text(pack.name, style = MaterialTheme.typography.titleMedium)
                                 Text(pack.description)
-                                Text("${pack.moduleList().joinToString(" • ")} • ${pack.timeLimitMinutes} menit", style = MaterialTheme.typography.bodySmall)
+                                Text(
+                                    "${pack.moduleList().mapNotNull { AssessmentType.fromStored(it)?.label }.joinToString(" • ")} • ${pack.timeLimitMinutes} menit",
+                                    style = MaterialTheme.typography.bodySmall
+                                )
                             }
                         }
                     }
@@ -105,10 +108,16 @@ fun AssessmentsScreen(
 @Composable
 private fun AssessmentCard(type: AssessmentType, onClick: () -> Unit) {
     val icon: ImageVector = when (type) {
-        AssessmentType.MBTI -> Icons.Rounded.Psychology
-        AssessmentType.DISC -> Icons.Rounded.Groups
-        AssessmentType.IQ -> Icons.Rounded.Extension
-        AssessmentType.TYPING -> Icons.Rounded.Keyboard
+        AssessmentType.WP16 -> Icons.Rounded.Psychology
+        AssessmentType.WBS4 -> Icons.Rounded.Groups
+        AssessmentType.REASONING -> Icons.Rounded.Extension
+        AssessmentType.SPEED_ACCURACY -> Icons.Rounded.FactCheck
+    }
+    val detail = when (type) {
+        AssessmentType.WP16 -> "64 pernyataan • 10–15 menit • 4 dimensi bipolar + 2 indeks"
+        AssessmentType.WBS4 -> "64 pernyataan • 12–18 menit • gaya H, R, S, dan K"
+        AssessmentType.REASONING -> "40 soal • 45 menit • 5 dimensi penalaran"
+        AssessmentType.SPEED_ACCURACY -> "159 butir aktif + 10 latihan • 22 menit aktif"
     }
     Card(onClick = onClick, Modifier.padding(horizontal = 16.dp, vertical = 7.dp).fillMaxWidth()) {
         Row(Modifier.padding(18.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -116,15 +125,7 @@ private fun AssessmentCard(type: AssessmentType, onClick: () -> Unit) {
             Column(Modifier.weight(1f)) {
                 Text(type.label, style = MaterialTheme.typography.titleMedium)
                 Text(type.minutes, style = MaterialTheme.typography.bodySmall)
-                Text(
-                    when (type) {
-                        AssessmentType.MBTI -> "32 pernyataan orisinal • timer 10 menit"
-                        AssessmentType.DISC -> "24 indikator perilaku • timer 8 menit"
-                        AssessmentType.IQ -> "20 soal penalaran • timer 15 menit"
-                        AssessmentType.TYPING -> "WPM, CPM, akurasi • timer 60 detik"
-                    },
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                Text(detail, style = MaterialTheme.typography.bodyMedium)
             }
             Icon(Icons.Rounded.ChevronRight, null)
         }

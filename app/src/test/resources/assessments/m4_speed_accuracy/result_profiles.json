@@ -1,0 +1,62 @@
+[
+  {
+    "profile_id": "FAST_ACCURATE",
+    "nama_profil": "Cepat - Teliti",
+    "kriteria_ringkas": "Kecepatan tinggi; akurasi tinggi.",
+    "kekuatan": "Volume kerja dan kontrol kualitas kuat.",
+    "area_pengembangan": "Cek ketahanan pada durasi panjang dan risiko overconfidence.",
+    "catatan_pewawancara": "Bagaimana Anda mencegah salah input saat volume tinggi?",
+    "verifikasi": "Work sample data kritis; STAR kontrol mutu.",
+    "risk_default": "Rendah"
+  },
+  {
+    "profile_id": "FAST_RISKY",
+    "nama_profil": "Cepat - Berisiko",
+    "kriteria_ringkas": "Kecepatan tinggi; akurasi rendah.",
+    "kekuatan": "Respons dan throughput cepat.",
+    "area_pengembangan": "Perkuat pemeriksaan ulang, checklist, dan kontrol silang.",
+    "catatan_pewawancara": "Ceritakan kesalahan akibat terburu-buru dan tindakan koreksinya.",
+    "verifikasi": "Simulasi dengan konsekuensi kesalahan nyata.",
+    "risk_default": "Tinggi"
+  },
+  {
+    "profile_id": "DELIBERATE_ACCURATE",
+    "nama_profil": "Deliberatif - Akurat",
+    "kriteria_ringkas": "Tempo rendah; akurasi tinggi.",
+    "kekuatan": "Kualitas pada tugas detail-kritis.",
+    "area_pengembangan": "Tingkatkan tempo tanpa mengurangi kontrol.",
+    "catatan_pewawancara": "Bagaimana Anda mengelola SLA ketika tugas perlu sangat teliti?",
+    "verifikasi": "Work sample berbatas waktu.",
+    "risk_default": "Sedang"
+  },
+  {
+    "profile_id": "BALANCED_STABLE",
+    "nama_profil": "Seimbang - Stabil",
+    "kriteria_ringkas": "Tempo dan akurasi memadai; variasi kecil.",
+    "kekuatan": "Ritme kerja terkendali.",
+    "area_pengembangan": "Optimalkan target sesuai kompleksitas jabatan.",
+    "catatan_pewawancara": "Metode apa yang membantu menjaga ritme stabil?",
+    "verifikasi": "Simulasi jabatan standar.",
+    "risk_default": "Rendah"
+  },
+  {
+    "profile_id": "SLOW_UNSTABLE",
+    "nama_profil": "Lambat - Tidak Stabil",
+    "kriteria_ringkas": "Tempo rendah; mutu berubah.",
+    "kekuatan": "Belum dapat disimpulkan.",
+    "area_pengembangan": "Periksa pemahaman instruksi, perangkat, strategi, dan kondisi.",
+    "catatan_pewawancara": "Apakah ada faktor yang mengganggu pengerjaan?",
+    "verifikasi": "Tes ulang paralel dan pemeriksaan kondisi.",
+    "risk_default": "Tinggi"
+  },
+  {
+    "profile_id": "WITHHELD",
+    "nama_profil": "Hasil Ditahan",
+    "kriteria_ringkas": "Sesi tidak valid atau data tidak lengkap.",
+    "kekuatan": "Tidak diinterpretasikan.",
+    "area_pengembangan": "Lakukan tes ulang setelah kondisi stabil.",
+    "catatan_pewawancara": "Konfirmasi gangguan dan pemahaman prosedur.",
+    "verifikasi": "Retest paket paralel.",
+    "risk_default": "Tes ulang"
+  }
+]

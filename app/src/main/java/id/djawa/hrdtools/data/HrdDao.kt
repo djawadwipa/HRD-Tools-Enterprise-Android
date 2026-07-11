@@ -95,6 +95,21 @@ interface HrdDao {
     @Query("SELECT * FROM model_calibrations ORDER BY id")
     suspend fun getModelCalibrations(): List<ModelCalibrationEntity>
 
+    @Query("SELECT * FROM custom_assessment_definitions ORDER BY assessmentId")
+    suspend fun getCustomDefinitions(): List<AssessmentDefinitionEntity>
+
+    @Query("SELECT * FROM custom_assessment_versions ORDER BY assessmentId, importedAt")
+    suspend fun getCustomVersions(): List<AssessmentVersionEntity>
+
+    @Query("SELECT * FROM custom_assessment_sessions ORDER BY startedAt")
+    suspend fun getCustomSessions(): List<CustomAssessmentSessionEntity>
+
+    @Query("SELECT * FROM custom_assessment_responses ORDER BY sessionId, questionId")
+    suspend fun getCustomResponses(): List<CustomAssessmentResponseEntity>
+
+    @Query("SELECT * FROM custom_assessment_results ORDER BY completedAt")
+    suspend fun getCustomResults(): List<CustomAssessmentResultEntity>
+
     @Query("SELECT COUNT(*) FROM assessment_packages")
     suspend fun packageCount(): Int
 
@@ -133,6 +148,66 @@ interface HrdDao {
 
     @Query("SELECT * FROM operational_fit_results WHERE roleTemplateId = :roleTemplateId ORDER BY createdAt")
     suspend fun getOperationalFitForRole(roleTemplateId: Long): List<OperationalFitResultEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomSession(item: CustomAssessmentSessionEntity)
+
+    @Query("SELECT * FROM custom_assessment_sessions WHERE sessionId = :sessionId LIMIT 1")
+    suspend fun getCustomSession(sessionId: String): CustomAssessmentSessionEntity?
+
+    @Query("SELECT COUNT(*) FROM custom_assessment_responses WHERE sessionId = :sessionId AND status = 'ANSWERED'")
+    suspend fun countAnsweredCustomResponses(sessionId: String): Int
+
+    @Query("SELECT * FROM custom_assessment_responses WHERE sessionId = :sessionId ORDER BY answeredAt")
+    suspend fun getCustomResponsesForSession(sessionId: String): List<CustomAssessmentResponseEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomResponse(item: CustomAssessmentResponseEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertCustomResult(item: CustomAssessmentResultEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomDefinition(item: AssessmentDefinitionEntity)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomVersion(item: AssessmentVersionEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomSections(items: List<AssessmentSectionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomDimensions(items: List<AssessmentDimensionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomQuestions(items: List<AssessmentQuestionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomOptions(items: List<AssessmentOptionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomScoringRule(item: ScoringRuleEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertCustomProfiles(items: List<ResultProfileEntity>)
+
+    @Query("DELETE FROM custom_assessment_sections WHERE assessmentId = :assessmentId")
+    suspend fun deleteCustomSections(assessmentId: String)
+
+    @Query("DELETE FROM custom_assessment_dimensions WHERE assessmentId = :assessmentId")
+    suspend fun deleteCustomDimensions(assessmentId: String)
+
+    @Query("DELETE FROM custom_assessment_questions WHERE assessmentId = :assessmentId")
+    suspend fun deleteCustomQuestions(assessmentId: String)
+
+    @Query("DELETE FROM custom_assessment_options WHERE assessmentId = :assessmentId")
+    suspend fun deleteCustomOptions(assessmentId: String)
+
+    @Query("DELETE FROM custom_scoring_rules WHERE assessmentId = :assessmentId")
+    suspend fun deleteCustomScoringRules(assessmentId: String)
+
+    @Query("DELETE FROM custom_result_profiles WHERE assessmentId = :assessmentId")
+    suspend fun deleteCustomProfiles(assessmentId: String)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertParticipant(participant: ParticipantEntity): Long
@@ -241,6 +316,27 @@ interface HrdDao {
 
     @Query("DELETE FROM model_calibrations")
     suspend fun deleteModelCalibrations()
+
+    @Query("DELETE FROM custom_assessment_results")
+    suspend fun deleteCustomAssessmentResults()
+
+    @Query("DELETE FROM custom_assessment_responses")
+    suspend fun deleteCustomAssessmentResponses()
+
+    @Query("DELETE FROM custom_assessment_sessions")
+    suspend fun deleteCustomAssessmentSessions()
+
+    @Query("DELETE FROM custom_assessment_results WHERE sessionId = :sessionId")
+    suspend fun deleteCustomResultBySession(sessionId: String)
+
+    @Query("DELETE FROM custom_assessment_results WHERE participantId = :participantId")
+    suspend fun deleteCustomResultsForParticipant(participantId: Long)
+
+    @Query("DELETE FROM custom_assessment_responses WHERE participantId = :participantId")
+    suspend fun deleteCustomResponsesForParticipant(participantId: Long)
+
+    @Query("DELETE FROM custom_assessment_sessions WHERE participantId = :participantId")
+    suspend fun deleteCustomSessionsForParticipant(participantId: Long)
 
     @Query("DELETE FROM kpi_definitions")
     suspend fun deleteKpiDefinitions()

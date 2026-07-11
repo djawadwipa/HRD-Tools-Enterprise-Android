@@ -17,6 +17,7 @@ import id.djawa.hrdtools.HrdViewModel
 import id.djawa.hrdtools.data.AssessmentResultEntity
 import id.djawa.hrdtools.data.ParticipantEntity
 import id.djawa.hrdtools.data.UserRole
+import id.djawa.hrdtools.domain.AssessmentType
 import id.djawa.hrdtools.util.ReportExporter
 
 @Composable
@@ -92,7 +93,7 @@ private fun ReportRow(
     ) {
         Column(Modifier.padding(16.dp)) {
             Text(
-                "${result.type} • ${result.summary}",
+                "${AssessmentType.displayLabel(result.type, result.isLegacy)} • ${result.summary}",
                 style = MaterialTheme.typography.titleMedium
             )
             Text("${participant.name} • ${participant.position}")

@@ -22,6 +22,7 @@ import androidx.core.content.FileProvider
 import id.djawa.hrdtools.R
 import id.djawa.hrdtools.data.AssessmentResultEntity
 import id.djawa.hrdtools.data.ParticipantEntity
+import id.djawa.hrdtools.domain.AssessmentType
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -97,7 +98,7 @@ object ReportExporter {
         canvas.drawText("Batch: ${participant.batch}", 36f, y, bodyPaint)
         y += 38f
 
-        canvas.drawText("Hasil ${result.type}", 36f, y, headingPaint)
+        canvas.drawText("Hasil ${AssessmentType.displayLabel(result.type, result.isLegacy)}", 36f, y, headingPaint)
         y += 30f
         val resultPaint = Paint(headingPaint).apply { textSize = 28f }
         canvas.drawText(result.summary, 36f, y, resultPaint)
@@ -179,6 +180,12 @@ object ReportExporter {
             "score",
             "summary",
             "details",
+            "instrument_version",
+            "scoring_version",
+            "schema_version",
+            "definition_checksum",
+            "session_id",
+            "legacy",
             "completed_at"
         )
         val values = listOf(
@@ -190,6 +197,12 @@ object ReportExporter {
             result.score,
             result.summary,
             result.details,
+            result.instrumentVersion,
+            result.scoringVersion,
+            result.schemaVersion,
+            result.definitionChecksum,
+            result.sessionId,
+            result.isLegacy,
             result.completedAt
         )
         return buildString {
@@ -227,6 +240,12 @@ object ReportExporter {
                     .put("score", result.score)
                     .put("summary", result.summary)
                     .put("details", result.details)
+                    .put("instrumentVersion", result.instrumentVersion)
+                    .put("scoringVersion", result.scoringVersion)
+                    .put("schemaVersion", result.schemaVersion)
+                    .put("definitionChecksum", result.definitionChecksum)
+                    .put("sessionId", result.sessionId)
+                    .put("legacy", result.isLegacy)
                     .put("completedAt", result.completedAt)
             )
         return root.toString(2).toByteArray(Charsets.UTF_8)

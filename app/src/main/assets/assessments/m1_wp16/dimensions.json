@@ -1,0 +1,80 @@
+[
+  {
+    "DIMENSION_ID": "KR",
+    "DIMENSION_NAME": "Kolaboratif — Reflektif",
+    "DIMENSION_TYPE": "BIPOLAR",
+    "POLE_1": "K",
+    "POLE_2": "R",
+    "ITEMS_POLE_1_OR_POSITIVE": "1,3,5,7,9,11",
+    "ITEMS_POLE_2_OR_REVERSE": "2,4,6,8,10,12",
+    "RAW_MIN": 0,
+    "RAW_MAX": 100,
+    "NORMALIZATION": "50 + 12.5 × (mean_K - mean_R)",
+    "REPORT_ORDER": 1
+  },
+  {
+    "DIMENSION_ID": "PV",
+    "DIMENSION_NAME": "Praktis — Visioner",
+    "DIMENSION_TYPE": "BIPOLAR",
+    "POLE_1": "P",
+    "POLE_2": "V",
+    "ITEMS_POLE_1_OR_POSITIVE": "13,15,17,19,21,23",
+    "ITEMS_POLE_2_OR_REVERSE": "14,16,18,20,22,24",
+    "RAW_MIN": 0,
+    "RAW_MAX": 100,
+    "NORMALIZATION": "50 + 12.5 × (mean_P - mean_V)",
+    "REPORT_ORDER": 2
+  },
+  {
+    "DIMENSION_ID": "AH",
+    "DIMENSION_NAME": "Analitis — Humanis",
+    "DIMENSION_TYPE": "BIPOLAR",
+    "POLE_1": "A",
+    "POLE_2": "H",
+    "ITEMS_POLE_1_OR_POSITIVE": "25,27,29,31,33,35",
+    "ITEMS_POLE_2_OR_REVERSE": "26,28,30,32,34,36",
+    "RAW_MIN": 0,
+    "RAW_MAX": 100,
+    "NORMALIZATION": "50 + 12.5 × (mean_A - mean_H)",
+    "REPORT_ORDER": 3
+  },
+  {
+    "DIMENSION_ID": "TF",
+    "DIMENSION_NAME": "Terstruktur — Fleksibel",
+    "DIMENSION_TYPE": "BIPOLAR",
+    "POLE_1": "T",
+    "POLE_2": "F",
+    "ITEMS_POLE_1_OR_POSITIVE": "37,39,41,43,45,47",
+    "ITEMS_POLE_2_OR_REVERSE": "38,40,42,44,46,48",
+    "RAW_MIN": 0,
+    "RAW_MAX": 100,
+    "NORMALIZATION": "50 + 12.5 × (mean_T - mean_F)",
+    "REPORT_ORDER": 4
+  },
+  {
+    "DIMENSION_ID": "KS",
+    "DIMENSION_NAME": "Kebutuhan Struktur",
+    "DIMENSION_TYPE": "CONTEXTUAL",
+    "POLE_1": "KS",
+    "POLE_2": null,
+    "ITEMS_POLE_1_OR_POSITIVE": "49,51,53,55",
+    "ITEMS_POLE_2_OR_REVERSE": "50,52,54,56",
+    "RAW_MIN": 0,
+    "RAW_MAX": 100,
+    "NORMALIZATION": "25 × (mean_scored - 1)",
+    "REPORT_ORDER": 5
+  },
+  {
+    "DIMENSION_ID": "AT",
+    "DIMENSION_NAME": "Adaptasi Tim",
+    "DIMENSION_TYPE": "CONTEXTUAL",
+    "POLE_1": "AT",
+    "POLE_2": null,
+    "ITEMS_POLE_1_OR_POSITIVE": "57,59,61,63",
+    "ITEMS_POLE_2_OR_REVERSE": "58,60,62,64",
+    "RAW_MIN": 0,
+    "RAW_MAX": 100,
+    "NORMALIZATION": "25 × (mean_scored - 1)",
+    "REPORT_ORDER": 6
+  }
+]

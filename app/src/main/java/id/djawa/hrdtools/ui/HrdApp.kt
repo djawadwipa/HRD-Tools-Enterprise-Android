@@ -56,7 +56,7 @@ fun HrdApp(
     val backStackEntry by nav.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route.orEmpty()
     val showBottomBar = tabs.any { it.route == route }
-    val resumableType = runCatching { AssessmentType.valueOf(activeAssessmentType) }.getOrNull()
+    val resumableType = AssessmentType.fromStored(activeAssessmentType)
     val startRoute = if (resumableType != null && activeParticipantId > 0L) {
         "test/${resumableType.name}/$activeParticipantId"
     } else {
@@ -194,8 +194,8 @@ fun HrdApp(
                         launchSingleTop = true
                     }
                 }
-                if (type == AssessmentType.TYPING) {
-                    TypingTestScreen(vm, participantId, finishAndReturn)
+                if (type == AssessmentType.SPEED_ACCURACY) {
+                    SpeedAccuracyScreen(vm, participantId, finishAndReturn)
                 } else {
                     QuestionnaireScreen(vm, type, participantId, finishAndReturn)
                 }

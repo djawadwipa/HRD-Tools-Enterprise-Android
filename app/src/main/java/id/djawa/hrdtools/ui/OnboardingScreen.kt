@@ -18,8 +18,8 @@ import kotlinx.coroutines.launch
     var agreed by rememberSaveable { mutableStateOf(false) }
     val scope=rememberCoroutineScope()
     val data=listOf(
-        Triple(Icons.Rounded.People,"Selamat Datang di Sinergi HRD","Satu aplikasi untuk mengenali kepribadian, gaya kerja, kemampuan penalaran, dan keterampilan mengetik."),
-        Triple(Icons.Rounded.Assessment,"Empat Asesmen","MBTI 16 Personalities, DiSC, Tes IQ & Penalaran, serta Typing Test dalam satu alur kerja HR."),
+        Triple(Icons.Rounded.People,"Selamat Datang di Sinergi HRD","Satu aplikasi untuk memetakan preferensi kerja, perilaku kerja, penalaran nonklinis, serta kecepatan dan akurasi kerja."),
+        Triple(Icons.Rounded.Assessment,"Empat Asesmen","16 Tipe Preferensi Kerja, 4 Gaya Perilaku Kerja, Tes Penalaran Kognitif Nonklinis, serta Tes Kecepatan dan Akurasi Kerja."),
         Triple(Icons.Rounded.Security,"Privasi Data","Data asesmen disimpan lokal. Aplikasi tidak membaca kontak, SMS, atau mengunggah data secara diam-diam."),
         Triple(Icons.Rounded.Gavel,"Penggunaan Bertanggung Jawab","Hasil bersifat indikatif dan bukan diagnosis psikologis. Jangan gunakan sebagai satu-satunya dasar keputusan ketenagakerjaan.")
     )

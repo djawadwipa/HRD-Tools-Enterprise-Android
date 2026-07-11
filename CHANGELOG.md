@@ -1,25 +1,19 @@
 # Changelog
 
-## 2.1.0-enterprise
+## 3.0.0-pilot — 11 Juli 2026
 
-- Rebranding penuh menjadi Sinergi HRD Enterprise.
-- Logo baru pada launcher, adaptive icon, splash, login, dashboard, About, dan PDF.
-- Palet Corporate Navy, Sage Green, dan Soft Gold.
-- Perbaikan bottom navigation dan empty state asesmen.
-- Label skala MBTI/DiSC lengkap.
-- Strict exam navigation, persistent monotonic timer, background detection, time penalty, violation limit, dan auto-submit.
-- Per-question time tracking dan integrity dashboard.
-- Typing paste/autofill blocking dan secure screen.
-- Biometric fingerprint/face login.
-- Operational Fit Insight, KPI templates, compensation designer, KPI actual, dan model calibration.
-- Room migration 2→3.
-- Backup/restore schema v3.
-- Unit test baru untuk integrity policy.
+- Custom Assessment Engine.
+- Empat instrumen milik Sinergi HRD menggantikan modul aktif lama.
+- JSON package + SHA-256 checksum.
+- Four-strategy Kotlin scoring engine.
+- Generic Likert/objective runner dan dedicated timed performance runner.
+- Room database v4 + non-destructive migration.
+- Legacy Assessment v2.1 archive.
+- Custom session/response/result persistence.
+- Backup/restore schema v4 untuk custom assessment data.
+- Updated Operational Fit, package, report, CSV, PDF, audit, and workflows.
+- Golden tests dan migration test.
 
-## 2.0.1
+## 2.1.0
 
-- UI patch dan penyempurnaan logo versi sebelumnya.
-
-## 2.0
-
-- Role-based local authentication, packages, comparison, CSV import, and audit trail.
+- Branding Sinergi HRD, biometric, proctoring, operational insight, KPI, compensation, dan calibration.

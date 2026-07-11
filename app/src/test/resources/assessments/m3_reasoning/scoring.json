@@ -1,0 +1,29 @@
+{
+  "correctScore": 1,
+  "wrongScore": 0,
+  "blankScore": 0,
+  "completeThreshold": 0.9,
+  "partialThreshold": 0.75,
+  "categories": [
+    {
+      "min": 32,
+      "max": 40,
+      "label": "Kuat"
+    },
+    {
+      "min": 24,
+      "max": 31,
+      "label": "Memadai"
+    },
+    {
+      "min": 16,
+      "max": 23,
+      "label": "Berkembang"
+    },
+    {
+      "min": 0,
+      "max": 15,
+      "label": "Perlu Verifikasi Lebih Lanjut"
+    }
+  ]
+}

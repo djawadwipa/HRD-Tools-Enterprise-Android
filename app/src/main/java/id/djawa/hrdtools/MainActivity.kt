@@ -58,6 +58,8 @@ class MainActivity : FragmentActivity() {
                     runCatching { startLockTask() }
                 } else if ((activeExam.isBlank() || !kioskMode) && locked) {
                     runCatching { stopLockTask() }
+                } else {
+                    Unit
                 }
             }
 

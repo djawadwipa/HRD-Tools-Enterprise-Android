@@ -1,31 +1,28 @@
-# Feature Matrix — Sinergi HRD Enterprise v2.1
+# Feature Matrix — Sinergi HRD v3.0
 
 | Area | Status | Catatan |
 |---|---|---|
-| Android native Kotlin/Compose | Selesai | Tanpa WebView/PWA |
-| Logo launcher/adaptive/splash | Selesai | Logo Sinergi HRD tertanam |
-| MBTI 32 soal | Selesai | Skala 1–7 lengkap |
-| DiSC 24 indikator | Selesai | Skala 1–5 lengkap |
-| IQ nonklinis 20 soal | Selesai | Soal dan opsi diacak |
-| Typing Test | Selesai | WPM/CPM/akurasi/error |
-| Timer persisten | Selesai | Monotonic + wall fallback |
-| Back lock | Selesai | Selama sesi aktif |
-| App-switch detection | Selesai | Event, durasi, penalti |
-| Clipboard/paste protection | Selesai | Typing Test |
-| Time-tracker per soal | Selesai | Open/answer/change/background |
-| Screenshot protection | Selesai | FLAG_SECURE saat ujian |
-| Integrity Dashboard | Selesai | Valid/Review/Invalid |
-| Biometric login | Selesai | Fingerprint/face via system prompt |
-| Role Admin/Assessor/Viewer | Selesai | Local access control |
-| Paket asesmen | Selesai | Modul/waktu/minimum/instruksi |
-| Comparison peserta | Selesai | Maksimum lima |
-| Operational Fit Insight | Selesai | Transparent weighted metrics |
-| KPI template builder | Selesai | Admin dapat mengubah bobot |
-| Compensation designer | Selesai | Total komponen wajib 100% |
-| KPI actual & calibration | Selesai | Minimum 5 pasangan data |
-| Backup/restore v3 | Selesai | Data proctoring dan operasional |
-| Kiosk/Screen Pinning | Selesai | Opsional saat sesi ujian |
-| Device Owner Lock Task penuh | Didukung deployment | Perangkat harus di-allowlist oleh DPC/EMM |
-| Cloud sync/SSO | Belum | Arsitektur saat ini local-first |
-| Kamera/mikrofon proctoring | Tidak diterapkan | Memerlukan consent dan kebijakan privasi terpisah |
-| Instrumen psikometri berlisensi | Tidak termasuk | Soal merupakan screening orisinal/nonklinis |
+| 16 Tipe Preferensi Kerja | Implemented | 64 Likert, bipolar, KS/AT, reverse, quality flag |
+| 4 Gaya Perilaku Kerja | Implemented | 64 Likert, H/R/S/K, POMP, tie handling |
+| Penalaran Nonklinis | Implemented | 40 MCQ, 45 menit, completion/category |
+| Kecepatan & Akurasi | Implemented | 10 latihan +159 aktif, timer A/B/C dan 4 blok D × 2 menit |
+| JSON package/checksum | Implemented | 33 JSON assets + manifest SHA-256 + verifikasi runtime |
+| Room bootstrap | Implemented | Definisi, versi, item, opsi, rule, profile |
+| Session/response/result custom | Implemented | Tersimpan terpisah dan tetap terhubung dengan laporan lama |
+| Legacy v2.1 | Implemented | Read/export only untuk hasil lama |
+| Timer persisten | Implemented | M3/M4 countdown; M1/M2 duration tracking |
+| Time tracker per item | Implemented | Open, answered, duration, changes, background count |
+| Proctoring | Implemented | Background, violation, penalty, integrity status |
+| Back lock | Implemented | Selama sesi aktif |
+| Screenshot protection | Implemented | Mengikuti Security Center |
+| PIN & biometric | Retained | Fingerprint/face modality yang didukung Android |
+| Role access | Retained | Admin, Assessor, Viewer |
+| Package assessment | Updated | Menggunakan empat module ID baru |
+| PDF/CSV/print/share | Updated | Label dan metadata instrumen baru |
+| Backup/restore | Updated | Custom definitions/version/session/response/result + legacy |
+| Operational Fit/KPI | Updated | WP16, WBS4, reasoning, speed/accuracy |
+| Golden tests | Implemented | Empat workbook sumber |
+| Migration test | Implemented | Room/SQLite 3→4 |
+| Runtime import DOCX/XLSX | Not included | Sengaja ditunda; instrumen ditanam tetap di APK |
+| Validasi psikometrik formal | Not included | Memerlukan pilot dan data empiris |
+| APK final lokal | Not produced here | Dihasilkan oleh GitHub Actions/Android Studio |

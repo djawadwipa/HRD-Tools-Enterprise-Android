@@ -3,11 +3,13 @@ package id.djawa.hrdtools.data
 import android.os.SystemClock
 import androidx.room.withTransaction
 import id.djawa.hrdtools.security.SecurityHasher
+import id.djawa.hrdtools.domain.AssessmentType
 import id.djawa.hrdtools.domain.IntegrityPolicy
 import id.djawa.hrdtools.util.CsvParticipants
 import kotlinx.coroutines.flow.Flow
 import org.json.JSONArray
 import org.json.JSONObject
+import java.util.Locale
 import java.util.UUID
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -40,13 +42,48 @@ class HrdRepository(private val db: HrdDatabase) {
         return id
     }
 
-    suspend fun deleteParticipant(participant: ParticipantEntity, actor: String, role: String) {
+    suspend fun deleteParticipant(participant: ParticipantEntity, actor: String, role: String) = db.withTransaction {
+        dao.deleteCustomResultsForParticipant(participant.id)
+        dao.deleteCustomResponsesForParticipant(participant.id)
+        dao.deleteCustomSessionsForParticipant(participant.id)
         dao.deleteParticipant(participant)
         audit(actor, role, "DELETE", "PARTICIPANT", participant.id.toString(), participant.name)
     }
 
-    suspend fun insertResult(result: AssessmentResultEntity, actor: String, role: String): Long = db.withTransaction {
+    suspend fun insertResult(
+        result: AssessmentResultEntity,
+        actor: String,
+        role: String,
+        category: String = "",
+        profileCode: String = "",
+        resultStatus: String = "COMPLETED",
+        qualityStatus: String = "OK",
+        dimensionScores: Map<String, Double> = emptyMap()
+    ): Long = db.withTransaction {
         val id = dao.insertResult(result)
+        val assessmentType = AssessmentType.fromStored(result.type)
+        if (assessmentType != null && !result.isLegacy) {
+            val dimensionJson = JSONObject().apply {
+                dimensionScores.forEach { (key, value) -> put(key, value) }
+            }.toString()
+            dao.insertCustomResult(
+                CustomAssessmentResultEntity(
+                    sessionId = result.sessionId.ifBlank { "result-$id" },
+                    participantId = result.participantId,
+                    assessmentId = assessmentType.assessmentId,
+                    instrumentVersion = result.instrumentVersion.ifBlank { assessmentType.instrumentVersion },
+                    scoringVersion = result.scoringVersion.ifBlank { assessmentType.scoringVersion },
+                    score = result.score,
+                    category = category.ifBlank { result.summary },
+                    profileCode = profileCode,
+                    status = resultStatus,
+                    qualityStatus = qualityStatus,
+                    dimensionScoresJson = dimensionJson,
+                    details = result.details,
+                    completedAt = result.completedAt
+                )
+            )
+        }
         val completedTypes = dao.getResultsForParticipant(result.participantId).map { it.type }.toSet()
         dao.getAssignmentsForParticipant(result.participantId).forEach { assignment ->
             val item = dao.getPackage(assignment.packageId) ?: return@forEach
@@ -59,7 +96,8 @@ class HrdRepository(private val db: HrdDatabase) {
         id
     }
 
-    suspend fun deleteResult(result: AssessmentResultEntity, actor: String, role: String) {
+    suspend fun deleteResult(result: AssessmentResultEntity, actor: String, role: String) = db.withTransaction {
+        if (result.sessionId.isNotBlank()) dao.deleteCustomResultBySession(result.sessionId)
         dao.deleteResult(result)
         audit(actor, role, "DELETE", "ASSESSMENT", result.id.toString(), result.type)
     }
@@ -172,6 +210,9 @@ class HrdRepository(private val db: HrdDatabase) {
         dao.deleteOperationalFitResults()
         dao.deleteKpiDefinitions()
         dao.deleteRoleTemplates()
+        dao.deleteCustomAssessmentResults()
+        dao.deleteCustomAssessmentResponses()
+        dao.deleteCustomAssessmentSessions()
         dao.deleteQuestionTimings()
         dao.deleteProctoringEvents()
         dao.deleteIntegrityRecords()
@@ -196,18 +237,38 @@ class HrdRepository(private val db: HrdDatabase) {
         val names = listOf("Alya Pratama", "Bima Saputra", "Citra Lestari", "Damar Wibowo", "Eka Maharani", "Farhan Akbar", "Gita Permata", "Hendra Wijaya", "Intan Sari", "Joko Santoso")
         val positions = listOf("Staff Administrasi", "HR Officer", "Warehouse Supervisor", "Customer Service")
         val ids = dao.insertParticipants(names.mapIndexed { index, name -> ParticipantEntity(code = "DEMO-${(index + 1).toString().padStart(3, '0')}", name = name, position = positions[index % positions.size], department = if (index % 2 == 0) "Operations" else "People", batch = "Batch ${(index % 3) + 1}", email = "demo${index + 1}@example.com", isDemo = true) })
-        val mbti = listOf("INFJ", "ENTP", "ISTJ", "ESFP", "ENFJ", "INTP", "ISFJ", "ESTP", "INFP", "ENTJ")
+        val preferenceCodes = listOf("K-P-A-T", "R-V-H-F", "K-V-A-F", "R-P-H-T", "K-P-H-T")
+        val behaviorProfiles = listOf("H-R", "R-S", "S-K", "K-H", "H-K")
         ids.forEachIndexed { index, id ->
+            val reasoning = (52 + index * 4).coerceAtMost(94).toDouble()
+            val accuracy = (90 + index % 9).toDouble()
+            val correctSpeed = 3.8 + index * 0.25
             dao.insertResults(listOf(
-                AssessmentResultEntity(participantId = id, type = "MBTI", score = 55.0 + index * 3, summary = mbti[index], details = "Profil ${mbti[index]} • Validasi melalui wawancara.", isDemo = true),
-                AssessmentResultEntity(participantId = id, type = "DISC", score = 58.0 + index * 2, summary = listOf("D", "I", "S", "C", "DI", "SC")[index % 6], details = "Gaya perilaku utama untuk konteks kerja.", isDemo = true),
-                AssessmentResultEntity(participantId = id, type = "IQ", score = (52 + index * 4).coerceAtMost(94).toDouble(), summary = "Skor Penalaran ${(52 + index * 4).coerceAtMost(94)}", details = "Estimasi nonklinis.", isDemo = true),
-                AssessmentResultEntity(participantId = id, type = "TYPING", score = (28 + index * 4).toDouble(), summary = "${28 + index * 4} WPM", details = "Akurasi ${90 + index % 9}%.", isDemo = true)
+                AssessmentResultEntity(
+                    participantId = id, type = "WP16", score = 50.0 + index,
+                    summary = preferenceCodes[index % preferenceCodes.size],
+                    details = "Dimensi: KR=${45 + index}; PV=${55 - index / 2.0}; AH=${48 + index}; TF=${52 - index / 3.0}; KS=${60 + index}; AT=${58 + index}. Data demo; validasi melalui wawancara.", isDemo = true
+                ),
+                AssessmentResultEntity(
+                    participantId = id, type = "WBS4", score = 55.0 + index,
+                    summary = behaviorProfiles[index % behaviorProfiles.size],
+                    details = "Dimensi: H=${55 + index}; R=${62 - index}; S=${58 + index / 2.0}; K=${60 + index / 3.0}. Data demo; bukan ranking kepribadian.", isDemo = true
+                ),
+                AssessmentResultEntity(
+                    participantId = id, type = "REASONING", score = reasoning,
+                    summary = "Skor Penalaran ${reasoning.toInt()}",
+                    details = "Dimensi: POLA=${4 + index % 5}; LOGIKA=${3 + index % 6}; INFORMASI=${4 + index % 4}; MASALAH=${3 + index % 5}; KONSISTENSI=${4 + index % 5}. Indikator nonklinis.", isDemo = true
+                ),
+                AssessmentResultEntity(
+                    participantId = id, type = "SPEED_ACCURACY", score = (60 + index * 3).coerceAtMost(92).toDouble(),
+                    summary = listOf("Seimbang - Stabil", "Cepat - Teliti", "Deliberatif - Akurat")[index % 3],
+                    details = "Dimensi: Kecepatan Benar=${"%.2f".format(Locale.US, correctSpeed)}; Akurasi=${"%.2f".format(Locale.US, accuracy)}; Konsistensi=${75 + index}; Indeks Pilot=${60 + index * 3}. Data demo.", isDemo = true
+                )
             ))
         }
         if (dao.packageCount() == 0) {
-            dao.upsertPackage(AssessmentPackageEntity(name = "Recruitment Dasar", description = "Paket screening awal", modules = "MBTI,DISC,IQ,TYPING", timeLimitMinutes = 60, minimumScore = 55, createdBy = actor))
-            dao.upsertPackage(AssessmentPackageEntity(name = "Staff Administrasi", description = "Fokus penalaran dan typing", modules = "DISC,IQ,TYPING", timeLimitMinutes = 45, minimumScore = 60, createdBy = actor))
+            dao.upsertPackage(AssessmentPackageEntity(name = "Paket Pemetaan Lengkap", description = "Empat instrumen Sinergi HRD", modules = "WP16,WBS4,REASONING,SPEED_ACCURACY", timeLimitMinutes = 100, minimumScore = 0, createdBy = actor))
+            dao.upsertPackage(AssessmentPackageEntity(name = "Staff Administrasi", description = "Fokus perilaku, penalaran, kecepatan, dan akurasi kerja", modules = "WBS4,REASONING,SPEED_ACCURACY", timeLimitMinutes = 85, minimumScore = 0, createdBy = actor))
         }
         audit(actor, role, "CREATE", "DEMO_DATA", details = "10 peserta dan hasil asesmen dibuat")
     }
@@ -226,6 +287,11 @@ class HrdRepository(private val db: HrdDatabase) {
         val performance = dao.getEmployeePerformance()
         val operationalFits = dao.getOperationalFitResults()
         val calibrations = dao.getModelCalibrations()
+        val customDefinitions = dao.getCustomDefinitions()
+        val customVersions = dao.getCustomVersions()
+        val customSessions = dao.getCustomSessions()
+        val customResponses = dao.getCustomResponses()
+        val customResults = dao.getCustomResults()
 
         fun participantsJson() = JSONArray().apply {
             participants.forEach { item -> put(JSONObject()
@@ -238,7 +304,10 @@ class HrdRepository(private val db: HrdDatabase) {
             results.forEach { item -> put(JSONObject()
                 .put("participantId", item.participantId).put("type", item.type)
                 .put("score", item.score).put("summary", item.summary).put("details", item.details)
-                .put("completedAt", item.completedAt).put("isDemo", item.isDemo)) }
+                .put("completedAt", item.completedAt).put("isDemo", item.isDemo)
+                .put("instrumentVersion", item.instrumentVersion).put("scoringVersion", item.scoringVersion)
+                .put("schemaVersion", item.schemaVersion).put("definitionChecksum", item.definitionChecksum)
+                .put("sessionId", item.sessionId).put("isLegacy", item.isLegacy)) }
         }
         fun packagesJson() = JSONArray().apply {
             packages.forEach { item -> put(JSONObject()
@@ -320,11 +389,54 @@ class HrdRepository(private val db: HrdDatabase) {
                 .put("correlationSummary", item.correlationSummary).put("recommendation", item.recommendation)
                 .put("calculatedAt", item.calculatedAt)) }
         }
+        fun customDefinitionsJson() = JSONArray().apply {
+            customDefinitions.forEach { item -> put(JSONObject()
+                .put("assessmentId", item.assessmentId).put("name", item.name)
+                .put("active", item.active).put("strategy", item.strategy)
+                .put("instrumentVersion", item.currentInstrumentVersion)
+                .put("scoringVersion", item.currentScoringVersion)
+                .put("questionCount", item.questionCount).put("durationSeconds", item.durationSeconds)
+                .put("assetFolder", item.assetFolder).put("checksum", item.checksum)
+                .put("updatedAt", item.updatedAt)) }
+        }
+        fun customVersionsJson() = JSONArray().apply {
+            customVersions.forEach { item -> put(JSONObject()
+                .put("assessmentId", item.assessmentId).put("instrumentVersion", item.instrumentVersion)
+                .put("scoringVersion", item.scoringVersion).put("schemaVersion", item.schemaVersion)
+                .put("checksum", item.checksum).put("status", item.status).put("importedAt", item.importedAt)) }
+        }
+        fun customSessionsJson() = JSONArray().apply {
+            customSessions.forEach { item -> put(JSONObject()
+                .put("sessionId", item.sessionId).put("participantId", item.participantId)
+                .put("assessmentId", item.assessmentId).put("instrumentVersion", item.instrumentVersion)
+                .put("scoringVersion", item.scoringVersion).put("status", item.status)
+                .put("startedAt", item.startedAt).put("completedAt", item.completedAt)
+                .put("completionRate", item.completionRate).put("qualityStatus", item.qualityStatus)) }
+        }
+        fun customResponsesJson() = JSONArray().apply {
+            customResponses.forEach { item -> put(JSONObject()
+                .put("sessionId", item.sessionId).put("participantId", item.participantId)
+                .put("assessmentId", item.assessmentId).put("questionId", item.questionId)
+                .put("selectedOption", item.selectedOption)
+                .put("numericValue", item.numericValue ?: JSONObject.NULL)
+                .put("answeredAt", item.answeredAt).put("responseTimeMs", item.responseTimeMs)
+                .put("status", item.status)) }
+        }
+        fun customResultsJson() = JSONArray().apply {
+            customResults.forEach { item -> put(JSONObject()
+                .put("sessionId", item.sessionId).put("participantId", item.participantId)
+                .put("assessmentId", item.assessmentId).put("instrumentVersion", item.instrumentVersion)
+                .put("scoringVersion", item.scoringVersion).put("score", item.score)
+                .put("category", item.category).put("profileCode", item.profileCode)
+                .put("status", item.status).put("qualityStatus", item.qualityStatus)
+                .put("dimensionScoresJson", item.dimensionScoresJson).put("details", item.details)
+                .put("completedAt", item.completedAt)) }
+        }
 
         audit(actor, role, "EXPORT", "BACKUP", details =
             "${participants.size} peserta, ${results.size} hasil, ${integrityRecords.size} sesi integritas, ${roleTemplates.size} template posisi")
         return JSONObject()
-            .put("schemaVersion", 3)
+            .put("schemaVersion", 4)
             .put("app", "Sinergi HRD Enterprise")
             .put("developer", "Djawa Dwipa")
             .put("exportedAt", System.currentTimeMillis())
@@ -341,6 +453,11 @@ class HrdRepository(private val db: HrdDatabase) {
             .put("compensationScenarios", compensationJson())
             .put("employeePerformance", performanceJson())
             .put("modelCalibrations", calibrationJson())
+            .put("customAssessmentDefinitions", customDefinitionsJson())
+            .put("customAssessmentVersions", customVersionsJson())
+            .put("customAssessmentSessions", customSessionsJson())
+            .put("customAssessmentResponses", customResponsesJson())
+            .put("customAssessmentResults", customResultsJson())
             .put("securityNote", "Akun pengguna, hash PIN, konfigurasi biometrik, sesi login, dan audit log tidak diekspor.")
             .toString(2)
     }
@@ -350,7 +467,7 @@ class HrdRepository(private val db: HrdDatabase) {
         require(json.length <= 20_000_000) { "File backup melebihi batas 20 MB." }
         val root = JSONObject(json)
         val schema = root.optInt("schemaVersion", -1)
-        require(schema in 1..3) { "Versi backup tidak didukung." }
+        require(schema in 1..4) { "Versi backup tidak didukung." }
         val participantJson = root.getJSONArray("participants")
         val resultJson = root.getJSONArray("results")
         val packageJson = root.optJSONArray("packages") ?: JSONArray()
@@ -364,12 +481,20 @@ class HrdRepository(private val db: HrdDatabase) {
         val compensationJson = root.optJSONArray("compensationScenarios") ?: JSONArray()
         val performanceJson = root.optJSONArray("employeePerformance") ?: JSONArray()
         val calibrationJson = root.optJSONArray("modelCalibrations") ?: JSONArray()
+        val customDefinitionsJson = root.optJSONArray("customAssessmentDefinitions") ?: JSONArray()
+        val customVersionsJson = root.optJSONArray("customAssessmentVersions") ?: JSONArray()
+        val customSessionsJson = root.optJSONArray("customAssessmentSessions") ?: JSONArray()
+        val customResponsesJson = root.optJSONArray("customAssessmentResponses") ?: JSONArray()
+        val customResultsJson = root.optJSONArray("customAssessmentResults") ?: JSONArray()
 
         require(participantJson.length() <= 10_000) { "Jumlah peserta terlalu besar." }
         require(resultJson.length() <= 100_000) { "Jumlah hasil terlalu besar." }
         require(integrityJson.length() <= 100_000) { "Jumlah sesi integritas terlalu besar." }
         require(proctoringJson.length() <= 1_000_000) { "Jumlah event proctoring terlalu besar." }
         require(timingJson.length() <= 1_000_000) { "Jumlah time-tracker terlalu besar." }
+        require(customSessionsJson.length() <= 100_000) { "Jumlah sesi asesmen kustom terlalu besar." }
+        require(customResponsesJson.length() <= 2_000_000) { "Jumlah jawaban asesmen terlalu besar." }
+        require(customResultsJson.length() <= 100_000) { "Jumlah hasil asesmen kustom terlalu besar." }
 
         val oldParticipantIds = mutableListOf<Long>()
         val participants = buildList {
@@ -392,6 +517,9 @@ class HrdRepository(private val db: HrdDatabase) {
         dao.deleteOperationalFitResults()
         dao.deleteKpiDefinitions()
         dao.deleteRoleTemplates()
+        dao.deleteCustomAssessmentResults()
+        dao.deleteCustomAssessmentResponses()
+        dao.deleteCustomAssessmentSessions()
         dao.deleteQuestionTimings()
         dao.deleteProctoringEvents()
         dao.deleteIntegrityRecords()
@@ -403,6 +531,41 @@ class HrdRepository(private val db: HrdDatabase) {
         val newParticipantIds = dao.insertParticipants(participants)
         val participantIdMap = oldParticipantIds.zip(newParticipantIds).toMap()
 
+        for (index in 0 until customDefinitionsJson.length()) {
+            val item = customDefinitionsJson.getJSONObject(index)
+            val type = AssessmentType.entries.firstOrNull { it.assessmentId == item.optString("assessmentId") } ?: continue
+            dao.upsertCustomDefinition(
+                AssessmentDefinitionEntity(
+                    assessmentId = type.assessmentId,
+                    name = item.optString("name", type.label).take(200),
+                    active = item.optBoolean("active", true),
+                    strategy = item.optString("strategy", type.strategy.name).take(60),
+                    currentInstrumentVersion = item.optString("instrumentVersion", type.instrumentVersion).take(50),
+                    currentScoringVersion = item.optString("scoringVersion", type.scoringVersion).take(50),
+                    questionCount = item.optInt("questionCount", type.questionCount),
+                    durationSeconds = item.optInt("durationSeconds", 0).coerceAtLeast(0),
+                    assetFolder = type.assetFolder,
+                    checksum = item.optString("checksum").take(128),
+                    updatedAt = item.optLong("updatedAt", System.currentTimeMillis())
+                )
+            )
+        }
+        for (index in 0 until customVersionsJson.length()) {
+            val item = customVersionsJson.getJSONObject(index)
+            if (AssessmentType.entries.none { it.assessmentId == item.optString("assessmentId") }) continue
+            dao.upsertCustomVersion(
+                AssessmentVersionEntity(
+                    assessmentId = item.getString("assessmentId").take(80),
+                    instrumentVersion = item.optString("instrumentVersion").take(50),
+                    scoringVersion = item.optString("scoringVersion").take(50),
+                    schemaVersion = item.optString("schemaVersion", "1").take(30),
+                    checksum = item.optString("checksum").take(128),
+                    status = item.optString("status", "RESTORED").take(50),
+                    importedAt = item.optLong("importedAt", System.currentTimeMillis())
+                )
+            )
+        }
+
         val restoredResults = buildList {
             for (index in 0 until resultJson.length()) {
                 val item = resultJson.getJSONObject(index)
@@ -411,11 +574,101 @@ class HrdRepository(private val db: HrdDatabase) {
                     participantId = participantId, type = item.getString("type").take(30),
                     score = item.getDouble("score").coerceIn(0.0, 1000.0),
                     summary = item.getString("summary").take(500), details = item.optString("details").take(5_000),
-                    completedAt = item.optLong("completedAt", System.currentTimeMillis()), isDemo = item.optBoolean("isDemo", false)
+                    completedAt = item.optLong("completedAt", System.currentTimeMillis()),
+                    isDemo = item.optBoolean("isDemo", false),
+                    instrumentVersion = item.optString("instrumentVersion"),
+                    scoringVersion = item.optString("scoringVersion"),
+                    schemaVersion = item.optString("schemaVersion", "1"),
+                    definitionChecksum = item.optString("definitionChecksum"),
+                    sessionId = item.optString("sessionId"),
+                    isLegacy = item.optBoolean("isLegacy", item.optString("type") in listOf("MBTI", "DISC", "IQ", "TYPING"))
                 ))
             }
         }
         dao.insertResults(restoredResults)
+
+        if (customSessionsJson.length() > 0) {
+            for (index in 0 until customSessionsJson.length()) {
+                val item = customSessionsJson.getJSONObject(index)
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                if (AssessmentType.entries.none { it.assessmentId == item.optString("assessmentId") }) continue
+                dao.upsertCustomSession(
+                    CustomAssessmentSessionEntity(
+                        sessionId = item.getString("sessionId").take(100),
+                        participantId = participantId,
+                        assessmentId = item.getString("assessmentId").take(80),
+                        instrumentVersion = item.optString("instrumentVersion").take(50),
+                        scoringVersion = item.optString("scoringVersion").take(50),
+                        status = item.optString("status", "COMPLETED").take(50),
+                        startedAt = item.optLong("startedAt", System.currentTimeMillis()),
+                        completedAt = item.optLong("completedAt", 0L),
+                        completionRate = item.optDouble("completionRate", 0.0).coerceIn(0.0, 1.0),
+                        qualityStatus = item.optString("qualityStatus", "RESTORED").take(50)
+                    )
+                )
+            }
+            for (index in 0 until customResponsesJson.length()) {
+                val item = customResponsesJson.getJSONObject(index)
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                if (dao.getCustomSession(item.getString("sessionId")) == null) continue
+                dao.upsertCustomResponse(
+                    CustomAssessmentResponseEntity(
+                        sessionId = item.getString("sessionId").take(100),
+                        participantId = participantId,
+                        assessmentId = item.getString("assessmentId").take(80),
+                        questionId = item.getString("questionId").take(80),
+                        selectedOption = item.optString("selectedOption").take(100),
+                        numericValue = if (item.isNull("numericValue")) null else item.optDouble("numericValue"),
+                        answeredAt = item.optLong("answeredAt", System.currentTimeMillis()),
+                        responseTimeMs = item.optLong("responseTimeMs", 0L).coerceAtLeast(0L),
+                        status = item.optString("status", "ANSWERED").take(40)
+                    )
+                )
+            }
+            for (index in 0 until customResultsJson.length()) {
+                val item = customResultsJson.getJSONObject(index)
+                val participantId = participantIdMap[item.getLong("participantId")] ?: continue
+                dao.insertCustomResult(
+                    CustomAssessmentResultEntity(
+                        sessionId = item.getString("sessionId").take(100),
+                        participantId = participantId,
+                        assessmentId = item.getString("assessmentId").take(80),
+                        instrumentVersion = item.optString("instrumentVersion").take(50),
+                        scoringVersion = item.optString("scoringVersion").take(50),
+                        score = item.optDouble("score", 0.0),
+                        category = item.optString("category").take(200),
+                        profileCode = item.optString("profileCode").take(100),
+                        status = item.optString("status", "COMPLETED").take(50),
+                        qualityStatus = item.optString("qualityStatus", "RESTORED").take(50),
+                        dimensionScoresJson = item.optString("dimensionScoresJson", "{}").take(20_000),
+                        details = item.optString("details").take(20_000),
+                        completedAt = item.optLong("completedAt", System.currentTimeMillis())
+                    )
+                )
+            }
+        } else {
+            restoredResults.filter { !it.isLegacy }.forEach { item ->
+                AssessmentType.fromStored(item.type)?.let { type ->
+                    dao.insertCustomResult(
+                        CustomAssessmentResultEntity(
+                            sessionId = item.sessionId.ifBlank { "restored-${item.participantId}-${item.completedAt}" },
+                            participantId = item.participantId,
+                            assessmentId = type.assessmentId,
+                            instrumentVersion = item.instrumentVersion.ifBlank { type.instrumentVersion },
+                            scoringVersion = item.scoringVersion.ifBlank { type.scoringVersion },
+                            score = item.score,
+                            category = item.summary,
+                            profileCode = "",
+                            status = "RESTORED",
+                            qualityStatus = "UNKNOWN",
+                            dimensionScoresJson = "{}",
+                            details = item.details,
+                            completedAt = item.completedAt
+                        )
+                    )
+                }
+            }
+        }
 
         val packageIdMap = mutableMapOf<Long, Long>()
         for (index in 0 until packageJson.length()) {
@@ -578,6 +831,19 @@ class HrdRepository(private val db: HrdDatabase) {
             randomSeed = System.nanoTime()
         )
         dao.upsertIntegrity(session)
+        AssessmentType.fromStored(assessmentType)?.let { type ->
+            dao.upsertCustomSession(
+                CustomAssessmentSessionEntity(
+                    sessionId = session.sessionId,
+                    participantId = participantId,
+                    assessmentId = type.assessmentId,
+                    instrumentVersion = type.instrumentVersion,
+                    scoringVersion = type.scoringVersion,
+                    status = "IN_PROGRESS",
+                    startedAt = now
+                )
+            )
+        }
         dao.insertProctoringEvent(
             ProctoringEventEntity(
                 sessionId = session.sessionId,
@@ -592,6 +858,9 @@ class HrdRepository(private val db: HrdDatabase) {
     }
 
     suspend fun getIntegrity(sessionId: String): AssessmentIntegrityEntity? = dao.getIntegrity(sessionId)
+
+    suspend fun getCustomResponsesForSession(sessionId: String): List<CustomAssessmentResponseEntity> =
+        dao.getCustomResponsesForSession(sessionId)
 
     suspend fun recordQuestionOpened(sessionId: String, questionIndex: Int) = db.withTransaction {
         val session = dao.getIntegrity(sessionId) ?: return@withTransaction
@@ -636,6 +905,31 @@ class HrdRepository(private val db: HrdDatabase) {
                 lastAnsweredAt = now,
                 answerChanges = if (base.answered) base.answerChanges + 1 else base.answerChanges,
                 answered = true
+            )
+        )
+    }
+
+    suspend fun recordCustomResponse(
+        sessionId: String,
+        questionId: String,
+        selectedOption: String,
+        numericValue: Double?,
+        status: String = "ANSWERED"
+    ) = db.withTransaction {
+        val integrity = dao.getIntegrity(sessionId) ?: return@withTransaction
+        val type = AssessmentType.fromStored(integrity.assessmentType) ?: return@withTransaction
+        val timing = dao.getQuestionTiming(sessionId, integrity.currentQuestion)
+        dao.upsertCustomResponse(
+            CustomAssessmentResponseEntity(
+                sessionId = sessionId,
+                participantId = integrity.participantId,
+                assessmentId = type.assessmentId,
+                questionId = questionId,
+                selectedOption = selectedOption,
+                numericValue = numericValue,
+                answeredAt = System.currentTimeMillis(),
+                responseTimeMs = timing?.totalDurationMs ?: 0L,
+                status = status
             )
         )
     }
@@ -741,6 +1035,18 @@ class HrdRepository(private val db: HrdDatabase) {
             lastBackgroundAt = 0L
         )
         dao.upsertIntegrity(completed)
+        dao.getCustomSession(sessionId)?.let { custom ->
+            val questionCount = AssessmentType.fromStored(session.assessmentType)?.questionCount ?: 1
+            val completionRate = dao.countAnsweredCustomResponses(sessionId).toDouble() / questionCount.coerceAtLeast(1)
+            dao.upsertCustomSession(
+                custom.copy(
+                    status = if (status == "INVALID") "INVALID" else "COMPLETED",
+                    completedAt = completed.completedAt,
+                    completionRate = completionRate.coerceIn(0.0, 1.0),
+                    qualityStatus = status
+                )
+            )
+        }
         dao.insertProctoringEvent(
             ProctoringEventEntity(
                 sessionId = sessionId,
@@ -760,42 +1066,42 @@ class HrdRepository(private val db: HrdDatabase) {
         data class Seed(val role: RoleTemplateEntity, val kpis: List<KpiDefinitionEntity>, val comp: CompensationScenarioEntity)
         val seeds = listOf(
             Triple(
-                RoleTemplateEntity(name = "Sales & Business Development", description = "Peran target, relasi, negosiasi, dan disiplin pipeline.", preferredBehavior = "D/I"),
+                RoleTemplateEntity(name = "Sales & Business Development", description = "Peran target, relasi, negosiasi, dan disiplin pipeline.", preferredBehavior = "H/R"),
                 listOf(
-                    Triple("Orientasi hasil", "DISC_D", 15), Triple("Komunikasi persuasif", "DISC_I", 20),
-                    Triple("Penalaran", "IQ", 25), Triple("Kecepatan administrasi", "TYPING", 10), Triple("Akurasi pelaporan", "ACCURACY", 30)
+                    Triple("Orientasi hasil", "WBS4_H", 20), Triple("Komunikasi relasional", "WBS4_R", 15),
+                    Triple("Penalaran", "REASONING", 25), Triple("Kecepatan administrasi", "SPEED", 10), Triple("Akurasi pelaporan", "ACCURACY", 30)
                 ),
                 intArrayOf(60, 25, 5, 5, 0, 5)
             ),
             Triple(
-                RoleTemplateEntity(name = "Administrasi & Data Entry", description = "Peran yang menuntut ketelitian, konsistensi, dan produktivitas dokumen.", preferredBehavior = "C/S"),
+                RoleTemplateEntity(name = "Administrasi & Data Entry", description = "Peran yang menuntut ketelitian, konsistensi, dan produktivitas dokumen.", preferredBehavior = "K/S"),
                 listOf(
-                    Triple("Ketelitian prosedur", "DISC_C", 15), Triple("Konsistensi kerja", "DISC_S", 10),
-                    Triple("Penalaran", "IQ", 20), Triple("Kecepatan mengetik", "TYPING", 25), Triple("Akurasi input", "ACCURACY", 30)
+                    Triple("Ketelitian prosedur", "WBS4_K", 15), Triple("Konsistensi kerja", "WBS4_S", 10),
+                    Triple("Penalaran", "REASONING", 20), Triple("Kecepatan kerja", "SPEED", 25), Triple("Akurasi input", "ACCURACY", 30)
                 ),
                 intArrayOf(80, 5, 5, 7, 0, 3)
             ),
             Triple(
-                RoleTemplateEntity(name = "Warehouse & Logistics", description = "Peran operasi yang menuntut akurasi, disiplin, keselamatan, dan throughput.", preferredBehavior = "C/S/D"),
+                RoleTemplateEntity(name = "Warehouse & Logistics", description = "Peran operasi yang menuntut akurasi, disiplin, keselamatan, dan throughput.", preferredBehavior = "K/S/H"),
                 listOf(
-                    Triple("Kepatuhan standar", "DISC_C", 20), Triple("Stabilitas eksekusi", "DISC_S", 15),
-                    Triple("Kecepatan keputusan", "DISC_D", 10), Triple("Penalaran", "IQ", 35), Triple("Akurasi", "ACCURACY", 20)
+                    Triple("Kepatuhan standar", "WBS4_K", 20), Triple("Stabilitas eksekusi", "WBS4_S", 15),
+                    Triple("Dorongan hasil", "WBS4_H", 10), Triple("Penalaran", "REASONING", 35), Triple("Akurasi", "ACCURACY", 20)
                 ),
                 intArrayOf(75, 5, 10, 5, 5, 0)
             ),
             Triple(
-                RoleTemplateEntity(name = "Customer Service", description = "Peran layanan yang menyeimbangkan empati, resolusi, dan ketepatan pencatatan.", preferredBehavior = "I/S/C"),
+                RoleTemplateEntity(name = "Customer Service", description = "Peran layanan yang menyeimbangkan empati, resolusi, dan ketepatan pencatatan.", preferredBehavior = "R/S/K"),
                 listOf(
-                    Triple("Komunikasi", "DISC_I", 20), Triple("Kesabaran", "DISC_S", 15),
-                    Triple("Ketelitian", "DISC_C", 15), Triple("Penalaran", "IQ", 20), Triple("Akurasi dokumentasi", "ACCURACY", 30)
+                    Triple("Komunikasi", "WBS4_R", 20), Triple("Kesabaran", "WBS4_S", 15),
+                    Triple("Ketelitian", "WBS4_K", 15), Triple("Penalaran", "REASONING", 20), Triple("Akurasi dokumentasi", "ACCURACY", 30)
                 ),
                 intArrayOf(75, 5, 10, 7, 0, 3)
             ),
             Triple(
-                RoleTemplateEntity(name = "Supervisor Operasional", description = "Peran kepemimpinan lini dengan fokus target, kualitas, disiplin, dan tindak lanjut.", preferredBehavior = "D/C/S"),
+                RoleTemplateEntity(name = "Supervisor Operasional", description = "Peran kepemimpinan lini dengan fokus target, kualitas, disiplin, dan tindak lanjut.", preferredBehavior = "H/K/S"),
                 listOf(
-                    Triple("Ketegasan", "DISC_D", 20), Triple("Pengendalian mutu", "DISC_C", 20),
-                    Triple("Stabilitas tim", "DISC_S", 10), Triple("Penalaran", "IQ", 40), Triple("Akurasi", "ACCURACY", 10)
+                    Triple("Ketegasan", "WBS4_H", 20), Triple("Pengendalian mutu", "WBS4_K", 20),
+                    Triple("Stabilitas tim", "WBS4_S", 10), Triple("Penalaran", "REASONING", 40), Triple("Akurasi", "ACCURACY", 10)
                 ),
                 intArrayOf(70, 10, 10, 5, 5, 0)
             )
@@ -838,22 +1144,32 @@ class HrdRepository(private val db: HrdDatabase) {
         val roleTemplate = dao.getRoleTemplate(roleTemplateId) ?: error("Template posisi tidak ditemukan.")
         val kpis = dao.getKpisForRole(roleTemplateId)
         require(kpis.isNotEmpty()) { "Template posisi belum memiliki bobot metrik." }
-        val latest = dao.getResultsForParticipant(participantId).groupBy { it.type }.mapValues { it.value.maxByOrNull(AssessmentResultEntity::completedAt) }
-        val iq = latest["IQ"]?.score?.coerceIn(0.0, 100.0)
-        val typingWpm = latest["TYPING"]?.score?.coerceAtLeast(0.0)
-        val typingScore = typingWpm?.let { (it / 70.0 * 100.0).coerceIn(0.0, 100.0) }
-        val accuracy = latest["TYPING"]?.details?.let { Regex("Akurasi\\s+(\\d{1,3})", RegexOption.IGNORE_CASE).find(it)?.groupValues?.getOrNull(1)?.toDoubleOrNull() }
-        val disc = latest["DISC"]?.summary.orEmpty().uppercase()
-        val mbti = latest["MBTI"]?.summary.orEmpty().uppercase()
-        fun behavior(letter: String): Double? = if (disc.isBlank()) null else if (disc.contains(letter)) 90.0 else 45.0
-        fun metric(key: String): Double? = when (key) {
-            "IQ" -> iq
-            "TYPING" -> typingScore
-            "ACCURACY" -> accuracy
-            "DISC_D" -> behavior("D")
-            "DISC_I" -> behavior("I")
-            "DISC_S" -> behavior("S")
-            "DISC_C" -> behavior("C")
+        val latest = dao.getResultsForParticipant(participantId)
+            .groupBy { it.type }
+            .mapValues { it.value.maxByOrNull(AssessmentResultEntity::completedAt) }
+
+        fun dimensions(type: String): Map<String, Double> {
+            val details = latest[type]?.details.orEmpty()
+            val section = details.substringAfter("Dimensi:", "").substringBefore(". Versi").substringBefore(". Data")
+            return section.split(';').mapNotNull { token ->
+                val parts = token.trim().split('=', limit = 2)
+                if (parts.size == 2) parts[0].trim() to parts[1].trim().replace(',', '.').toDoubleOrNull() else null
+            }.filter { it.second != null }.associate { it.first to it.second!! }
+        }
+
+        val wp16 = dimensions("WP16")
+        val wbs4 = dimensions("WBS4")
+        val speed = dimensions("SPEED_ACCURACY")
+        val reasoning = latest["REASONING"]?.score?.coerceIn(0.0, 100.0)
+        val speedNormalized = speed["Kecepatan Benar"]?.let { (it / 6.0 * 100.0).coerceIn(0.0, 100.0) }
+
+        fun metric(key: String): Double? = when {
+            key == "REASONING" -> reasoning
+            key == "SPEED" -> speedNormalized
+            key == "ACCURACY" -> speed["Akurasi"]
+            key == "CONSISTENCY" -> speed["Konsistensi"]
+            key.startsWith("WBS4_") -> wbs4[key.removePrefix("WBS4_")]
+            key.startsWith("WP16_") -> wp16[key.removePrefix("WP16_")]
             else -> null
         }
         var weighted = 0.0
@@ -878,8 +1194,8 @@ class HrdRepository(private val db: HrdDatabase) {
         }
         val rationale = buildString {
             append("Indikator untuk ${roleTemplate.name}. ")
-            append("DiSC: ${disc.ifBlank { "belum tersedia" }}; MBTI: ${mbti.ifBlank { "belum tersedia" }}. ")
-            append("Kepribadian digunakan sebagai konteks komunikasi, bukan auto-reject. ")
+            append("Profil preferensi: ${latest["WP16"]?.summary ?: "belum tersedia"}; profil perilaku: ${latest["WBS4"]?.summary ?: "belum tersedia"}. ")
+            append("Dimensi preferensi dan perilaku digunakan sebagai konteks kerja, bukan auto-reject atau ranking universal. ")
             append("Validasi melalui wawancara, simulasi kerja, referensi, dan KPI aktual setelah onboarding.")
         }
         val result = OperationalFitResultEntity(

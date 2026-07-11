@@ -1,0 +1,6153 @@
+[
+  {
+    "id": "M4-TR-A-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": "TR-A",
+    "type": "CODE_MATCH",
+    "stimulus1": "KL-4821-R",
+    "stimulus2": "KL-4821-R",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Kedua kode identik."
+  },
+  {
+    "id": "M4-TR-A-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": "TR-A",
+    "type": "CODE_MATCH",
+    "stimulus1": "MN-7365-T",
+    "stimulus2": "MN-7356-T",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Dua digit tengah tertukar."
+  },
+  {
+    "id": "M4-TR-B-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": "TR-B",
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Raka Pranata | Tanggal: 12-08-2026 | Kode: DOC-2140-K | Jumlah: 24",
+    "stimulus2": "Nama: Raka Pranata | Tanggal: 12-08-2026 | Kode: DOC-2140-K | Jumlah: 24",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Semua kolom identik."
+  },
+  {
+    "id": "M4-TR-B-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": "TR-B",
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Nara Cendana | Tanggal: 14-09-2026 | Kode: DOC-2199-M | Jumlah: 31",
+    "stimulus2": "Nama: Nara Cendana | Tanggal: 14-09-2026 | Kode: DOC-2198-M | Jumlah: 31",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Kode dokumen berbeda pada satu digit."
+  },
+  {
+    "id": "M4-TR-C-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": "TR-C",
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Sena Wicaksana | Tanggal: 20-10-2026 | Kode: TRX-3201-P | Jumlah: 45",
+    "stimulus2": "Nama: Sena Wicaksana | Tanggal: 20-10-2026 | Kode: TRX-3201-P | Jumlah: 46",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Jumlah",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Nilai jumlah berbeda."
+  },
+  {
+    "id": "M4-TR-C-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": "TR-C",
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Laras Madani | Tanggal: 21-11-2026 | Kode: TRX-3230-R | Jumlah: 52",
+    "stimulus2": "Nama: Laras Madani | Tanggal: 21-11-2026 | Kode: TRX-3230-R | Jumlah: 52",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tidak Ada Kesalahan",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Semua bagian sesuai."
+  },
+  {
+    "id": "M4-TR-D-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "TR-D",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "AB248",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Jawaban benar: Target."
+  },
+  {
+    "id": "M4-TR-D-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "TR-D",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "AB247",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Jawaban benar: Bukan Target."
+  },
+  {
+    "id": "M4-TR-D-Q003",
+    "order": 3,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "TR-D",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "A248",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Jawaban benar: Bukan Target."
+  },
+  {
+    "id": "M4-TR-D-Q004",
+    "order": 4,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "TR-D",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "XY640",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Latihan",
+    "weight": 0.0,
+    "scoreDirection": "NO_SCORE",
+    "timeLimitMs": null,
+    "packageId": "M4-TR",
+    "practice": true,
+    "active": true,
+    "feedback": "Jawaban benar: Target."
+  },
+  {
+    "id": "M4-A-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "XP-5471-Z",
+    "stimulus2": "XP-5471-Z",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "PG-6901-Z",
+    "stimulus2": "PG-6901-B",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q003",
+    "order": 3,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "KM-8105-W",
+    "stimulus2": "KM-8105-W",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q004",
+    "order": 4,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "LW-6619-B",
+    "stimulus2": "QW-6619-B",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q005",
+    "order": 5,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "KL-9746-U",
+    "stimulus2": "KL-9746-U",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q006",
+    "order": 6,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "DV-8568-A",
+    "stimulus2": "KV-8568-A",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q007",
+    "order": 7,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "ZJ-6025-W",
+    "stimulus2": "ZJ-6025-W",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q008",
+    "order": 8,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "GZ-9242-U",
+    "stimulus2": "GZ-2242-U",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q009",
+    "order": 9,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "NS-6263-S",
+    "stimulus2": "NS-6263-S",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q010",
+    "order": 10,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "AG-3523-E",
+    "stimulus2": "AG-9523-E",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q011",
+    "order": 11,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "DT-3042-T",
+    "stimulus2": "DT-3042-T",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q012",
+    "order": 12,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "SH-3891-H",
+    "stimulus2": "SH-6891-H",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q013",
+    "order": 13,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "TL-4500-V",
+    "stimulus2": "TL-4500-V",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q014",
+    "order": 14,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "FM-9836-M",
+    "stimulus2": "FM-9386-M",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q015",
+    "order": 15,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "MC-8995-Z",
+    "stimulus2": "MC-8995-Z",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q016",
+    "order": 16,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "DX-9395-Y",
+    "stimulus2": "DX-9935-Y",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q017",
+    "order": 17,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "XZ-7194-M",
+    "stimulus2": "XZ-7194-M",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q018",
+    "order": 18,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "ZK-3916-R",
+    "stimulus2": "ZK-3961-R",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q019",
+    "order": 19,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "AZ-9874-A",
+    "stimulus2": "AZ-9874-A",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q020",
+    "order": 20,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "KS-1540-W",
+    "stimulus2": "KS-1504-W",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q021",
+    "order": 21,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "FU-8060-D",
+    "stimulus2": "FU-8060-D",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q022",
+    "order": 22,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "PB-3846-U",
+    "stimulus2": "PB-3847-U",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q023",
+    "order": 23,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "FV-6391-U",
+    "stimulus2": "FV-6391-U",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q024",
+    "order": 24,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "TT-5412-Q",
+    "stimulus2": "TT-5142-Q",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q025",
+    "order": 25,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "NS-1087-P",
+    "stimulus2": "NS-1087-P",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q026",
+    "order": 26,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "GE-2369-L",
+    "stimulus2": "GC-2369-L",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q027",
+    "order": 27,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "VX-9898-G",
+    "stimulus2": "VX-9898-G",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q028",
+    "order": 28,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "BP-9117-F",
+    "stimulus2": "BP-9217-F",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q029",
+    "order": 29,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "YJ-1846-L",
+    "stimulus2": "YJ-1846-L",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q030",
+    "order": 30,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "BR-7763-W",
+    "stimulus2": "BR-7673-W",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q031",
+    "order": 31,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "XB-2675-Y",
+    "stimulus2": "XB-2675-Y",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q032",
+    "order": 32,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "DZ-7513-H",
+    "stimulus2": "DZ-5713-H",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q033",
+    "order": 33,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "CT-2289-X",
+    "stimulus2": "CT-2289-X",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q034",
+    "order": 34,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "QE-2978-D",
+    "stimulus2": "QH-2978-D",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q035",
+    "order": 35,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "ZW-5972-T",
+    "stimulus2": "ZW-5972-T",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q036",
+    "order": 36,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "BE-1143-Q",
+    "stimulus2": "BE-1193-Q",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q037",
+    "order": 37,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "AA-6331-Y",
+    "stimulus2": "AA-6331-Y",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q038",
+    "order": 38,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "BM-7060-H",
+    "stimulus2": "BN-7060-H",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q039",
+    "order": 39,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "TF-1659-L",
+    "stimulus2": "TF-1659-L",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Sama",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-A-Q040",
+    "order": 40,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "A",
+    "blockId": null,
+    "type": "CODE_MATCH",
+    "stimulus1": "QL-1152-G",
+    "stimulus2": "QT-1152-G",
+    "text": "Apakah kedua kode sama atau berbeda?",
+    "options": [
+      {
+        "code": "Sama",
+        "label": "Sama",
+        "value": 0
+      },
+      {
+        "code": "Berbeda",
+        "label": "Berbeda",
+        "value": 1
+      }
+    ],
+    "correctOption": "Berbeda",
+    "dimensionId": "KETELITIAN_VISUAL",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-A",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Raka Pranata | Tanggal: 04-06-2026 | Kode: DOC-2037-D | Jumlah: 17",
+    "stimulus2": "Nama: Raka Pranata | Tanggal: 05-06-2026 | Kode: DOC-2037-D | Jumlah: 17",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Nara Cendana | Tanggal: 07-11-2026 | Kode: DOC-2074-G | Jumlah: 24",
+    "stimulus2": "Nama: Nara Cendana | Tanggal: 07-11-2026 | Kode: DOC-2074-G | Jumlah: 24",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q003",
+    "order": 3,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Sena Wicaksana | Tanggal: 10-04-2026 | Kode: DOC-2111-K | Jumlah: 31",
+    "stimulus2": "Nama: Sena Wicaksana | Tanggal: 10-04-2026 | Kode: DOC-2111-K | Jumlah: 41",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q004",
+    "order": 4,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Laras Madani | Tanggal: 13-09-2026 | Kode: DOC-2148-N | Jumlah: 38",
+    "stimulus2": "Nama: Laras Madani | Tanggal: 13-09-2026 | Kode: DOC-2148-N | Jumlah: 38",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q005",
+    "order": 5,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Damar Aksara | Tanggal: 16-02-2026 | Kode: DOC-2185-R | Jumlah: 45",
+    "stimulus2": "Nama: Damar Aksara | Tanggal: 17-02-2026 | Kode: DOC-2185-R | Jumlah: 45",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q006",
+    "order": 6,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Tara Kirana | Tanggal: 19-07-2026 | Kode: DOC-2222-U | Jumlah: 52",
+    "stimulus2": "Nama: Tara Kirana | Tanggal: 19-07-2026 | Kode: DOC-2222-U | Jumlah: 52",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q007",
+    "order": 7,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Bima Santosa | Tanggal: 22-12-2026 | Kode: DOC-2259-X | Jumlah: 59",
+    "stimulus2": "Nama: Bima Santosa | Tanggal: 22-12-2026 | Kode: DOC-2259-X | Jumlah: 69",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q008",
+    "order": 8,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Maya Arunika | Tanggal: 25-05-2026 | Kode: DOC-2296-A | Jumlah: 66",
+    "stimulus2": "Nama: Maya Arunika | Tanggal: 25-05-2026 | Kode: DOC-2296-A | Jumlah: 66",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q009",
+    "order": 9,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Reno Baskara | Tanggal: 28-10-2026 | Kode: DOC-2333-D | Jumlah: 73",
+    "stimulus2": "Nama: Reno Baskara | Tanggal: 01-10-2026 | Kode: DOC-2333-D | Jumlah: 73",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q010",
+    "order": 10,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Sari Puspita | Tanggal: 03-03-2026 | Kode: DOC-2370-G | Jumlah: 80",
+    "stimulus2": "Nama: Sari Puspita | Tanggal: 03-03-2026 | Kode: DOC-2370-G | Jumlah: 80",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q011",
+    "order": 11,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Arga Mahendra | Tanggal: 06-08-2026 | Kode: DOC-2407-K | Jumlah: 87",
+    "stimulus2": "Nama: Arga Mahendra | Tanggal: 06-08-2026 | Kode: DOC-2407-K | Jumlah: 88",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q012",
+    "order": 12,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Nisa Kartika | Tanggal: 09-01-2026 | Kode: DOC-2444-N | Jumlah: 94",
+    "stimulus2": "Nama: Nisa Kartika | Tanggal: 09-01-2026 | Kode: DOC-2444-N | Jumlah: 94",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q013",
+    "order": 13,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Yoga Pratama | Tanggal: 12-06-2026 | Kode: DOC-2481-R | Jumlah: 12",
+    "stimulus2": "Nama: Yoga Pratama | Tanggal: 13-06-2026 | Kode: DOC-2481-R | Jumlah: 12",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q014",
+    "order": 14,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Nadia Permata | Tanggal: 15-11-2026 | Kode: DOC-2518-U | Jumlah: 19",
+    "stimulus2": "Nama: Nadia Permata | Tanggal: 15-11-2026 | Kode: DOC-2518-U | Jumlah: 19",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q015",
+    "order": 15,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Fajar Adinata | Tanggal: 18-04-2026 | Kode: DOC-2555-X | Jumlah: 26",
+    "stimulus2": "Nama: Fajar Adinata | Tanggal: 18-04-2026 | Kode: DOC-2555-X | Jumlah: 27",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q016",
+    "order": 16,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Citra Lestari | Tanggal: 21-09-2026 | Kode: DOC-2592-A | Jumlah: 33",
+    "stimulus2": "Nama: Citra Lestari | Tanggal: 21-09-2026 | Kode: DOC-2592-A | Jumlah: 33",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q017",
+    "order": 17,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Bayu Nugraha | Tanggal: 24-02-2026 | Kode: DOC-2629-D | Jumlah: 40",
+    "stimulus2": "Nama: Bayu Nugraha | Tanggal: 25-02-2026 | Kode: DOC-2629-D | Jumlah: 40",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q018",
+    "order": 18,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Rina Amalia | Tanggal: 27-07-2026 | Kode: DOC-2666-G | Jumlah: 47",
+    "stimulus2": "Nama: Rina Amalia | Tanggal: 27-07-2026 | Kode: DOC-2666-G | Jumlah: 47",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q019",
+    "order": 19,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Gilang Saputra | Tanggal: 02-12-2026 | Kode: DOC-2703-K | Jumlah: 54",
+    "stimulus2": "Nama: Gilang Saputra | Tanggal: 02-12-2026 | Kode: DOC-2703-K | Jumlah: 55",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q020",
+    "order": 20,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Wulan Anggraini | Tanggal: 05-05-2026 | Kode: DOC-2740-N | Jumlah: 61",
+    "stimulus2": "Nama: Wulan Anggraini | Tanggal: 05-05-2026 | Kode: DOC-2740-N | Jumlah: 61",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q021",
+    "order": 21,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Arya Kencana | Tanggal: 08-10-2026 | Kode: DOC-2777-R | Jumlah: 68",
+    "stimulus2": "Nama: Arya Kencana | Tanggal: 09-10-2026 | Kode: DOC-2777-R | Jumlah: 68",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q022",
+    "order": 22,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Dina Maharani | Tanggal: 11-03-2026 | Kode: DOC-2814-U | Jumlah: 75",
+    "stimulus2": "Nama: Dina Maharani | Tanggal: 11-03-2026 | Kode: DOC-2814-U | Jumlah: 75",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q023",
+    "order": 23,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Rafi Ramadhan | Tanggal: 14-08-2026 | Kode: DOC-2851-X | Jumlah: 82",
+    "stimulus2": "Nama: Rafi Ramadhan | Tanggal: 14-08-2026 | Kode: DOC-2851-X | Jumlah: 83",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q024",
+    "order": 24,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Alya Safitri | Tanggal: 17-01-2026 | Kode: DOC-2888-A | Jumlah: 89",
+    "stimulus2": "Nama: Alya Safitri | Tanggal: 17-01-2026 | Kode: DOC-2888-A | Jumlah: 89",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q025",
+    "order": 25,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Dio Pamungkas | Tanggal: 20-06-2026 | Kode: DOC-2925-D | Jumlah: 96",
+    "stimulus2": "Nama: Dio Pamungkas | Tanggal: 21-06-2026 | Kode: DOC-2925-D | Jumlah: 96",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q026",
+    "order": 26,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Vina Oktavia | Tanggal: 23-11-2026 | Kode: DOC-2962-G | Jumlah: 14",
+    "stimulus2": "Nama: Vina Oktavia | Tanggal: 23-11-2026 | Kode: DOC-2962-G | Jumlah: 14",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q027",
+    "order": 27,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Rangga Prakoso | Tanggal: 26-04-2026 | Kode: DOC-2999-K | Jumlah: 21",
+    "stimulus2": "Nama: Rangga Prakoso | Tanggal: 26-04-2026 | Kode: DOC-2999-K | Jumlah: 22",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q028",
+    "order": 28,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Putri Handayani | Tanggal: 01-09-2026 | Kode: DOC-3036-N | Jumlah: 28",
+    "stimulus2": "Nama: Putri Handayani | Tanggal: 01-09-2026 | Kode: DOC-3036-N | Jumlah: 28",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q029",
+    "order": 29,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Ilham Fauzan | Tanggal: 04-02-2026 | Kode: DOC-3073-R | Jumlah: 35",
+    "stimulus2": "Nama: Ilham Fauzan | Tanggal: 05-02-2026 | Kode: DOC-3073-R | Jumlah: 35",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Tidak Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-B-Q030",
+    "order": 30,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "B",
+    "blockId": null,
+    "type": "DATA_VERIFICATION",
+    "stimulus1": "Nama: Sinta Melati | Tanggal: 07-07-2026 | Kode: DOC-3110-U | Jumlah: 42",
+    "stimulus2": "Nama: Sinta Melati | Tanggal: 07-07-2026 | Kode: DOC-3110-U | Jumlah: 42",
+    "text": "Apakah data input sepenuhnya sesuai dengan data sumber?",
+    "options": [
+      {
+        "code": "Cocok",
+        "label": "Cocok",
+        "value": 0
+      },
+      {
+        "code": "Tidak Cocok",
+        "label": "Tidak Cocok",
+        "value": 1
+      }
+    ],
+    "correctOption": "Cocok",
+    "dimensionId": "VERIFIKASI_DATA",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-B",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Tara Kirana | Tanggal: 05-08-2026 | Kode: TRX-3129-F | Jumlah: 16",
+    "stimulus2": "Nama: Tarh Kirana | Tanggal: 05-08-2026 | Kode: TRX-3129-F | Jumlah: 16",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Nama",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Bima Santosa | Tanggal: 09-03-2026 | Kode: TRX-3158-L | Jumlah: 27",
+    "stimulus2": "Nama: Bima Santosa | Tanggal: 10-03-2026 | Kode: TRX-3158-L | Jumlah: 27",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tanggal",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q003",
+    "order": 3,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Maya Arunika | Tanggal: 13-10-2026 | Kode: TRX-3187-R | Jumlah: 38",
+    "stimulus2": "Nama: Maya Arunika | Tanggal: 13-10-2026 | Kode: TRX-3287-R | Jumlah: 38",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Kode",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q004",
+    "order": 4,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Reno Baskara | Tanggal: 17-05-2026 | Kode: TRX-3216-W | Jumlah: 49",
+    "stimulus2": "Nama: Reno Baskara | Tanggal: 17-05-2026 | Kode: TRX-3216-W | Jumlah: 54",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Jumlah",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q005",
+    "order": 5,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Sari Puspita | Tanggal: 21-12-2026 | Kode: TRX-3245-B | Jumlah: 60",
+    "stimulus2": "Nama: Sari Puspita | Tanggal: 21-12-2026 | Kode: TRX-3245-B | Jumlah: 60",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tidak Ada Kesalahan",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q006",
+    "order": 6,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Arga Mahendra | Tanggal: 25-07-2026 | Kode: TRX-3274-G | Jumlah: 71",
+    "stimulus2": "Nama: Argh Mahendra | Tanggal: 25-07-2026 | Kode: TRX-3274-G | Jumlah: 71",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Nama",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q007",
+    "order": 7,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Nisa Kartika | Tanggal: 01-02-2026 | Kode: TRX-3303-M | Jumlah: 82",
+    "stimulus2": "Nama: Nisa Kartika | Tanggal: 02-02-2026 | Kode: TRX-3303-M | Jumlah: 82",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tanggal",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q008",
+    "order": 8,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Yoga Pratama | Tanggal: 05-09-2026 | Kode: TRX-3332-S | Jumlah: 93",
+    "stimulus2": "Nama: Yoga Pratama | Tanggal: 05-09-2026 | Kode: TRX-3333-S | Jumlah: 93",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Kode",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q009",
+    "order": 9,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Nadia Permata | Tanggal: 09-04-2026 | Kode: TRX-3361-X | Jumlah: 9",
+    "stimulus2": "Nama: Nadia Permata | Tanggal: 09-04-2026 | Kode: TRX-3361-X | Jumlah: 10",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Jumlah",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q010",
+    "order": 10,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Fajar Adinata | Tanggal: 13-11-2026 | Kode: TRX-3390-C | Jumlah: 20",
+    "stimulus2": "Nama: Fajar Adinata | Tanggal: 13-11-2026 | Kode: TRX-3390-C | Jumlah: 20",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tidak Ada Kesalahan",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q011",
+    "order": 11,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Citra Lestari | Tanggal: 17-06-2026 | Kode: TRX-3419-H | Jumlah: 31",
+    "stimulus2": "Nama: Citro Lestari | Tanggal: 17-06-2026 | Kode: TRX-3419-H | Jumlah: 31",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Nama",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q012",
+    "order": 12,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Bayu Nugraha | Tanggal: 21-01-2026 | Kode: TRX-3448-N | Jumlah: 42",
+    "stimulus2": "Nama: Bayu Nugraha | Tanggal: 22-01-2026 | Kode: TRX-3448-N | Jumlah: 42",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tanggal",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q013",
+    "order": 13,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Rina Amalia | Tanggal: 25-08-2026 | Kode: TRX-3477-T | Jumlah: 53",
+    "stimulus2": "Nama: Rina Amalia | Tanggal: 25-08-2026 | Kode: TRX-3487-T | Jumlah: 53",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Kode",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q014",
+    "order": 14,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Gilang Saputra | Tanggal: 01-03-2026 | Kode: TRX-3506-Y | Jumlah: 64",
+    "stimulus2": "Nama: Gilang Saputra | Tanggal: 01-03-2026 | Kode: TRX-3506-Y | Jumlah: 65",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Jumlah",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q015",
+    "order": 15,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Wulan Anggraini | Tanggal: 05-10-2026 | Kode: TRX-3535-D | Jumlah: 75",
+    "stimulus2": "Nama: Wulan Anggraini | Tanggal: 05-10-2026 | Kode: TRX-3535-D | Jumlah: 75",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tidak Ada Kesalahan",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q016",
+    "order": 16,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Arya Kencana | Tanggal: 09-05-2026 | Kode: TRX-3564-J | Jumlah: 86",
+    "stimulus2": "Nama: Aryv Kencana | Tanggal: 09-05-2026 | Kode: TRX-3564-J | Jumlah: 86",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Nama",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q017",
+    "order": 17,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Dina Maharani | Tanggal: 13-12-2026 | Kode: TRX-3593-P | Jumlah: 97",
+    "stimulus2": "Nama: Dina Maharani | Tanggal: 14-12-2026 | Kode: TRX-3593-P | Jumlah: 97",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tanggal",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q018",
+    "order": 18,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Rafi Ramadhan | Tanggal: 17-07-2026 | Kode: TRX-3622-U | Jumlah: 13",
+    "stimulus2": "Nama: Rafi Ramadhan | Tanggal: 17-07-2026 | Kode: TRX-3632-U | Jumlah: 13",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Kode",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q019",
+    "order": 19,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Alya Safitri | Tanggal: 21-02-2026 | Kode: TRX-3651-Z | Jumlah: 24",
+    "stimulus2": "Nama: Alya Safitri | Tanggal: 21-02-2026 | Kode: TRX-3651-Z | Jumlah: 25",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Jumlah",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q020",
+    "order": 20,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Dio Pamungkas | Tanggal: 25-09-2026 | Kode: TRX-3680-E | Jumlah: 35",
+    "stimulus2": "Nama: Dio Pamungkas | Tanggal: 25-09-2026 | Kode: TRX-3680-E | Jumlah: 35",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tidak Ada Kesalahan",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q021",
+    "order": 21,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Vina Oktavia | Tanggal: 01-04-2026 | Kode: TRX-3709-K | Jumlah: 46",
+    "stimulus2": "Nama: Vine Oktavia | Tanggal: 01-04-2026 | Kode: TRX-3709-K | Jumlah: 46",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Nama",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q022",
+    "order": 22,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Rangga Prakoso | Tanggal: 05-11-2026 | Kode: TRX-3738-Q | Jumlah: 57",
+    "stimulus2": "Nama: Rangga Prakoso | Tanggal: 06-11-2026 | Kode: TRX-3738-Q | Jumlah: 57",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tanggal",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q023",
+    "order": 23,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Putri Handayani | Tanggal: 09-06-2026 | Kode: TRX-3767-V | Jumlah: 68",
+    "stimulus2": "Nama: Putri Handayani | Tanggal: 09-06-2026 | Kode: TRX-4767-V | Jumlah: 68",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Kode",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q024",
+    "order": 24,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Ilham Fauzan | Tanggal: 13-01-2026 | Kode: TRX-3796-A | Jumlah: 79",
+    "stimulus2": "Nama: Ilham Fauzan | Tanggal: 13-01-2026 | Kode: TRX-3796-A | Jumlah: 80",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Jumlah",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-C-Q025",
+    "order": 25,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "C",
+    "blockId": null,
+    "type": "ERROR_DETECTION",
+    "stimulus1": "Nama: Sinta Melati | Tanggal: 17-08-2026 | Kode: TRX-3825-F | Jumlah: 90",
+    "stimulus2": "Nama: Sinta Melati | Tanggal: 17-08-2026 | Kode: TRX-3825-F | Jumlah: 90",
+    "text": "Pada bagian mana terdapat kesalahan?",
+    "options": [
+      {
+        "code": "Nama",
+        "label": "Nama",
+        "value": 0
+      },
+      {
+        "code": "Tanggal",
+        "label": "Tanggal",
+        "value": 1
+      },
+      {
+        "code": "Kode",
+        "label": "Kode",
+        "value": 2
+      },
+      {
+        "code": "Jumlah",
+        "label": "Jumlah",
+        "value": 3
+      },
+      {
+        "code": "Tidak Ada Kesalahan",
+        "label": "Tidak Ada Kesalahan",
+        "value": 4
+      }
+    ],
+    "correctOption": "Tidak Ada Kesalahan",
+    "dimensionId": "DETEKSI_ANOMALI",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-C",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q001",
+    "order": 1,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "LUM850",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q002",
+    "order": 2,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "VJ814",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q003",
+    "order": 3,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "aE162",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q004",
+    "order": 4,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "CD455",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q005",
+    "order": 5,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "N436",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q006",
+    "order": 6,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "UW982",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q007",
+    "order": 7,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "ND6322",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q008",
+    "order": 8,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "YK318",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q009",
+    "order": 9,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "KD037",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q010",
+    "order": 10,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "SR130",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q011",
+    "order": 11,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "TX994",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q012",
+    "order": 12,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "MV948",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q013",
+    "order": 13,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "vK790",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q014",
+    "order": 14,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "DZ822",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q015",
+    "order": 15,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "K286",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B1-Q016",
+    "order": 16,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D1",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "RN356",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D1",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q001",
+    "order": 17,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "GR8416",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q002",
+    "order": 18,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "tF424",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q003",
+    "order": 19,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "DQ611",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Mudah",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q004",
+    "order": 20,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "JN374",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q005",
+    "order": 21,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "MHR104",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q006",
+    "order": 22,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "EC450",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q007",
+    "order": 23,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "BA028",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q008",
+    "order": 24,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "RW652",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q009",
+    "order": 25,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "EG372",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q010",
+    "order": 26,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "WS148",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q011",
+    "order": 27,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "BE3356",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q012",
+    "order": 28,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "NZ294",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q013",
+    "order": 29,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "XW622",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q014",
+    "order": 30,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "E088",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q015",
+    "order": 31,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "NCU720",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B2-Q016",
+    "order": 32,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D2",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "UE2804",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D2",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q001",
+    "order": 33,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "AE582",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q002",
+    "order": 34,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "SG095",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q003",
+    "order": 35,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "FQ268",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q004",
+    "order": 36,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "CFJ224",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q005",
+    "order": 37,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "JR950",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q006",
+    "order": 38,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "BJ890",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q007",
+    "order": 39,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "FG737",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q008",
+    "order": 40,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "M472",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q009",
+    "order": 41,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "RU232",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q010",
+    "order": 42,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "KG7412",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q011",
+    "order": 43,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "KB684",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q012",
+    "order": 44,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "GT311",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q013",
+    "order": 45,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "P148",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q014",
+    "order": 46,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "HL898",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q015",
+    "order": 47,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "XE954",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B3-Q016",
+    "order": 48,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D3",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "vR022",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D3",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q001",
+    "order": 49,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "CF968",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q002",
+    "order": 50,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "EN196",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q003",
+    "order": 51,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "PCF606",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sedang",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q004",
+    "order": 52,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "XR0664",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q005",
+    "order": 53,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "rK002",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q006",
+    "order": 54,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "SZ680",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q007",
+    "order": 55,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "JP714",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q008",
+    "order": 56,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "ZS650",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q009",
+    "order": 57,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "DB854",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q010",
+    "order": 58,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "XB372",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q011",
+    "order": 59,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "JW165",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q012",
+    "order": 60,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "J980",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q013",
+    "order": 61,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "CAU356",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q014",
+    "order": 62,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "XY898",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q015",
+    "order": 63,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "eU406",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  },
+  {
+    "id": "M4-D-B4-Q016",
+    "order": 64,
+    "assessmentId": "M4",
+    "version": "3.0-PILOT",
+    "subtestId": "D",
+    "blockId": "D4",
+    "type": "SUSTAINED_FOCUS_RULE",
+    "stimulus1": "QX279",
+    "stimulus2": null,
+    "text": "Pilih TARGET hanya jika kode terdiri dari dua huruf kapital, tiga angka, dan berakhir dengan angka genap.",
+    "options": [
+      {
+        "code": "Target",
+        "label": "Target",
+        "value": 0
+      },
+      {
+        "code": "Bukan Target",
+        "label": "Bukan Target",
+        "value": 1
+      }
+    ],
+    "correctOption": "Bukan Target",
+    "dimensionId": "FOKUS_BERKELANJUTAN",
+    "difficulty": "Sulit",
+    "weight": 1.0,
+    "scoreDirection": "KEYED_CORRECTNESS",
+    "timeLimitMs": null,
+    "packageId": "M4-PKT-D4",
+    "practice": false,
+    "active": true,
+    "feedback": null
+  }
+]

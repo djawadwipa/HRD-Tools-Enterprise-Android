@@ -1,0 +1,112 @@
+[
+  {
+    "SCALE_TYPE": "BIPOLAR",
+    "CATEGORY_CODE": "POLE2_CLEAR",
+    "MIN_SCORE": 0,
+    "MAX_SCORE": 39,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Kutub 2 jelas",
+    "INTERPRETATION": "Preferensi cukup jelas pada kutub kedua."
+  },
+  {
+    "SCALE_TYPE": "BIPOLAR",
+    "CATEGORY_CODE": "POLE2_MODERATE",
+    "MIN_SCORE": 40,
+    "MAX_SCORE": 46,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Kutub 2 moderat",
+    "INTERPRETATION": "Cenderung pada kutub kedua namun masih adaptif."
+  },
+  {
+    "SCALE_TYPE": "BIPOLAR",
+    "CATEGORY_CODE": "BALANCED",
+    "MIN_SCORE": 47,
+    "MAX_SCORE": 53,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Seimbang",
+    "INTERPRETATION": "Pilihan perilaku sangat dipengaruhi konteks."
+  },
+  {
+    "SCALE_TYPE": "BIPOLAR",
+    "CATEGORY_CODE": "POLE1_MODERATE",
+    "MIN_SCORE": 54,
+    "MAX_SCORE": 60,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Kutub 1 moderat",
+    "INTERPRETATION": "Cenderung pada kutub pertama namun masih adaptif."
+  },
+  {
+    "SCALE_TYPE": "BIPOLAR",
+    "CATEGORY_CODE": "POLE1_CLEAR",
+    "MIN_SCORE": 61,
+    "MAX_SCORE": 100,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Kutub 1 jelas",
+    "INTERPRETATION": "Preferensi cukup jelas pada kutub pertama."
+  },
+  {
+    "SCALE_TYPE": "CONTEXTUAL",
+    "CATEGORY_CODE": "LOW",
+    "MIN_SCORE": 0,
+    "MAX_SCORE": 39,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Rendah",
+    "INTERPRETATION": "Kebutuhan atau perilaku jarang muncul."
+  },
+  {
+    "SCALE_TYPE": "CONTEXTUAL",
+    "CATEGORY_CODE": "MEDIUM",
+    "MIN_SCORE": 40,
+    "MAX_SCORE": 59,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Sedang",
+    "INTERPRETATION": "Muncul situasional dan dipengaruhi konteks."
+  },
+  {
+    "SCALE_TYPE": "CONTEXTUAL",
+    "CATEGORY_CODE": "HIGH",
+    "MIN_SCORE": 60,
+    "MAX_SCORE": 100,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Tinggi",
+    "INTERPRETATION": "Menjadi kebutuhan atau kebiasaan menonjol."
+  },
+  {
+    "SCALE_TYPE": "COMPLETION",
+    "CATEGORY_CODE": "INCOMPLETE",
+    "MIN_SCORE": 0,
+    "MAX_SCORE": 0.9999,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Tidak selesai",
+    "INTERPRETATION": "Hasil final tidak diterbitkan."
+  },
+  {
+    "SCALE_TYPE": "COMPLETION",
+    "CATEGORY_CODE": "COMPLETED",
+    "MIN_SCORE": 1,
+    "MAX_SCORE": 1,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Selesai",
+    "INTERPRETATION": "Seluruh respons tersedia."
+  },
+  {
+    "SCALE_TYPE": "QUALITY",
+    "CATEGORY_CODE": "REVIEW_REQUIRED",
+    "MIN_SCORE": 0.8000001,
+    "MAX_SCORE": 1,
+    "MIN_INCLUSIVE": true,
+    "MAX_INCLUSIVE": true,
+    "LABEL": "Perlu ditinjau",
+    "INTERPRETATION": "Satu pilihan digunakan pada lebih dari 80% jawaban."
+  }
+]

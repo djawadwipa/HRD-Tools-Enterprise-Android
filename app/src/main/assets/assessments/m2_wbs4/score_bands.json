@@ -1,0 +1,122 @@
+[
+  {
+    "CATEGORY_TYPE": "POMP",
+    "CATEGORY_CODE": "RARE",
+    "MIN_SCORE": 0,
+    "MAX_SCORE": 34,
+    "LABEL": "Jarang diekspresikan",
+    "RULE_OR_MEANING": "Perilaku terkait relatif jarang dilaporkan."
+  },
+  {
+    "CATEGORY_TYPE": "POMP",
+    "CATEGORY_CODE": "SITUATIONAL",
+    "MIN_SCORE": 35,
+    "MAX_SCORE": 54,
+    "LABEL": "Situasional",
+    "RULE_OR_MEANING": "Perilaku muncul sesuai kebutuhan atau konteks."
+  },
+  {
+    "CATEGORY_TYPE": "POMP",
+    "CATEGORY_CODE": "PROMINENT",
+    "MIN_SCORE": 55,
+    "MAX_SCORE": 69,
+    "LABEL": "Cukup menonjol",
+    "RULE_OR_MEANING": "Perilaku sering menjadi bagian dari cara kerja."
+  },
+  {
+    "CATEGORY_TYPE": "POMP",
+    "CATEGORY_CODE": "VERY_PROMINENT",
+    "MIN_SCORE": 70,
+    "MAX_SCORE": 100,
+    "LABEL": "Sangat menonjol",
+    "RULE_OR_MEANING": "Perilaku sangat sering digunakan dan berpotensi menjadi gaya default."
+  },
+  {
+    "CATEGORY_TYPE": "DOMINANCE",
+    "CATEGORY_CODE": "CLEAR_DOMINANCE",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Dominansi jelas",
+    "RULE_OR_MEANING": "Peringkat pertama dan kedua tunggal; selisih >5."
+  },
+  {
+    "CATEGORY_TYPE": "DOMINANCE",
+    "CATEGORY_CODE": "CLOSE_BLEND",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Bauran dekat",
+    "RULE_OR_MEANING": "Peringkat pertama dan kedua tunggal; selisih 0,01–5."
+  },
+  {
+    "CATEGORY_TYPE": "DOMINANCE",
+    "CATEGORY_CODE": "TIED_PRIMARY",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Peringkat pertama setara",
+    "RULE_OR_MEANING": "Dua gaya sama pada skor tertinggi; tidak ada dominan tunggal."
+  },
+  {
+    "CATEGORY_TYPE": "DOMINANCE",
+    "CATEGORY_CODE": "TIED_SECONDARY",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Sekunder setara",
+    "RULE_OR_MEANING": "Dominan tunggal; dua gaya sama pada peringkat kedua."
+  },
+  {
+    "CATEGORY_TYPE": "DOMINANCE",
+    "CATEGORY_CODE": "MULTI_PRIMARY_TIE",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Tie multipel",
+    "RULE_OR_MEANING": "Tiga gaya atau lebih sama pada skor tertinggi."
+  },
+  {
+    "CATEGORY_TYPE": "DOMINANCE",
+    "CATEGORY_CODE": "FLAT_PROFILE",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Profil merata",
+    "RULE_OR_MEANING": "Keempat skor sama."
+  },
+  {
+    "CATEGORY_TYPE": "COMPLETION",
+    "CATEGORY_CODE": "INCOMPLETE",
+    "MIN_SCORE": 0,
+    "MAX_SCORE": 0.9999,
+    "LABEL": "Tidak selesai",
+    "RULE_OR_MEANING": "Hasil final tidak diterbitkan."
+  },
+  {
+    "CATEGORY_TYPE": "COMPLETION",
+    "CATEGORY_CODE": "COMPLETED",
+    "MIN_SCORE": 1,
+    "MAX_SCORE": 1,
+    "LABEL": "Selesai",
+    "RULE_OR_MEANING": "Seluruh 64 respons valid."
+  },
+  {
+    "CATEGORY_TYPE": "QUALITY",
+    "CATEGORY_CODE": "OK",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Tidak ada flag utama",
+    "RULE_OR_MEANING": "Tetap perlu interpretasi kontekstual."
+  },
+  {
+    "CATEGORY_TYPE": "QUALITY",
+    "CATEGORY_CODE": "REVIEW_REQUIRED",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Perlu ditinjau",
+    "RULE_OR_MEANING": "Quality flag tidak otomatis membatalkan hasil."
+  },
+  {
+    "CATEGORY_TYPE": "QUALITY",
+    "CATEGORY_CODE": "INVALID_RESPONSE",
+    "MIN_SCORE": null,
+    "MAX_SCORE": null,
+    "LABEL": "Respons tidak valid",
+    "RULE_OR_MEANING": "Nilai di luar 1–5 atau bukan bilangan bulat."
+  }
+]
