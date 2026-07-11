@@ -34,7 +34,7 @@ fun SecurityCenterScreen(
     val penaltySeconds by vm.settings.examPenaltySeconds.collectAsStateWithLifecycle(initialValue = 30)
     val secureScreen by vm.settings.examSecureScreen.collectAsStateWithLifecycle(initialValue = true)
     val kioskMode by vm.settings.examKioskMode.collectAsStateWithLifecycle(initialValue = false)
-    val isAdmin = user?.role == UserRole.ADMIN.name
+    val isAdmin = user?.parsedRole == UserRole.ADMIN
 
     var oldPin by remember { mutableStateOf("") }
     var newPin by remember { mutableStateOf("") }
@@ -62,7 +62,7 @@ fun SecurityCenterScreen(
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             item { BrandHeader(compact = true) }
-            item { Text("Akun: ${user?.displayName ?: "-"} • ${user?.role ?: "-"}") }
+            item { Text("Akun: ${user?.displayName ?: "-"} • ${user?.parsedRole?.label ?: "-"}") }
 
             item {
                 Card {

@@ -43,6 +43,7 @@ class MainActivity : FragmentActivity() {
             val kioskMode = app.container.settings.examKioskMode.collectAsStateWithLifecycle(initialValue = false).value
             val activeType = app.container.settings.activeAssessmentType.collectAsStateWithLifecycle(initialValue = "").value
             val activeParticipant = app.container.settings.activeAssessmentParticipantId.collectAsStateWithLifecycle(initialValue = 0L).value
+            val activeAssessmentUserId = app.container.settings.activeAssessmentUserId.collectAsStateWithLifecycle(initialValue = 0L).value
 
             androidx.compose.runtime.LaunchedEffect(activeExam, secureScreen) {
                 if (activeExam.isNotBlank() && secureScreen) {
@@ -66,8 +67,6 @@ class MainActivity : FragmentActivity() {
             val vm: HrdViewModel = viewModel(
                 factory = HrdViewModel.Factory(app.container.repository, app.container.settings)
             )
-            val users = vm.users.collectAsStateWithLifecycle().value
-
             HrdTheme(darkTheme = dark) {
                 when {
                     !onboarded -> OnboardingScreen {
@@ -76,7 +75,6 @@ class MainActivity : FragmentActivity() {
                     !initialized -> AdminSetupScreen(vm)
                     userSession == 0L -> LoginScreen(
                         vm = vm,
-                        users = users,
                         biometricEnabled = biometricEnabled,
                         biometricUserId = biometricUser,
                         onBiometric = { onSuccess, onError -> showBiometric(onSuccess, onError) }
@@ -87,6 +85,7 @@ class MainActivity : FragmentActivity() {
                         dark = dark,
                         activeAssessmentType = activeType,
                         activeParticipantId = activeParticipant,
+                        activeAssessmentUserId = activeAssessmentUserId,
                         onBiometricRequest = { onSuccess, onError -> showBiometric(onSuccess, onError) }
                     )
                 }

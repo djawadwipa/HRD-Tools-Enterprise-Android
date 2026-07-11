@@ -36,7 +36,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         CustomAssessmentResponseEntity::class,
         CustomAssessmentResultEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 abstract class HrdDatabase : RoomDatabase() {
@@ -454,12 +454,35 @@ abstract class HrdDatabase : RoomDatabase() {
             }
         }
 
+        internal val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE local_users ADD COLUMN companyId INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("ALTER TABLE local_users ADD COLUMN participantId INTEGER")
+                db.execSQL("ALTER TABLE local_users ADD COLUMN email TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE local_users ADD COLUMN accountType TEXT NOT NULL DEFAULT 'STAFF'")
+                db.execSQL("ALTER TABLE local_users ADD COLUMN status TEXT NOT NULL DEFAULT 'ACTIVE'")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_local_users_companyId ON local_users(companyId)")
+                db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS index_local_users_participantId ON local_users(participantId)")
+
+                db.execSQL("ALTER TABLE participants ADD COLUMN companyId INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_participants_companyId ON participants(companyId)")
+
+                db.execSQL("ALTER TABLE assessment_packages ADD COLUMN companyId INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_assessment_packages_companyId ON assessment_packages(companyId)")
+
+                // Akun legacy internal tidak otomatis dijadikan kandidat karena belum terhubung ke participantId.
+                db.execSQL("UPDATE local_users SET role = 'COMPANY_HRD', accountType = 'STAFF' WHERE role IN ('ASSESSOR', 'VIEWER')")
+                db.execSQL("UPDATE local_users SET accountType = 'ADMIN' WHERE role = 'ADMIN'")
+                db.execSQL("UPDATE local_users SET status = CASE WHEN active = 1 THEN 'ACTIVE' ELSE 'INACTIVE' END")
+            }
+        }
+
         fun get(context: Context): HrdDatabase = instance ?: synchronized(this) {
             instance ?: Room.databaseBuilder(
                 context.applicationContext,
                 HrdDatabase::class.java,
                 "hrd_tools.db"
-            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build().also { instance = it }
+            ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5).build().also { instance = it }
         }
     }
 }

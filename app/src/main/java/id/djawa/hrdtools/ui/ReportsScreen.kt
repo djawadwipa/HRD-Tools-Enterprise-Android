@@ -27,6 +27,7 @@ fun ReportsScreen(vm: HrdViewModel) {
     val currentUser by vm.currentUser.collectAsStateWithLifecycle()
     val companyName by vm.settings.companyName.collectAsStateWithLifecycle(initialValue = "Sinergi HRD Enterprise")
     val assessorName by vm.settings.assessorName.collectAsStateWithLifecycle(initialValue = "")
+    val candidateMode = currentUser?.parsedRole == UserRole.CANDIDATE
 
     LazyColumn(
         Modifier.fillMaxSize(),
@@ -34,8 +35,8 @@ fun ReportsScreen(vm: HrdViewModel) {
     ) {
         item {
             ScreenHeader(
-                "Laporan",
-                "Ekspor PDF, CSV, JSON, cetak, dan bagikan hasil."
+                if (candidateMode) "Hasil Saya" else "Laporan",
+                if (candidateMode) "Ringkasan hasil yang diizinkan untuk akun kandidat." else "Ekspor PDF, CSV, JSON, cetak, dan bagikan hasil."
             )
         }
         if (results.isEmpty()) {
@@ -48,7 +49,9 @@ fun ReportsScreen(vm: HrdViewModel) {
                     result = result,
                     companyName = companyName,
                     assessorName = assessorName,
-                    canDelete = currentUser?.role != UserRole.VIEWER.name,
+                    canDelete = currentUser?.parsedRole != UserRole.CANDIDATE,
+                    canExport = currentUser?.parsedRole != UserRole.CANDIDATE,
+                    limited = candidateMode,
                     onDelete = { vm.deleteResult(result) }
                 )
             }
@@ -63,6 +66,8 @@ private fun ReportRow(
     companyName: String,
     assessorName: String,
     canDelete: Boolean,
+    canExport: Boolean,
+    limited: Boolean,
     onDelete: () -> Unit
 ) {
     val context = LocalContext.current
@@ -97,13 +102,18 @@ private fun ReportRow(
                 style = MaterialTheme.typography.titleMedium
             )
             Text("${participant.name} • ${participant.position}")
-            Text(result.details, style = MaterialTheme.typography.bodySmall)
+            if (limited) {
+                Text("Skor: ${result.score.toInt()} • ${result.summary}", style = MaterialTheme.typography.bodyMedium)
+                Text("Detail interpretasi lengkap tersedia melalui HRD perusahaan.", style = MaterialTheme.typography.bodySmall)
+            } else {
+                Text(result.details, style = MaterialTheme.typography.bodySmall)
+            }
             Spacer(Modifier.height(12.dp))
-            Row(
+            if (canExport || canDelete) Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                IconButton(
+                if (canExport) IconButton(
                     onClick = {
                         pendingPdf = ReportExporter.pdf(context, participant, result, companyName, assessorName)
                         pdfLauncher.launch("Sinergi-HRD-${participant.code}-${result.type}.pdf")

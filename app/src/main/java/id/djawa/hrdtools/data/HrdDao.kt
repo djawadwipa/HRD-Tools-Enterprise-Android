@@ -113,6 +113,9 @@ interface HrdDao {
     @Query("SELECT COUNT(*) FROM assessment_packages")
     suspend fun packageCount(): Int
 
+    @Query("SELECT COUNT(*) FROM assessment_packages WHERE companyId = :companyId")
+    suspend fun packageCountForCompany(companyId: Long): Int
+
     @Query("SELECT COUNT(*) FROM role_templates")
     suspend fun roleTemplateCount(): Int
 
@@ -121,6 +124,15 @@ interface HrdDao {
 
     @Query("SELECT * FROM local_users WHERE id = :id LIMIT 1")
     suspend fun getUser(id: Long): LocalUserEntity?
+
+    @Query("SELECT * FROM local_users WHERE participantId = :participantId AND role = 'CANDIDATE' LIMIT 1")
+    suspend fun findCandidateUser(participantId: Long): LocalUserEntity?
+
+    @Query("DELETE FROM local_users WHERE participantId = :participantId AND role = 'CANDIDATE'")
+    suspend fun deleteCandidateUsersForParticipant(participantId: Long)
+
+    @Query("DELETE FROM local_users WHERE role = 'CANDIDATE'")
+    suspend fun deleteAllCandidateUsers()
 
     @Query("SELECT * FROM assessment_packages WHERE id = :id LIMIT 1")
     suspend fun getPackage(id: Long): AssessmentPackageEntity?

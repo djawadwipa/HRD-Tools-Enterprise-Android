@@ -13,8 +13,8 @@ android {
         applicationId = "id.djawa.hrdtools"
         minSdk = 26
         targetSdk = 35
-        versionCode = 6
-        versionName = "3.0.0-pilot"
+        versionCode = 7
+        versionName = "3.1.0-rbac-pilot"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.1.0-rbac-pilot — 11 Juli 2026
+
+- Tiga role utama: `CANDIDATE`, `COMPANY_HRD`, dan `ADMIN`.
+- Login dua jalur tanpa pemilihan role manual.
+- Portal kandidat menggunakan kode akses dan PIN.
+- Dashboard, bottom navigation, dan route berbeda per role.
+- Akun kandidat terhubung langsung ke satu `participantId`.
+- Scope lokal perusahaan melalui `companyId`.
+- Filtering data kandidat, hasil, paket, assignment, proctoring, dan audit.
+- Repository permission checks untuk CRUD kandidat, hasil, paket, assignment, pengguna, dan backup.
+- Pembuatan/reset/nonaktifkan kode akses kandidat oleh HRD/Admin.
+- Sesi asesmen terikat ke akun pemilik sesi.
+- Room database v5 dan migration 4→5 non-destructive.
+- Backup schema v5.
+- Role legacy Assessor/Viewer dimigrasikan menjadi Company HRD.
+- Unit test role migration dan instrumented migration 4→5.
+- Workflow GitHub Actions dan artifact diperbarui ke v3.1.
+
 ## 3.0.0-pilot — 11 Juli 2026
 
 - Custom Assessment Engine.

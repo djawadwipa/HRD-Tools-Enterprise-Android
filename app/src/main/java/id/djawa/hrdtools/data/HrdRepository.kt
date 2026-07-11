@@ -36,30 +36,57 @@ class HrdRepository(private val db: HrdDatabase) {
         dao.insertAudit(AuditLogEntity(actor = actor, role = role, action = action, entityType = type, entityId = id, details = details.take(1_000)))
     }
 
-    suspend fun upsertParticipant(participant: ParticipantEntity, actor: String, role: String): Long {
-        val id = dao.upsertParticipant(participant)
-        audit(actor, role, if (participant.id == 0L) "CREATE" else "UPDATE", "PARTICIPANT", (if (participant.id == 0L) id else participant.id).toString(), participant.name)
+    private fun requireStaff(user: LocalUserEntity) {
+        require(user.parsedRole != UserRole.CANDIDATE) { "Akun kandidat tidak memiliki kewenangan pengelolaan." }
+    }
+
+    private fun canAccessCompany(user: LocalUserEntity, companyId: Long): Boolean =
+        user.parsedRole == UserRole.ADMIN || user.companyId == companyId
+
+    private suspend fun requireParticipantAccess(user: LocalUserEntity, participantId: Long): ParticipantEntity {
+        val participant = dao.getParticipant(participantId) ?: error("Peserta tidak ditemukan.")
+        val permitted = when (user.parsedRole) {
+            UserRole.ADMIN -> true
+            UserRole.COMPANY_HRD -> participant.companyId == user.companyId
+            UserRole.CANDIDATE -> user.participantId == participantId
+        }
+        require(permitted) { "Anda tidak memiliki akses ke data peserta ini." }
+        return participant
+    }
+
+    suspend fun upsertParticipant(participant: ParticipantEntity, actorUser: LocalUserEntity): Long {
+        requireStaff(actorUser)
+        val existing = participant.id.takeIf { it > 0L }?.let { dao.getParticipant(it) }
+        if (existing != null) require(canAccessCompany(actorUser, existing.companyId)) { "Peserta berada di perusahaan lain." }
+        val scoped = participant.copy(
+            companyId = if (actorUser.parsedRole == UserRole.ADMIN) participant.companyId.coerceAtLeast(1L) else actorUser.companyId
+        )
+        val id = dao.upsertParticipant(scoped)
+        audit(actorUser.displayName, actorUser.role, if (participant.id == 0L) "CREATE" else "UPDATE", "PARTICIPANT", (if (participant.id == 0L) id else participant.id).toString(), participant.name)
         return id
     }
 
-    suspend fun deleteParticipant(participant: ParticipantEntity, actor: String, role: String) = db.withTransaction {
+    suspend fun deleteParticipant(participant: ParticipantEntity, actorUser: LocalUserEntity) = db.withTransaction {
+        requireStaff(actorUser)
+        require(canAccessCompany(actorUser, participant.companyId)) { "Peserta berada di perusahaan lain." }
+        dao.deleteCandidateUsersForParticipant(participant.id)
         dao.deleteCustomResultsForParticipant(participant.id)
         dao.deleteCustomResponsesForParticipant(participant.id)
         dao.deleteCustomSessionsForParticipant(participant.id)
         dao.deleteParticipant(participant)
-        audit(actor, role, "DELETE", "PARTICIPANT", participant.id.toString(), participant.name)
+        audit(actorUser.displayName, actorUser.role, "DELETE", "PARTICIPANT", participant.id.toString(), participant.name)
     }
 
     suspend fun insertResult(
         result: AssessmentResultEntity,
-        actor: String,
-        role: String,
+        actorUser: LocalUserEntity,
         category: String = "",
         profileCode: String = "",
         resultStatus: String = "COMPLETED",
         qualityStatus: String = "OK",
         dimensionScores: Map<String, Double> = emptyMap()
     ): Long = db.withTransaction {
+        requireParticipantAccess(actorUser, result.participantId)
         val id = dao.insertResult(result)
         val assessmentType = AssessmentType.fromStored(result.type)
         if (assessmentType != null && !result.isLegacy) {
@@ -89,17 +116,19 @@ class HrdRepository(private val db: HrdDatabase) {
             val item = dao.getPackage(assignment.packageId) ?: return@forEach
             if (item.moduleList().all(completedTypes::contains) && assignment.status != "COMPLETED") {
                 dao.updateAssignment(assignment.copy(status = "COMPLETED", completedAt = System.currentTimeMillis()))
-                audit(actor, role, "COMPLETE", "PACKAGE", item.id.toString(), "${item.name} selesai")
+                audit(actorUser.displayName, actorUser.role, "COMPLETE", "PACKAGE", item.id.toString(), "${item.name} selesai")
             }
         }
-        audit(actor, role, "COMPLETE", "ASSESSMENT", id.toString(), "${result.type}: ${result.summary}")
+        audit(actorUser.displayName, actorUser.role, "COMPLETE", "ASSESSMENT", id.toString(), "${result.type}: ${result.summary}")
         id
     }
 
-    suspend fun deleteResult(result: AssessmentResultEntity, actor: String, role: String) = db.withTransaction {
+    suspend fun deleteResult(result: AssessmentResultEntity, actorUser: LocalUserEntity) = db.withTransaction {
+        requireStaff(actorUser)
+        requireParticipantAccess(actorUser, result.participantId)
         if (result.sessionId.isNotBlank()) dao.deleteCustomResultBySession(result.sessionId)
         dao.deleteResult(result)
-        audit(actor, role, "DELETE", "ASSESSMENT", result.id.toString(), result.type)
+        audit(actorUser.displayName, actorUser.role, "DELETE", "ASSESSMENT", result.id.toString(), result.type)
     }
 
     suspend fun createInitialAdmin(displayName: String, username: String, pin: String): Long {
@@ -107,20 +136,79 @@ class HrdRepository(private val db: HrdDatabase) {
         require(username.matches(Regex("[A-Za-z0-9._-]{3,30}"))) { "Username harus 3–30 karakter dan hanya memakai huruf, angka, titik, garis bawah, atau tanda minus." }
         require(dao.findUser(username.lowercase()) == null) { "Username sudah digunakan." }
         val salt = SecurityHasher.newSalt()
-        val id = dao.insertUser(LocalUserEntity(displayName = displayName.trim().take(100), username = username.lowercase(), role = UserRole.ADMIN.name, pinHash = SecurityHasher.hashPin(pin, salt), pinSalt = salt))
+        val id = dao.insertUser(
+            LocalUserEntity(
+                displayName = displayName.trim().take(100),
+                username = username.lowercase(),
+                role = UserRole.ADMIN.name,
+                pinHash = SecurityHasher.hashPin(pin, salt),
+                pinSalt = salt,
+                companyId = 1L,
+                accountType = "ADMIN"
+            )
+        )
         audit(displayName, UserRole.ADMIN.name, "INITIALIZE", "ENTERPRISE", id.toString(), "Administrator pertama dibuat")
         return id
     }
 
-    suspend fun createUser(displayName: String, username: String, role: UserRole, pin: String, actor: String, actorRole: String): Long {
-        require(actorRole == UserRole.ADMIN.name) { "Hanya Admin yang dapat membuat pengguna." }
+    suspend fun createUser(displayName: String, username: String, role: UserRole, pin: String, actorUser: LocalUserEntity): Long {
+        require(actorUser.parsedRole == UserRole.ADMIN) { "Hanya Administrator yang dapat membuat akun staf." }
+        require(role != UserRole.CANDIDATE) { "Akun kandidat dibuat dari data peserta melalui fitur Kode Akses." }
         require(SecurityHasher.validatePin(pin) == null) { SecurityHasher.validatePin(pin) ?: "PIN tidak valid." }
         require(username.matches(Regex("[A-Za-z0-9._-]{3,30}"))) { "Username tidak valid." }
         require(dao.findUser(username.lowercase()) == null) { "Username sudah digunakan." }
         val salt = SecurityHasher.newSalt()
-        val id = dao.insertUser(LocalUserEntity(displayName = displayName.trim().take(100), username = username.lowercase(), role = role.name, pinHash = SecurityHasher.hashPin(pin, salt), pinSalt = salt))
-        audit(actor, actorRole, "CREATE", "USER", id.toString(), "$displayName • ${role.name}")
+        val id = dao.insertUser(
+            LocalUserEntity(
+                displayName = displayName.trim().take(100),
+                username = username.lowercase(),
+                role = role.name,
+                pinHash = SecurityHasher.hashPin(pin, salt),
+                pinSalt = salt,
+                companyId = actorUser.companyId,
+                accountType = if (role == UserRole.ADMIN) "ADMIN" else "STAFF"
+            )
+        )
+        audit(actorUser.displayName, actorUser.role, "CREATE", "USER", id.toString(), "$displayName • ${role.name}")
         return id
+    }
+
+    suspend fun createCandidateAccess(
+        participantId: Long,
+        accessCode: String,
+        pin: String,
+        actorUser: LocalUserEntity
+    ): LocalUserEntity = db.withTransaction {
+        requireStaff(actorUser)
+        val participant = requireParticipantAccess(actorUser, participantId)
+        val normalized = accessCode.trim().lowercase()
+        require(normalized.matches(Regex("[a-z0-9._-]{4,30}"))) { "Kode akses harus 4–30 karakter: huruf, angka, titik, garis bawah, atau tanda minus." }
+        require(SecurityHasher.validatePin(pin) == null) { SecurityHasher.validatePin(pin) ?: "PIN tidak valid." }
+        val byName = dao.findUser(normalized)
+        val existing = dao.findCandidateUser(participantId)
+        require(byName == null || byName.id == existing?.id) { "Kode akses sudah digunakan." }
+        val salt = SecurityHasher.newSalt()
+        val entity = LocalUserEntity(
+            id = existing?.id ?: 0L,
+            displayName = participant.name,
+            username = normalized,
+            role = UserRole.CANDIDATE.name,
+            pinHash = SecurityHasher.hashPin(pin, salt),
+            pinSalt = salt,
+            active = true,
+            createdAt = existing?.createdAt ?: System.currentTimeMillis(),
+            companyId = participant.companyId,
+            participantId = participant.id,
+            email = participant.email,
+            accountType = "CANDIDATE",
+            status = "ACTIVE"
+        )
+        val id = if (existing == null) dao.insertUser(entity) else {
+            dao.updateUser(entity)
+            entity.id
+        }
+        audit(actorUser.displayName, actorUser.role, if (existing == null) "CREATE" else "RESET", "CANDIDATE_ACCESS", id.toString(), "participant=${participant.id};code=$normalized")
+        dao.getUser(id) ?: entity.copy(id = id)
     }
 
     sealed interface LoginResult {
@@ -128,9 +216,15 @@ class HrdRepository(private val db: HrdDatabase) {
         data class Error(val message: String) : LoginResult
     }
 
-    suspend fun login(username: String, pin: String): LoginResult = db.withTransaction {
-        val user = dao.findUser(username.lowercase()) ?: return@withTransaction LoginResult.Error("Username atau PIN salah.")
-        if (!user.active) return@withTransaction LoginResult.Error("Akun dinonaktifkan oleh administrator.")
+    suspend fun login(username: String, pin: String, candidatePortal: Boolean): LoginResult = db.withTransaction {
+        val normalized = username.trim().lowercase()
+        val user = dao.findUser(normalized) ?: return@withTransaction LoginResult.Error(if (candidatePortal) "Kode akses atau PIN salah." else "Username atau PIN salah.")
+        val isCandidate = user.parsedRole == UserRole.CANDIDATE
+        if (candidatePortal != isCandidate) {
+            return@withTransaction LoginResult.Error(if (candidatePortal) "Kode akses kandidat tidak ditemukan." else "Gunakan menu Mulai Asesmen untuk akun kandidat.")
+        }
+        if (!user.active || user.status != "ACTIVE") return@withTransaction LoginResult.Error("Akun dinonaktifkan oleh administrator.")
+        if (isCandidate && user.participantId == null) return@withTransaction LoginResult.Error("Akun kandidat belum terhubung dengan data peserta.")
         val now = System.currentTimeMillis()
         if (user.lockedUntil > now) {
             val seconds = ((user.lockedUntil - now) / 1000L).coerceAtLeast(1)
@@ -141,66 +235,89 @@ class HrdRepository(private val db: HrdDatabase) {
             val lockUntil = if (attempts >= 5) now + 30_000L else 0L
             dao.updateUser(user.copy(failedAttempts = if (attempts >= 5) 0 else attempts, lockedUntil = lockUntil))
             audit(user.displayName, user.role, "LOGIN_FAILED", "SESSION", user.id.toString(), "Percobaan gagal")
-            return@withTransaction LoginResult.Error(if (lockUntil > 0L) "Terlalu banyak percobaan. Akun dikunci selama 30 detik." else "Username atau PIN salah.")
+            return@withTransaction LoginResult.Error(if (lockUntil > 0L) "Terlalu banyak percobaan. Akun dikunci selama 30 detik." else if (candidatePortal) "Kode akses atau PIN salah." else "Username atau PIN salah.")
         }
         val updated = user.copy(failedAttempts = 0, lockedUntil = 0L, lastLoginAt = now)
         dao.updateUser(updated)
-        audit(updated.displayName, updated.role, "LOGIN", "SESSION", updated.id.toString(), "Login berhasil")
+        audit(updated.displayName, updated.role, "LOGIN", "SESSION", updated.id.toString(), if (candidatePortal) "Login kandidat berhasil" else "Login staf berhasil")
         LoginResult.Success(updated)
     }
 
     suspend fun getUser(id: Long): LocalUserEntity? = dao.getUser(id)
 
-    suspend fun toggleUser(user: LocalUserEntity, actor: String, actorRole: String) {
-        require(actorRole == UserRole.ADMIN.name) { "Hanya Admin yang dapat mengubah akun." }
-        require(user.role != UserRole.ADMIN.name || user.active.not()) { "Administrator utama tidak boleh dinonaktifkan dari layar ini." }
-        dao.updateUser(user.copy(active = !user.active))
-        audit(actor, actorRole, "UPDATE", "USER", user.id.toString(), "active=${!user.active}")
+    suspend fun toggleUser(user: LocalUserEntity, actorUser: LocalUserEntity) {
+        val permitted = actorUser.parsedRole == UserRole.ADMIN ||
+            (actorUser.parsedRole == UserRole.COMPANY_HRD && user.parsedRole == UserRole.CANDIDATE && user.companyId == actorUser.companyId)
+        require(permitted) { "Anda tidak memiliki kewenangan mengubah akun ini." }
+        require(user.parsedRole != UserRole.ADMIN || !user.active) { "Administrator utama tidak boleh dinonaktifkan dari layar ini." }
+        val active = !user.active
+        dao.updateUser(user.copy(active = active, status = if (active) "ACTIVE" else "INACTIVE"))
+        audit(actorUser.displayName, actorUser.role, "UPDATE", "USER", user.id.toString(), "active=$active")
     }
 
-    suspend fun changePin(userId: Long, oldPin: String, newPin: String, actor: String, role: String) {
+    suspend fun changePin(userId: Long, oldPin: String, newPin: String, actorUser: LocalUserEntity) {
+        require(userId == actorUser.id) { "PIN hanya dapat diubah oleh pemilik akun." }
         val user = dao.getUser(userId) ?: error("Akun tidak ditemukan.")
         require(SecurityHasher.verify(oldPin, user.pinSalt, user.pinHash)) { "PIN lama salah." }
         require(SecurityHasher.validatePin(newPin) == null) { SecurityHasher.validatePin(newPin) ?: "PIN baru tidak valid." }
         val salt = SecurityHasher.newSalt()
         dao.updateUser(user.copy(pinSalt = salt, pinHash = SecurityHasher.hashPin(newPin, salt)))
-        audit(actor, role, "CHANGE_PIN", "USER", user.id.toString(), "PIN diperbarui")
+        audit(actorUser.displayName, actorUser.role, "CHANGE_PIN", "USER", user.id.toString(), "PIN diperbarui")
     }
 
-    suspend fun upsertPackage(item: AssessmentPackageEntity, actor: String, role: String): Long {
-        require(role != UserRole.VIEWER.name) { "Viewer tidak dapat mengubah paket asesmen." }
+    suspend fun upsertPackage(item: AssessmentPackageEntity, actorUser: LocalUserEntity): Long {
+        requireStaff(actorUser)
         require(item.name.isNotBlank()) { "Nama paket wajib diisi." }
         require(item.moduleList().isNotEmpty()) { "Pilih minimal satu modul." }
-        val id = dao.upsertPackage(item.copy(createdBy = if (item.id == 0L) actor else item.createdBy))
-        audit(actor, role, if (item.id == 0L) "CREATE" else "UPDATE", "PACKAGE", (if (item.id == 0L) id else item.id).toString(), item.name)
+        if (item.id > 0L) require(canAccessCompany(actorUser, item.companyId)) { "Paket berada di perusahaan lain." }
+        val scoped = item.copy(
+            createdBy = if (item.id == 0L) actorUser.displayName else item.createdBy,
+            companyId = if (actorUser.parsedRole == UserRole.ADMIN) item.companyId.coerceAtLeast(1L) else actorUser.companyId
+        )
+        val id = dao.upsertPackage(scoped)
+        audit(actorUser.displayName, actorUser.role, if (item.id == 0L) "CREATE" else "UPDATE", "PACKAGE", (if (item.id == 0L) id else item.id).toString(), item.name)
         return id
     }
 
-    suspend fun deletePackage(item: AssessmentPackageEntity, actor: String, role: String) {
-        require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat menghapus paket." }
+    suspend fun deletePackage(item: AssessmentPackageEntity, actorUser: LocalUserEntity) {
+        requireStaff(actorUser)
+        require(canAccessCompany(actorUser, item.companyId)) { "Paket berada di perusahaan lain." }
         dao.deletePackage(item)
-        audit(actor, role, "DELETE", "PACKAGE", item.id.toString(), item.name)
+        audit(actorUser.displayName, actorUser.role, "DELETE", "PACKAGE", item.id.toString(), item.name)
     }
 
-    suspend fun assignPackage(packageId: Long, participantId: Long, dueAt: Long, actor: String, role: String): Long {
-        require(role != UserRole.VIEWER.name) { "Viewer tidak dapat menugaskan asesmen." }
-        val id = dao.insertAssignment(PackageAssignmentEntity(packageId = packageId, participantId = participantId, assignedBy = actor, dueAt = dueAt))
-        audit(actor, role, "ASSIGN", "PACKAGE", packageId.toString(), "participant=$participantId")
+    suspend fun assignPackage(packageId: Long, participantId: Long, dueAt: Long, actorUser: LocalUserEntity): Long {
+        requireStaff(actorUser)
+        val participant = requireParticipantAccess(actorUser, participantId)
+        val pack = dao.getPackage(packageId) ?: error("Paket tidak ditemukan.")
+        require(canAccessCompany(actorUser, pack.companyId) && pack.companyId == participant.companyId) { "Paket dan peserta harus berada dalam perusahaan yang sama." }
+        val id = dao.insertAssignment(PackageAssignmentEntity(packageId = packageId, participantId = participantId, assignedBy = actorUser.displayName, dueAt = dueAt))
+        audit(actorUser.displayName, actorUser.role, "ASSIGN", "PACKAGE", packageId.toString(), "participant=$participantId")
         return id
     }
 
-    suspend fun importParticipantsCsv(text: String, actor: String, role: String): CsvParticipants.ImportResult = db.withTransaction {
-        require(role != UserRole.VIEWER.name) { "Viewer tidak dapat mengimpor peserta." }
+    suspend fun importParticipantsCsv(text: String, actorUser: LocalUserEntity): CsvParticipants.ImportResult = db.withTransaction {
+        requireStaff(actorUser)
         val parsed = CsvParticipants.parse(text)
         parsed.rows.forEach { incoming ->
             val existing = dao.findParticipantByCode(incoming.code)
-            dao.upsertParticipant(if (existing == null) incoming else incoming.copy(id = existing.id, createdAt = existing.createdAt))
+            if (existing != null) require(canAccessCompany(actorUser, existing.companyId)) { "Kode peserta ${incoming.code} dimiliki perusahaan lain." }
+            val scoped = incoming.copy(
+                id = existing?.id ?: 0L,
+                createdAt = existing?.createdAt ?: incoming.createdAt,
+                companyId = if (actorUser.parsedRole == UserRole.ADMIN) existing?.companyId ?: actorUser.companyId else actorUser.companyId
+            )
+            dao.upsertParticipant(scoped)
         }
-        audit(actor, role, "IMPORT", "PARTICIPANT", details = "${parsed.rows.size} diterima, ${parsed.rejected} ditolak")
+        audit(actorUser.displayName, actorUser.role, "IMPORT", "PARTICIPANT", details = "${parsed.rows.size} diterima, ${parsed.rejected} ditolak")
         parsed
     }
 
-    suspend fun participantsCsv(): ByteArray = CsvParticipants.export(dao.getParticipants())
+    suspend fun participantsCsv(actorUser: LocalUserEntity): ByteArray {
+        requireStaff(actorUser)
+        val participants = dao.getParticipants().filter { canAccessCompany(actorUser, it.companyId) }
+        return CsvParticipants.export(participants)
+    }
 
     suspend fun clearAll(actor: String, role: String) = db.withTransaction {
         require(role == UserRole.ADMIN.name) { "Hanya Admin yang dapat menghapus seluruh data." }
@@ -218,25 +335,36 @@ class HrdRepository(private val db: HrdDatabase) {
         dao.deleteIntegrityRecords()
         dao.deleteAssignments()
         dao.deletePackages()
+        dao.deleteAllCandidateUsers()
         dao.deleteAllResults()
         dao.deleteAllParticipants()
         audit(actor, role, "PURGE", "DATABASE", details = "Data operasional, proctoring, peserta, hasil, paket, dan assignment dihapus")
     }
 
-    suspend fun clearDemo(actor: String, role: String) = db.withTransaction {
-        require(role != UserRole.VIEWER.name) { "Viewer tidak dapat mengubah data demo." }
-        dao.deleteDemoResults()
-        dao.deleteDemoParticipants()
-        audit(actor, role, "DELETE", "DEMO_DATA", details = "Data demo dihapus")
+    private suspend fun deleteScopedDemoParticipants(actorUser: LocalUserEntity): Int {
+        val demos = dao.getParticipants().filter { it.isDemo && canAccessCompany(actorUser, it.companyId) }
+        demos.forEach { participant ->
+            dao.deleteCandidateUsersForParticipant(participant.id)
+            dao.deleteCustomResultsForParticipant(participant.id)
+            dao.deleteCustomResponsesForParticipant(participant.id)
+            dao.deleteCustomSessionsForParticipant(participant.id)
+            dao.deleteParticipant(participant)
+        }
+        return demos.size
     }
 
-    suspend fun seedDemo(actor: String, role: String) = db.withTransaction {
-        require(role != UserRole.VIEWER.name) { "Viewer tidak dapat membuat data demo." }
-        dao.deleteDemoResults()
-        dao.deleteDemoParticipants()
+    suspend fun clearDemo(actorUser: LocalUserEntity) = db.withTransaction {
+        requireStaff(actorUser)
+        val deleted = deleteScopedDemoParticipants(actorUser)
+        audit(actorUser.displayName, actorUser.role, "DELETE", "DEMO_DATA", details = "$deleted peserta demo pada scope perusahaan dihapus")
+    }
+
+    suspend fun seedDemo(actorUser: LocalUserEntity) = db.withTransaction {
+        requireStaff(actorUser)
+        deleteScopedDemoParticipants(actorUser)
         val names = listOf("Alya Pratama", "Bima Saputra", "Citra Lestari", "Damar Wibowo", "Eka Maharani", "Farhan Akbar", "Gita Permata", "Hendra Wijaya", "Intan Sari", "Joko Santoso")
         val positions = listOf("Staff Administrasi", "HR Officer", "Warehouse Supervisor", "Customer Service")
-        val ids = dao.insertParticipants(names.mapIndexed { index, name -> ParticipantEntity(code = "DEMO-${(index + 1).toString().padStart(3, '0')}", name = name, position = positions[index % positions.size], department = if (index % 2 == 0) "Operations" else "People", batch = "Batch ${(index % 3) + 1}", email = "demo${index + 1}@example.com", isDemo = true) })
+        val ids = dao.insertParticipants(names.mapIndexed { index, name -> ParticipantEntity(code = "DEMO-${(index + 1).toString().padStart(3, '0')}-${actorUser.companyId}", name = name, position = positions[index % positions.size], department = if (index % 2 == 0) "Operations" else "People", batch = "Batch ${(index % 3) + 1}", email = "demo${index + 1}@example.com", isDemo = true, companyId = actorUser.companyId) })
         val preferenceCodes = listOf("K-P-A-T", "R-V-H-F", "K-V-A-F", "R-P-H-T", "K-P-H-T")
         val behaviorProfiles = listOf("H-R", "R-S", "S-K", "K-H", "H-K")
         ids.forEachIndexed { index, id ->
@@ -266,14 +394,15 @@ class HrdRepository(private val db: HrdDatabase) {
                 )
             ))
         }
-        if (dao.packageCount() == 0) {
-            dao.upsertPackage(AssessmentPackageEntity(name = "Paket Pemetaan Lengkap", description = "Empat instrumen Sinergi HRD", modules = "WP16,WBS4,REASONING,SPEED_ACCURACY", timeLimitMinutes = 100, minimumScore = 0, createdBy = actor))
-            dao.upsertPackage(AssessmentPackageEntity(name = "Staff Administrasi", description = "Fokus perilaku, penalaran, kecepatan, dan akurasi kerja", modules = "WBS4,REASONING,SPEED_ACCURACY", timeLimitMinutes = 85, minimumScore = 0, createdBy = actor))
+        if (dao.packageCountForCompany(actorUser.companyId) == 0) {
+            dao.upsertPackage(AssessmentPackageEntity(name = "Paket Pemetaan Lengkap", description = "Empat instrumen Sinergi HRD", modules = "WP16,WBS4,REASONING,SPEED_ACCURACY", timeLimitMinutes = 100, minimumScore = 0, createdBy = actorUser.displayName, companyId = actorUser.companyId))
+            dao.upsertPackage(AssessmentPackageEntity(name = "Staff Administrasi", description = "Fokus perilaku, penalaran, kecepatan, dan akurasi kerja", modules = "WBS4,REASONING,SPEED_ACCURACY", timeLimitMinutes = 85, minimumScore = 0, createdBy = actorUser.displayName, companyId = actorUser.companyId))
         }
-        audit(actor, role, "CREATE", "DEMO_DATA", details = "10 peserta dan hasil asesmen dibuat")
+        audit(actorUser.displayName, actorUser.role, "CREATE", "DEMO_DATA", details = "10 peserta dan hasil asesmen dibuat pada companyId=${actorUser.companyId}")
     }
 
     suspend fun createBackupJson(actor: String, role: String): String {
+        require(role == UserRole.ADMIN.name) { "Hanya Administrator yang dapat membuat backup seluruh data." }
         val participants = dao.getParticipants()
         val results = dao.getResults()
         val packages = dao.getPackages()
@@ -298,7 +427,7 @@ class HrdRepository(private val db: HrdDatabase) {
                 .put("id", item.id).put("code", item.code).put("name", item.name)
                 .put("position", item.position).put("department", item.department)
                 .put("batch", item.batch).put("email", item.email).put("notes", item.notes)
-                .put("isDemo", item.isDemo).put("createdAt", item.createdAt)) }
+                .put("isDemo", item.isDemo).put("createdAt", item.createdAt).put("companyId", item.companyId)) }
         }
         fun resultsJson() = JSONArray().apply {
             results.forEach { item -> put(JSONObject()
@@ -314,7 +443,7 @@ class HrdRepository(private val db: HrdDatabase) {
                 .put("id", item.id).put("name", item.name).put("description", item.description)
                 .put("modules", item.modules).put("timeLimitMinutes", item.timeLimitMinutes)
                 .put("minimumScore", item.minimumScore).put("instructions", item.instructions)
-                .put("active", item.active).put("createdBy", item.createdBy).put("createdAt", item.createdAt)) }
+                .put("active", item.active).put("createdBy", item.createdBy).put("createdAt", item.createdAt).put("companyId", item.companyId)) }
         }
         fun assignmentsJson() = JSONArray().apply {
             assignments.forEach { item -> put(JSONObject()
@@ -436,7 +565,7 @@ class HrdRepository(private val db: HrdDatabase) {
         audit(actor, role, "EXPORT", "BACKUP", details =
             "${participants.size} peserta, ${results.size} hasil, ${integrityRecords.size} sesi integritas, ${roleTemplates.size} template posisi")
         return JSONObject()
-            .put("schemaVersion", 4)
+            .put("schemaVersion", 5)
             .put("app", "Sinergi HRD Enterprise")
             .put("developer", "Djawa Dwipa")
             .put("exportedAt", System.currentTimeMillis())
@@ -467,7 +596,7 @@ class HrdRepository(private val db: HrdDatabase) {
         require(json.length <= 20_000_000) { "File backup melebihi batas 20 MB." }
         val root = JSONObject(json)
         val schema = root.optInt("schemaVersion", -1)
-        require(schema in 1..4) { "Versi backup tidak didukung." }
+        require(schema in 1..5) { "Versi backup tidak didukung." }
         val participantJson = root.getJSONArray("participants")
         val resultJson = root.getJSONArray("results")
         val packageJson = root.optJSONArray("packages") ?: JSONArray()
@@ -506,7 +635,8 @@ class HrdRepository(private val db: HrdDatabase) {
                     position = item.optString("position").take(150), department = item.optString("department").take(150),
                     batch = item.optString("batch").take(100), email = item.optString("email").take(200),
                     notes = item.optString("notes").take(2_000), isDemo = item.optBoolean("isDemo", false),
-                    createdAt = item.optLong("createdAt", System.currentTimeMillis())
+                    createdAt = item.optLong("createdAt", System.currentTimeMillis()),
+                    companyId = item.optLong("companyId", 1L).coerceAtLeast(1L)
                 ))
             }
         }
@@ -525,6 +655,7 @@ class HrdRepository(private val db: HrdDatabase) {
         dao.deleteIntegrityRecords()
         dao.deleteAssignments()
         dao.deletePackages()
+        dao.deleteAllCandidateUsers()
         dao.deleteAllResults()
         dao.deleteAllParticipants()
 
@@ -679,7 +810,8 @@ class HrdRepository(private val db: HrdDatabase) {
                 modules = item.getString("modules").take(100), timeLimitMinutes = item.optInt("timeLimitMinutes", 60).coerceIn(5, 480),
                 minimumScore = item.optInt("minimumScore", 0).coerceIn(0, 100), instructions = item.optString("instructions").take(2_000),
                 active = item.optBoolean("active", true), createdBy = item.optString("createdBy", actor).take(100),
-                createdAt = item.optLong("createdAt", System.currentTimeMillis())
+                createdAt = item.optLong("createdAt", System.currentTimeMillis()),
+                companyId = item.optLong("companyId", 1L).coerceAtLeast(1L)
             ))
             packageIdMap[oldId] = newId
         }
@@ -1140,6 +1272,7 @@ class HrdRepository(private val db: HrdDatabase) {
     }
 
     suspend fun calculateOperationalFit(participantId: Long, roleTemplateId: Long, actor: String, role: String): OperationalFitResultEntity {
+        require(role != UserRole.CANDIDATE.name) { "Kandidat tidak dapat menghitung Operational Fit." }
         val participant = dao.getParticipant(participantId) ?: error("Peserta tidak ditemukan.")
         val roleTemplate = dao.getRoleTemplate(roleTemplateId) ?: error("Template posisi tidak ditemukan.")
         val kpis = dao.getKpisForRole(roleTemplateId)
@@ -1220,7 +1353,7 @@ class HrdRepository(private val db: HrdDatabase) {
     }
 
     suspend fun saveEmployeePerformance(item: EmployeePerformanceEntity, actor: String, role: String): Long {
-        require(role != UserRole.VIEWER.name) { "Viewer tidak dapat memasukkan KPI aktual." }
+        require(role != UserRole.CANDIDATE.name) { "Kandidat tidak dapat memasukkan KPI aktual." }
         val id = dao.upsertEmployeePerformance(item.copy(kpiScore = item.kpiScore.coerceIn(0, 100), qualityScore = item.qualityScore.coerceIn(0, 100), safetyScore = item.safetyScore.coerceIn(0, 100)))
         audit(actor, role, "UPSERT", "EMPLOYEE_PERFORMANCE", id.toString(), "period=${item.periodLabel};kpi=${item.kpiScore}")
         return id

@@ -1,15 +1,33 @@
 package id.djawa.hrdtools.data
 
+import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-enum class UserRole { ADMIN, ASSESSOR, VIEWER }
+enum class UserRole(val label: String) {
+    CANDIDATE("Kandidat / HRD Talent"),
+    COMPANY_HRD("Perusahaan / HRD"),
+    ADMIN("Administrator");
+
+    companion object {
+        fun fromStored(value: String?): UserRole = when (value?.uppercase()) {
+            "ADMIN" -> ADMIN
+            "CANDIDATE" -> CANDIDATE
+            "COMPANY_HRD", "HRD", "ASSESSOR", "VIEWER" -> COMPANY_HRD
+            else -> CANDIDATE
+        }
+    }
+}
 
 @Entity(
     tableName = "local_users",
-    indices = [Index(value = ["username"], unique = true)]
+    indices = [
+        Index(value = ["username"], unique = true),
+        Index(value = ["companyId"]),
+        Index(value = ["participantId"], unique = true)
+    ]
 )
 data class LocalUserEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
@@ -22,10 +40,18 @@ data class LocalUserEntity(
     val failedAttempts: Int = 0,
     val lockedUntil: Long = 0,
     val createdAt: Long = System.currentTimeMillis(),
-    val lastLoginAt: Long = 0
-)
+    val lastLoginAt: Long = 0,
+    @ColumnInfo(defaultValue = "1") val companyId: Long = 1L,
+    val participantId: Long? = null,
+    @ColumnInfo(defaultValue = "''") val email: String = "",
+    @ColumnInfo(defaultValue = "'STAFF'") val accountType: String = "STAFF",
+    @ColumnInfo(defaultValue = "'ACTIVE'") val status: String = "ACTIVE"
+) {
+    val parsedRole: UserRole get() = UserRole.fromStored(role)
+    val isCandidate: Boolean get() = parsedRole == UserRole.CANDIDATE
+}
 
-@Entity(tableName = "assessment_packages")
+@Entity(tableName = "assessment_packages", indices = [Index("companyId")])
 data class AssessmentPackageEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
@@ -36,7 +62,8 @@ data class AssessmentPackageEntity(
     val instructions: String = "",
     val active: Boolean = true,
     val createdBy: String = "System",
-    val createdAt: Long = System.currentTimeMillis()
+    val createdAt: Long = System.currentTimeMillis(),
+    @ColumnInfo(defaultValue = "1") val companyId: Long = 1L
 ) {
     fun moduleList(): List<String> = modules.split(',').map { it.trim() }.filter { it.isNotEmpty() }
 }

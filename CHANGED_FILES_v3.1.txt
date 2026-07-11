@@ -1,0 +1,41 @@
+Sinergi HRD v3.1 RBAC — Changed Files
+Generated: 2026-07-11
+
+Added (9):
+- BUILD_VALIDATION_v3.1.md
+- CHANGED_FILES_v3.1.txt
+- RBAC_IMPLEMENTATION_v3.1.md
+- RELEASE_NOTES_v3.1_RBAC.md
+- TERMUX_UPDATE_v3.1.md
+- VALIDATION_REPORT_v3.1.txt
+- app/src/androidTest/java/id/djawa/hrdtools/data/Migration4To5Test.kt
+- app/src/main/java/id/djawa/hrdtools/ui/CandidateScreens.kt
+- app/src/test/java/id/djawa/hrdtools/data/UserRoleTest.kt
+
+Modified (24):
+- .github/workflows/android-debug-apk.yml
+- .github/workflows/android-release-apk.yml
+- CHANGELOG.md
+- FEATURE_MATRIX.md
+- README.md
+- app/build.gradle.kts
+- app/src/main/java/id/djawa/hrdtools/HrdViewModel.kt
+- app/src/main/java/id/djawa/hrdtools/MainActivity.kt
+- app/src/main/java/id/djawa/hrdtools/data/EnterpriseEntities.kt
+- app/src/main/java/id/djawa/hrdtools/data/HrdDao.kt
+- app/src/main/java/id/djawa/hrdtools/data/HrdDatabase.kt
+- app/src/main/java/id/djawa/hrdtools/data/HrdRepository.kt
+- app/src/main/java/id/djawa/hrdtools/data/ParticipantEntity.kt
+- app/src/main/java/id/djawa/hrdtools/settings/SettingsRepository.kt
+- app/src/main/java/id/djawa/hrdtools/ui/AdvancedEnterpriseScreens.kt
+- app/src/main/java/id/djawa/hrdtools/ui/AssessmentsScreen.kt
+- app/src/main/java/id/djawa/hrdtools/ui/DashboardScreen.kt
+- app/src/main/java/id/djawa/hrdtools/ui/EnterpriseAuthScreens.kt
+- app/src/main/java/id/djawa/hrdtools/ui/EnterpriseScreens.kt
+- app/src/main/java/id/djawa/hrdtools/ui/HrdApp.kt
+- app/src/main/java/id/djawa/hrdtools/ui/ParticipantsScreen.kt
+- app/src/main/java/id/djawa/hrdtools/ui/ReportsScreen.kt
+- app/src/main/java/id/djawa/hrdtools/ui/SecurityCenterScreen.kt
+- app/src/main/java/id/djawa/hrdtools/ui/SettingsScreen.kt
+
+Removed (0):

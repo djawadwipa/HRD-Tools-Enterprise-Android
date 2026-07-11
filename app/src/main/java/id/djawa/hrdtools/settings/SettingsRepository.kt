@@ -29,6 +29,7 @@ class SettingsRepository(private val context: Context) {
     private val ACTIVE_EXAM_SESSION = stringPreferencesKey("active_exam_session")
     private val ACTIVE_EXAM_TYPE = stringPreferencesKey("active_exam_type")
     private val ACTIVE_EXAM_PARTICIPANT = longPreferencesKey("active_exam_participant")
+    private val ACTIVE_EXAM_USER = longPreferencesKey("active_exam_user")
     private val ACTIVE_EXAM_STARTED_AT = longPreferencesKey("active_exam_started_at")
     private val ACTIVE_EXAM_DEADLINE_AT = longPreferencesKey("active_exam_deadline_at")
 
@@ -51,6 +52,7 @@ class SettingsRepository(private val context: Context) {
     val activeAssessmentSessionId = context.dataStore.data.map { it[ACTIVE_EXAM_SESSION] ?: "" }
     val activeAssessmentType = context.dataStore.data.map { it[ACTIVE_EXAM_TYPE] ?: "" }
     val activeAssessmentParticipantId = context.dataStore.data.map { it[ACTIVE_EXAM_PARTICIPANT] ?: 0L }
+    val activeAssessmentUserId = context.dataStore.data.map { it[ACTIVE_EXAM_USER] ?: 0L }
     val activeAssessmentStartedAt = context.dataStore.data.map { it[ACTIVE_EXAM_STARTED_AT] ?: 0L }
     val activeAssessmentDeadlineAt = context.dataStore.data.map { it[ACTIVE_EXAM_DEADLINE_AT] ?: 0L }
 
@@ -58,7 +60,15 @@ class SettingsRepository(private val context: Context) {
     suspend fun setOnboardingCompleted(value: Boolean) = context.dataStore.edit { it[ONBOARDING] = value }
     suspend fun setEnterpriseInitialized(value: Boolean) = context.dataStore.edit { it[ENTERPRISE_INITIALIZED] = value }
     suspend fun setSessionUser(id: Long) = context.dataStore.edit { it[SESSION_USER] = id }
-    suspend fun logout() = context.dataStore.edit { it[SESSION_USER] = 0L }
+    suspend fun logout() = context.dataStore.edit {
+        it[SESSION_USER] = 0L
+        it.remove(ACTIVE_EXAM_SESSION)
+        it.remove(ACTIVE_EXAM_TYPE)
+        it.remove(ACTIVE_EXAM_PARTICIPANT)
+        it.remove(ACTIVE_EXAM_USER)
+        it.remove(ACTIVE_EXAM_STARTED_AT)
+        it.remove(ACTIVE_EXAM_DEADLINE_AT)
+    }
 
     suspend fun setBiometric(userId: Long, enabled: Boolean) = context.dataStore.edit {
         it[BIOMETRIC_ENABLED] = enabled
@@ -111,12 +121,14 @@ class SettingsRepository(private val context: Context) {
         sessionId: String,
         assessmentType: String,
         participantId: Long,
+        userId: Long,
         startedAt: Long,
         deadlineAt: Long
     ) = context.dataStore.edit {
         it[ACTIVE_EXAM_SESSION] = sessionId
         it[ACTIVE_EXAM_TYPE] = assessmentType
         it[ACTIVE_EXAM_PARTICIPANT] = participantId
+        it[ACTIVE_EXAM_USER] = userId
         it[ACTIVE_EXAM_STARTED_AT] = startedAt
         it[ACTIVE_EXAM_DEADLINE_AT] = deadlineAt
     }
@@ -129,6 +141,7 @@ class SettingsRepository(private val context: Context) {
         it.remove(ACTIVE_EXAM_SESSION)
         it.remove(ACTIVE_EXAM_TYPE)
         it.remove(ACTIVE_EXAM_PARTICIPANT)
+        it.remove(ACTIVE_EXAM_USER)
         it.remove(ACTIVE_EXAM_STARTED_AT)
         it.remove(ACTIVE_EXAM_DEADLINE_AT)
     }
@@ -141,6 +154,7 @@ class SettingsRepository(private val context: Context) {
             sessionId = sessionId,
             assessmentType = prefs[ACTIVE_EXAM_TYPE].orEmpty(),
             participantId = prefs[ACTIVE_EXAM_PARTICIPANT] ?: 0L,
+            userId = prefs[ACTIVE_EXAM_USER] ?: 0L,
             startedAt = prefs[ACTIVE_EXAM_STARTED_AT] ?: 0L,
             deadlineAt = prefs[ACTIVE_EXAM_DEADLINE_AT] ?: 0L
         )
@@ -151,6 +165,7 @@ data class ActiveAssessmentSnapshot(
     val sessionId: String,
     val assessmentType: String,
     val participantId: Long,
+    val userId: Long,
     val startedAt: Long,
     val deadlineAt: Long
 )

@@ -182,7 +182,7 @@ fun OperationalInsightScreen(vm: HrdViewModel, onBack: () -> Unit) {
             item {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                     Text("Bobot KPI template", style = MaterialTheme.typography.titleMedium)
-                    if (user?.role == UserRole.ADMIN.name) TextButton(onClick = { editWeights = !editWeights }) { Text(if (editWeights) "Selesai" else "Atur Bobot") }
+                    if (user?.parsedRole == UserRole.ADMIN) TextButton(onClick = { editWeights = !editWeights }) { Text(if (editWeights) "Selesai" else "Atur Bobot") }
                 }
             }
             items(currentKpis, key = { it.id }) { kpi ->
@@ -194,7 +194,7 @@ fun OperationalInsightScreen(vm: HrdViewModel, onBack: () -> Unit) {
                             Text("$localWeight%")
                         }
                         Text(kpi.metricKey, style = MaterialTheme.typography.bodySmall)
-                        if (editWeights && user?.role == UserRole.ADMIN.name) {
+                        if (editWeights && user?.parsedRole == UserRole.ADMIN) {
                             Slider(value = localWeight.toFloat(), onValueChange = { localWeight = it.toInt() }, valueRange = 0f..100f)
                             Button(onClick = { vm.saveKpi(kpi.copy(weight = localWeight), { message = "Bobot ${kpi.name} disimpan." }, { message = it }) }) { Text("Simpan Bobot") }
                         }
@@ -265,10 +265,10 @@ fun CompensationDesignerScreen(vm: HrdViewModel, onBack: () -> Unit) {
                                     { message = it }
                                 )
                             },
-                            enabled = total == 100 && roleId > 0 && user?.role == UserRole.ADMIN.name,
+                            enabled = total == 100 && roleId > 0 && user?.parsedRole == UserRole.ADMIN,
                             modifier = Modifier.fillMaxWidth()
                         ) { Text("Simpan Skenario") }
-                        if (user?.role != UserRole.ADMIN.name) Text("Hanya Admin yang dapat menyimpan skenario.", style = MaterialTheme.typography.bodySmall)
+                        if (user?.parsedRole != UserRole.ADMIN) Text("Hanya Admin yang dapat menyimpan skenario.", style = MaterialTheme.typography.bodySmall)
                     }
                 }
             }

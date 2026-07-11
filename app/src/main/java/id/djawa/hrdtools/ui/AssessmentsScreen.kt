@@ -25,19 +25,23 @@ fun AssessmentsScreen(
 ) {
     val people by vm.participants.collectAsStateWithLifecycle()
     val packages by vm.packages.collectAsStateWithLifecycle()
+    val assignments by vm.assignments.collectAsStateWithLifecycle()
     val user by vm.currentUser.collectAsStateWithLifecycle()
     val strictMode by vm.settings.examStrictMode.collectAsStateWithLifecycle(initialValue = true)
+    val candidateMode = user?.parsedRole == UserRole.CANDIDATE
     var selected by rememberSaveable { mutableLongStateOf(0L) }
 
-    LaunchedEffect(people) {
-        if (selected == 0L && people.isNotEmpty()) selected = people.first().id
+    LaunchedEffect(people, candidateMode) {
+        if (people.isNotEmpty() && (selected == 0L || candidateMode)) selected = people.first().id
     }
 
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = 24.dp)
-    ) {
-        item { ScreenHeader("Asesmen", "Pilih peserta, instrumen individual, atau paket Sinergi Enterprise.") }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
+        item {
+            ScreenHeader(
+                if (candidateMode) "Asesmen Saya" else "Asesmen",
+                if (candidateMode) "Kerjakan hanya paket yang ditugaskan HRD kepada akun Anda." else "Pilih peserta, instrumen individual, atau paket Sinergi Enterprise."
+            )
+        }
         item {
             Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
                 Row(Modifier.padding(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -50,56 +54,74 @@ fun AssessmentsScreen(
             }
         }
 
-        when {
-            user?.role == UserRole.VIEWER.name -> item {
+        if (people.isEmpty()) {
+            item {
                 Card(Modifier.padding(16.dp).fillMaxWidth()) {
-                    Text("Mode Viewer hanya dapat membaca laporan dan perbandingan.", Modifier.padding(18.dp))
+                    Text(if (candidateMode) "Akun belum terhubung ke data kandidat. Hubungi HRD." else "Tambahkan peserta terlebih dahulu melalui menu Kandidat.", Modifier.padding(18.dp))
                 }
             }
-            people.isEmpty() -> item {
-                Card(Modifier.padding(16.dp).fillMaxWidth()) {
-                    Text("Tambahkan peserta terlebih dahulu melalui menu Peserta.", Modifier.padding(18.dp))
+            return@LazyColumn
+        }
+
+        if (!candidateMode) {
+            item {
+                Text("Kandidat", Modifier.padding(20.dp, 18.dp, 20.dp, 8.dp), style = MaterialTheme.typography.titleMedium)
+                LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(people, key = { it.id }) { person ->
+                        FilterChip(
+                            selected = selected == person.id,
+                            onClick = { selected = person.id },
+                            label = { Text(person.name.ifBlank { person.code.ifBlank { "Kandidat" } }) }
+                        )
+                    }
                 }
             }
-            else -> {
-                item {
-                    Text("Peserta", Modifier.padding(20.dp, 18.dp, 20.dp, 8.dp), style = MaterialTheme.typography.titleMedium)
-                    LazyRow(
-                        contentPadding = PaddingValues(horizontal = 16.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        items(people, key = { it.id }) { person ->
-                            FilterChip(
-                                selected = selected == person.id,
-                                onClick = { selected = person.id },
-                                label = { Text(person.name.ifBlank { person.code.ifBlank { "Peserta" } }) }
-                            )
+        } else {
+            item {
+                val person = people.first()
+                ListItem(
+                    headlineContent = { Text(person.name) },
+                    supportingContent = { Text("${person.code} • ${person.position.ifBlank { "Posisi belum diisi" }}") },
+                    leadingContent = { Icon(Icons.Rounded.AccountCircle, contentDescription = null) }
+                )
+            }
+        }
+
+        item { Text(if (candidateMode) "Paket Ditugaskan" else "Paket Enterprise", Modifier.padding(20.dp, 18.dp, 20.dp, 8.dp), style = MaterialTheme.typography.titleMedium) }
+        val visiblePackages = packages.filter { it.active }
+        if (visiblePackages.isEmpty()) {
+            item {
+                Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
+                    Text(if (candidateMode) "Belum ada paket yang ditugaskan. Hubungi HRD perusahaan." else "Belum ada paket aktif. Buat paket melalui Enterprise Center.", Modifier.padding(16.dp))
+                }
+            }
+        } else {
+            items(visiblePackages, key = { it.id }) { pack ->
+                val assignment = assignments.firstOrNull { it.packageId == pack.id && it.participantId == selected }
+                Card(onClick = { onPackage(pack.id, selected) }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text(pack.name, style = MaterialTheme.typography.titleMedium)
+                        Text(pack.description)
+                        Text(
+                            "${pack.moduleList().mapNotNull { AssessmentType.fromStored(it)?.label }.joinToString(" • ")} • ${pack.timeLimitMinutes} menit",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                        if (candidateMode) {
+                            Text("Status: ${assignment?.status ?: "ASSIGNED"}", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
-                item { Text("Paket Enterprise", Modifier.padding(20.dp, 18.dp, 20.dp, 8.dp), style = MaterialTheme.typography.titleMedium) }
-                if (packages.none { it.active }) {
-                    item {
-                        Card(Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
-                            Text("Belum ada paket aktif. Admin dapat membuatnya melalui Enterprise Center.", Modifier.padding(16.dp))
-                        }
-                    }
-                } else {
-                    items(packages.filter { it.active }, key = { it.id }) { pack ->
-                        Card(onClick = { onPackage(pack.id, selected) }, Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
-                            Column(Modifier.padding(16.dp)) {
-                                Text(pack.name, style = MaterialTheme.typography.titleMedium)
-                                Text(pack.description)
-                                Text(
-                                    "${pack.moduleList().mapNotNull { AssessmentType.fromStored(it)?.label }.joinToString(" • ")} • ${pack.timeLimitMinutes} menit",
-                                    style = MaterialTheme.typography.bodySmall
-                                )
-                            }
-                        }
-                    }
+            }
+        }
+
+        if (!candidateMode) {
+            item { Text("Tes Individual", Modifier.padding(20.dp, 18.dp, 20.dp, 8.dp), style = MaterialTheme.typography.titleMedium) }
+            items(AssessmentType.entries) { type -> AssessmentCard(type, onClick = { onOpen(type, selected) }) }
+        } else {
+            item {
+                Card(Modifier.padding(16.dp).fillMaxWidth()) {
+                    Text("Modul individual tidak ditampilkan kepada kandidat. Semua akses tes berasal dari paket yang telah ditugaskan HRD.", Modifier.padding(16.dp), style = MaterialTheme.typography.bodySmall)
                 }
-                item { Text("Tes Individual", Modifier.padding(20.dp, 18.dp, 20.dp, 8.dp), style = MaterialTheme.typography.titleMedium) }
-                items(AssessmentType.entries) { type -> AssessmentCard(type, onClick = { onOpen(type, selected) }) }
             }
         }
     }
@@ -111,21 +133,15 @@ private fun AssessmentCard(type: AssessmentType, onClick: () -> Unit) {
         AssessmentType.WP16 -> Icons.Rounded.Psychology
         AssessmentType.WBS4 -> Icons.Rounded.Groups
         AssessmentType.REASONING -> Icons.Rounded.Extension
-        AssessmentType.SPEED_ACCURACY -> Icons.Rounded.FactCheck
+        AssessmentType.SPEED_ACCURACY -> Icons.Rounded.Speed
     }
-    val detail = when (type) {
-        AssessmentType.WP16 -> "64 pernyataan • 10–15 menit • 4 dimensi bipolar + 2 indeks"
-        AssessmentType.WBS4 -> "64 pernyataan • 12–18 menit • gaya H, R, S, dan K"
-        AssessmentType.REASONING -> "40 soal • 45 menit • 5 dimensi penalaran"
-        AssessmentType.SPEED_ACCURACY -> "159 butir aktif + 10 latihan • 22 menit aktif"
-    }
-    Card(onClick = onClick, Modifier.padding(horizontal = 16.dp, vertical = 7.dp).fillMaxWidth()) {
-        Row(Modifier.padding(18.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            Icon(icon, null, Modifier.size(42.dp), tint = MaterialTheme.colorScheme.primary)
+    Card(onClick = onClick, modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f)) {
                 Text(type.label, style = MaterialTheme.typography.titleMedium)
-                Text(type.minutes, style = MaterialTheme.typography.bodySmall)
-                Text(detail, style = MaterialTheme.typography.bodyMedium)
+                Text(type.description, style = MaterialTheme.typography.bodySmall)
+                Text("${type.durationMinutes} menit • ${type.disclaimer}", style = MaterialTheme.typography.bodySmall)
             }
             Icon(Icons.Rounded.ChevronRight, null)
         }

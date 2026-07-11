@@ -1,73 +1,113 @@
-# Sinergi HRD Enterprise v3.0
+# Sinergi HRD Enterprise v3.1 RBAC Pilot
 
 **Custom Assessment Engine — Android Native**
 
-Sinergi HRD Enterprise v3.0 mengganti empat instrumen aktif lama dengan empat instrumen milik Sinergi HRD:
+Sinergi HRD Enterprise v3.1 menambahkan pemisahan akun dan hak akses untuk tiga kelompok pengguna:
+
+1. **Kandidat / HRD Talent** — mengakses profil sendiri, paket yang ditugaskan, proses asesmen, dan ringkasan hasil sendiri.
+2. **Perusahaan / HRD** — mengelola kandidat perusahaan, kode akses, paket asesmen, hasil, laporan, dan fitur operasional HR.
+3. **Administrator** — mengelola akun staf, kebijakan keamanan, audit trail, backup/restore, konfigurasi, dan fitur administrasi lanjutan.
+
+Project tetap merupakan aplikasi Android native murni: Kotlin, Jetpack Compose, Material 3, Room Database, DataStore, Android BiometricPrompt, dan GitHub Actions. Tidak memakai WebView, PWA, React, Vite, Capacitor, Cordova, atau wrapper browser.
+
+## Login dua jalur
+
+Halaman awal tidak menyediakan pilihan role manual.
+
+```text
+Mulai Asesmen
+└── Kandidat memasukkan kode akses + PIN
+
+Masuk sebagai HRD
+└── HRD dan Administrator memasukkan username + PIN
+    └── Role dibaca otomatis dari akun
+```
+
+Administrator tidak memiliki tombol login publik terpisah. Biometrik hanya tersedia bagi akun staf HRD/Administrator yang telah mengaktifkannya.
+
+## RBAC dan scope data
+
+Role tersimpan:
+
+```kotlin
+CANDIDATE
+COMPANY_HRD
+ADMIN
+```
+
+Penerapan pembatasan mencakup:
+
+- navigasi dan menu berbeda per role;
+- route khusus kandidat, HRD, dan administrator;
+- pemfilteran `participants`, `results`, `packages`, `assignments`, audit, proctoring, dan data operasional pada ViewModel;
+- pemeriksaan hak akses pada operasi repository;
+- relasi akun kandidat ke `participantId`;
+- scope lokal perusahaan melalui `companyId`;
+- sesi asesmen terikat pada akun yang memulainya agar tidak dilanjutkan oleh akun lain.
+
+Akun legacy `ASSESSOR` dan `VIEWER` dimigrasikan menjadi `COMPANY_HRD`, bukan kandidat, karena tidak memiliki hubungan aman dengan satu peserta.
+
+## Alur pilot
+
+```text
+Administrator pertama dibuat saat aktivasi aplikasi
+        ↓
+Administrator membuat akun HRD
+        ↓
+HRD membuat kandidat dan paket asesmen
+        ↓
+HRD membuat kode akses + PIN kandidat
+        ↓
+Kandidat masuk melalui Mulai Asesmen
+        ↓
+Kandidat hanya melihat paket dan hasil miliknya
+```
+
+## Empat instrumen aktif
 
 1. **16 Tipe Preferensi Kerja** — `SHRD-M1-WP16`
 2. **4 Gaya Perilaku Kerja** — `SHRD-M2-WBS4`
 3. **Tes Penalaran Kognitif Nonklinis** — `SHRD-M3-RC40`
 4. **Tes Kecepatan dan Akurasi Kerja** — `SHRD-M4-SAW`
 
-Project tetap merupakan aplikasi Android native murni: Kotlin, Jetpack Compose, Material 3, Room Database, DataStore, Android BiometricPrompt, dan GitHub Actions. Tidak menggunakan WebView, PWA, React, Vite, Capacitor, Cordova, atau wrapper browser.
-
-## Prinsip sumber instrumen
-
-- DOCX adalah sumber resmi tujuan, petunjuk, pertanyaan, interpretasi, wawancara, rekomendasi, dan disclaimer.
-- XLSX adalah sumber resmi bobot, kunci, reverse scoring, normalisasi, kategori, quality flag, dan golden test.
-- APK tidak membuka Excel saat peserta mengerjakan tes.
-- Data build disimpan sebagai JSON tervalidasi, dimuat ke Room, lalu dihitung oleh Kotlin scoring engine.
-
-## Arsitektur asesmen
-
-```text
-Custom Assessment Engine
-├── BIPOLAR_PREFERENCE       → Modul 1
-├── MULTI_STYLE_POMP         → Modul 2
-├── KEYED_CORRECTNESS        → Modul 3
-└── TIMED_SPEED_ACCURACY     → Modul 4
-```
-
-M1 dan M2 memakai generic questionnaire runner. M3 memakai objective test runner dengan timer 45 menit. M4 memakai performance runner khusus dengan latihan, timer A/B/C, empat blok fokus D masing-masing dua menit, distinction `OMITTED` dan `NOT_REACHED`, serta perpindahan subtes/blok otomatis.
+Data build disimpan sebagai JSON tervalidasi, dimuat ke Room, lalu dihitung oleh Kotlin scoring engine. APK tidak membuka DOCX atau XLSX ketika tes berlangsung.
 
 ## Fitur utama
 
-- Empat instrumen Sinergi HRD ditanam tetap di APK.
-- Autosave dan pemulihan sesi.
-- Time-tracker per pertanyaan.
-- Timer persisten dan deteksi pindah aplikasi.
-- Back-navigation lock ketika tes aktif.
-- Screenshot protection selama sesi sesuai pengaturan.
-- Quality flag dan integrity status.
-- Hasil per dimensi, kategori, profil, interpretasi, serta catatan verifikasi.
-- Legacy Assessment v2.1 tetap dapat dibuka dan diekspor, tetapi tidak dipakai untuk sesi baru.
-- Login PIN, fingerprint/biometrik wajah yang didukung Android, role Admin/Assessor/Viewer, audit trail, paket asesmen, Operational Fit, KPI, kompensasi, backup/restore, PDF/CSV/print/share, serta branding Sinergi HRD tetap dipertahankan.
-
-## Struktur data asesmen
-
-```text
-app/src/main/assets/assessments/
-├── catalog.json
-├── m1_wp16/
-├── m2_wbs4/
-├── m3_reasoning/
-└── m4_speed_accuracy/
-```
-
-Setiap folder berisi `manifest.json`, `assessment.json`, `questions.json`, `dimensions.json`, `scoring.json`, `score_bands.json`, `result_profiles.json`, dan `test_cases.json`. Manifest menyimpan assessment ID, versi instrumen, versi skoring, schema, jumlah butir, strategi, serta checksum SHA-256. Loader memverifikasi daftar file, nama file aman, jumlah butir, kunci jawaban, dimensi, dan checksum sebelum paket dimuat.
+- login PIN dua jalur dan lockout percobaan gagal;
+- kode akses kandidat yang dapat dibuat, direset, diaktifkan, atau dinonaktifkan HRD;
+- dashboard dan bottom navigation berbeda per role;
+- autosave dan pemulihan sesi;
+- timer persisten, proctoring, back lock, dan proteksi screenshot;
+- hasil dimensi, kategori, profil, interpretasi, dan catatan verifikasi;
+- paket asesmen dan assignment kandidat;
+- PDF, CSV, JSON, print, dan share untuk HRD/Admin;
+- kandidat memperoleh tampilan hasil terbatas;
+- audit trail khusus Administrator;
+- Room migration 4→5 tanpa destructive migration;
+- backup/restore schema 5;
+- workflow GitHub Actions untuk test, lint, dan APK.
 
 ## Database dan kompatibilitas
 
 - `applicationId`: `id.djawa.hrdtools`
 - Database: `hrd_tools.db`
-- Room database version: **4**
-- Migrasi: `MIGRATION_3_4`
+- Room database version: **5**
+- Migrasi baru: `MIGRATION_4_5`
 - Tidak memakai `fallbackToDestructiveMigration()`.
-- Hasil lama bertipe MBTI, DISC, IQ, dan TYPING diberi flag `isLegacy = true`.
+- Hasil legacy MBTI, DISC, IQ, dan TYPING tetap dapat dibaca dan diekspor.
+
+Kolom RBAC baru:
+
+```text
+local_users: companyId, participantId, email, accountType, status
+participants: companyId
+assessment_packages: companyId
+```
 
 ## Build lokal
 
-Persyaratan: Android Studio stabil, JDK 17, Android SDK 35.
+Persyaratan: Android Studio stabil, JDK 17, dan Android SDK 35.
 
 ```bash
 chmod +x gradlew
@@ -76,7 +116,7 @@ chmod +x gradlew
 ./gradlew assembleDebug
 ```
 
-APK debug dihasilkan pada:
+APK debug:
 
 ```text
 app/build/outputs/apk/debug/app-debug.apk
@@ -90,10 +130,10 @@ Workflow debug:
 .github/workflows/android-debug-apk.yml
 ```
 
-Artifact:
+Artifact APK:
 
 ```text
-Sinergi-HRD-Custom-v3.0-Debug-APK
+Sinergi-HRD-v3.1-RBAC-Debug-APK
 ```
 
 Workflow release unsigned:
@@ -105,23 +145,27 @@ Workflow release unsigned:
 Artifact:
 
 ```text
-Sinergi-HRD-Custom-v3.0-Unsigned-Release-APK
+Sinergi-HRD-v3.1-RBAC-Unsigned-Release-APK
 ```
 
 ## Pengujian
 
-- Golden tests untuk empat strategi skoring.
-- Integrity policy tests.
-- PIN hashing tests.
-- CSV parser tests.
-- Migration 3→4 instrumented test.
+- golden tests untuk empat strategi skoring;
+- integrity policy tests;
+- PIN hashing tests;
+- CSV parser tests;
+- migration 3→4 test;
+- migration 4→5 RBAC test;
+- role compatibility test;
 - JSON package validation dan checksum verification.
 
-Lihat `GOLDEN_TEST_REPORT.md`, `MIGRATION_REPORT_v3.0.md`, dan `BUILD_VALIDATION_v3.0.md`.
+Lihat `RBAC_IMPLEMENTATION_v3.1.md`, `RELEASE_NOTES_v3.1_RBAC.md`, dan `BUILD_VALIDATION_v3.1.md`.
 
-## Batasan pilot
+## Batasan versi pilot
 
-Keempat instrumen berstatus pilot dan non-diagnostik. Hasil tidak boleh menjadi satu-satunya dasar menerima, menolak, mempromosikan, memutasi, memberhentikan, atau menentukan kompensasi seseorang. Validasi reliabilitas, validitas, fairness, analisis butir, dan norma lokal tetap diperlukan sebelum penggunaan berisiko tinggi.
+Versi ini menerapkan RBAC pada database lokal untuk pilot satu instalasi/perangkat. `companyId` telah disiapkan sebagai fondasi pemisahan perusahaan, tetapi aplikasi belum memakai backend terpusat. Penggunaan kandidat dari banyak HP, sinkronisasi real-time, reset password melalui email, tenant isolation server-side, dan administrator SaaS memerlukan backend seperti Supabase/Firebase atau layanan khusus.
+
+Instrumen bersifat pilot dan non-diagnostik. Hasil tidak boleh menjadi satu-satunya dasar keputusan ketenagakerjaan.
 
 ## Developer
 

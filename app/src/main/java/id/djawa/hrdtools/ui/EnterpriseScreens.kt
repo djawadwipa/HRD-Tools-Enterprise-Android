@@ -24,6 +24,7 @@ import java.util.*
 fun EnterpriseHubScreen(
     vm: HrdViewModel,
     onBack: () -> Unit,
+    onCandidates: () -> Unit,
     onUsers: () -> Unit,
     onPackages: () -> Unit,
     onCompare: () -> Unit,
@@ -53,24 +54,23 @@ fun EnterpriseHubScreen(
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
                         Text("Sesi aktif", fontWeight = FontWeight.Bold)
-                        Text("${user?.displayName ?: "-"} • ${user?.role ?: "-"}")
+                        Text("${user?.displayName ?: "-"} • ${user?.parsedRole?.label ?: "-"}")
                     }
                 }
             }
-            if (user?.role == UserRole.ADMIN.name) {
-                item { EnterpriseMenu("Manajemen Pengguna", "Akun lokal, peran, dan status akses", Icons.Rounded.AdminPanelSettings, onUsers) }
+            item { EnterpriseMenu("Kandidat & Akses", "Data kandidat, kode akses, PIN, impor, dan ekspor", Icons.Rounded.Groups, onCandidates) }
+            if (user?.parsedRole == UserRole.ADMIN) {
+                item { EnterpriseMenu("Manajemen Pengguna", "Akun HRD, administrator, peran, dan status akses", Icons.Rounded.AdminPanelSettings, onUsers) }
             }
-            if (user?.role != UserRole.VIEWER.name) {
-                item { EnterpriseMenu("Paket Asesmen", "Susun modul, waktu, nilai minimum, dan instruksi", Icons.Rounded.Inventory2, onPackages) }
-            }
+            item { EnterpriseMenu("Paket Asesmen", "Susun modul, waktu, nilai minimum, dan instruksi", Icons.Rounded.Inventory2, onPackages) }
             item { EnterpriseMenu("Integritas & Proctoring", "Pindah aplikasi, pelanggaran, dan status sesi", Icons.Rounded.VerifiedUser, onIntegrity) }
             item { EnterpriseMenu("Operational Fit Insight", "Pemetaan profil, kemampuan, KPI, dan template posisi", Icons.Rounded.Analytics, onOperational) }
-            if (user?.role == UserRole.ADMIN.name) {
+            if (user?.parsedRole == UserRole.ADMIN) {
                 item { EnterpriseMenu("Komisi & Profit-Sharing", "Desain komponen tetap, variabel, quality, safety, dan laba", Icons.Rounded.Payments, onCompensation) }
                 item { EnterpriseMenu("Kalibrasi KPI Aktual", "Bandingkan asesmen awal dengan performa setelah onboarding", Icons.Rounded.Science, onCalibration) }
             }
             item { EnterpriseMenu("Perbandingan Peserta", "Bandingkan hingga lima profil dan skor", Icons.Rounded.CompareArrows, onCompare) }
-            if (user?.role == UserRole.ADMIN.name) {
+            if (user?.parsedRole == UserRole.ADMIN) {
                 item { EnterpriseMenu("Audit Trail", "Jejak login, perubahan data, ekspor, dan restore", Icons.Rounded.History, onAudit) }
             }
             item { EnterpriseMenu("Security Center", "PIN, fingerprint/face unlock, auto-lock, dan kebijakan ujian", Icons.Rounded.Security, onSecurity) }
@@ -91,7 +91,7 @@ fun UserManagementScreen(vm: HrdViewModel, onBack: () -> Unit) {
         LazyColumn(Modifier.fillMaxSize().padding(padding)) {
             if (message.isNotBlank()) item { Text(message, Modifier.padding(16.dp), color = MaterialTheme.colorScheme.primary) }
             items(users, key = { it.id }) { user ->
-                ListItem(headlineContent = { Text(user.displayName) }, supportingContent = { Text("@${user.username} • ${user.role} • ${if (user.active) "Aktif" else "Nonaktif"}") }, leadingContent = { Icon(Icons.Rounded.AccountCircle, null) }, trailingContent = { if (user.role != UserRole.ADMIN.name) Switch(checked = user.active, onCheckedChange = { vm.toggleUser(user) { message = it } }) })
+                ListItem(headlineContent = { Text(user.displayName) }, supportingContent = { Text("@${user.username} • ${user.parsedRole.label} • ${if (user.active) "Aktif" else "Nonaktif"}") }, leadingContent = { Icon(Icons.Rounded.AccountCircle, null) }, trailingContent = { if (user.role != UserRole.ADMIN.name) Switch(checked = user.active, onCheckedChange = { vm.toggleUser(user) { message = it } }) })
                 HorizontalDivider()
             }
         }
@@ -100,12 +100,12 @@ fun UserManagementScreen(vm: HrdViewModel, onBack: () -> Unit) {
 }
 
 @Composable private fun UserDialog(onDismiss: () -> Unit, onSave: (String, String, UserRole, String) -> Unit) {
-    var name by remember { mutableStateOf("") }; var username by remember { mutableStateOf("") }; var pin by remember { mutableStateOf("") }; var role by remember { mutableStateOf(UserRole.ASSESSOR) }
+    var name by remember { mutableStateOf("") }; var username by remember { mutableStateOf("") }; var pin by remember { mutableStateOf("") }; var role by remember { mutableStateOf(UserRole.COMPANY_HRD) }
     AlertDialog(onDismissRequest = onDismiss, title = { Text("Tambah Pengguna") }, text = { Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         OutlinedTextField(name, { name = it }, label = { Text("Nama") }, singleLine = true)
         OutlinedTextField(username, { username = it }, label = { Text("Username") }, singleLine = true)
         OutlinedTextField(pin, { pin = it.filter(Char::isDigit).take(12) }, label = { Text("PIN 6–12 angka") }, visualTransformation = PasswordVisualTransformation(), singleLine = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { UserRole.entries.forEach { FilterChip(selected = role == it, onClick = { role = it }, label = { Text(it.name) }) } }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { listOf(UserRole.COMPANY_HRD, UserRole.ADMIN).forEach { item -> FilterChip(selected = role == item, onClick = { role = item }, label = { Text(item.label) }) } }
     } }, confirmButton = { Button(onClick = { onSave(name, username, role, pin) }, enabled = name.isNotBlank() && username.isNotBlank() && pin.length >= 6) { Text("Simpan") } }, dismissButton = { TextButton(onClick = onDismiss) { Text("Batal") } })
 }
 
@@ -123,7 +123,7 @@ fun PackagesScreen(vm: HrdViewModel, onBack: () -> Unit) {
             items(packages, key = { it.id }) { item ->
                 Card(Modifier.padding(horizontal = 16.dp, vertical = 7.dp).fillMaxWidth()) {
                     Column(Modifier.padding(16.dp)) {
-                        Row { Column(Modifier.weight(1f)) { Text(item.name, fontWeight = FontWeight.Bold); Text(item.description); Text("Modul: ${item.moduleList().mapNotNull { AssessmentType.fromStored(it)?.label }.joinToString(" • ")}", style = MaterialTheme.typography.bodySmall); Text("${item.timeLimitMinutes} menit • Minimum ${item.minimumScore} • ${if (item.active) "Aktif" else "Nonaktif"}", style = MaterialTheme.typography.bodySmall) }; IconButton(onClick = { editing = item; show = true }) { Icon(Icons.Rounded.Edit, null) }; if (currentUser?.role == UserRole.ADMIN.name) IconButton(onClick = { vm.deletePackage(item) { message = it } }) { Icon(Icons.Rounded.Delete, null) } }
+                        Row { Column(Modifier.weight(1f)) { Text(item.name, fontWeight = FontWeight.Bold); Text(item.description); Text("Modul: ${item.moduleList().mapNotNull { AssessmentType.fromStored(it)?.label }.joinToString(" • ")}", style = MaterialTheme.typography.bodySmall); Text("${item.timeLimitMinutes} menit • Minimum ${item.minimumScore} • ${if (item.active) "Aktif" else "Nonaktif"}", style = MaterialTheme.typography.bodySmall) }; IconButton(onClick = { editing = item; show = true }) { Icon(Icons.Rounded.Edit, null) }; if (currentUser?.parsedRole != UserRole.CANDIDATE) IconButton(onClick = { vm.deletePackage(item) { message = it } }) { Icon(Icons.Rounded.Delete, null) } }
                     }
                 }
             }

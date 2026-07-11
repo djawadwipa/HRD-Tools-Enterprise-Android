@@ -1,0 +1,30 @@
+Sinergi HRD v3.1 RBAC — Static Validation Report
+Date: 2026-07-11
+
+[PASS] JSON assets parse — 33 files
+[PASS] Android XML parse — 11 files
+[PASS] GitHub Actions YAML parse — 2 workflows
+[PASS] Gradle wrapper executable — gradlew
+[PASS] Version name — 3.1.0-rbac-pilot
+[PASS] Version code — 7
+[PASS] Three primary roles — CANDIDATE / COMPANY_HRD / ADMIN
+[PASS] No legacy enum references — legacy names only supported as stored-string migration
+[PASS] Migration token: Migration(4, 5)
+[PASS] Migration token: ADD COLUMN companyId
+[PASS] Migration token: ADD COLUMN participantId
+[PASS] Migration token: role = 'COMPANY_HRD'
+[PASS] Migration token: CREATE UNIQUE INDEX IF NOT EXISTS index_local_users_participantId
+[PASS] Candidate portal
+[PASS] Staff portal
+[PASS] Role navigation graphs
+[PASS] Route guard screen
+[PASS] Session owner guard
+[PASS] Role unit test added
+[PASS] Migration 4→5 test added
+[PASS] Kotlin syntax heuristic — no parser-level errors detected
+
+Important:
+- Full Android compilation was not possible locally because Gradle 8.9 could not be downloaded from services.gradle.org in this environment.
+- GitHub Actions testDebugUnitTest, lintDebug, and assembleDebug remain the authoritative build validation.
+
+Summary: 21/21 static checks passed.

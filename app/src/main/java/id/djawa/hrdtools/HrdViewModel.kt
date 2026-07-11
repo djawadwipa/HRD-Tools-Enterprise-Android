@@ -12,31 +12,128 @@ class HrdViewModel(
     private val repository: HrdRepository,
     val settings: SettingsRepository
 ) : ViewModel() {
-    val participants = repository.observeParticipants().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val results = repository.observeResults().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val users = repository.observeUsers().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val packages = repository.observePackages().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val assignments = repository.observeAssignments().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val auditLogs = repository.observeAuditLogs().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val integrityRecords = repository.observeIntegrityRecords().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val proctoringEvents = repository.observeProctoringEvents().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val roleTemplates = repository.observeRoleTemplates().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val kpiDefinitions = repository.observeKpiDefinitions().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val operationalFitResults = repository.observeOperationalFitResults().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val compensationScenarios = repository.observeCompensationScenarios().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val employeePerformance = repository.observeEmployeePerformance().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
-    val modelCalibrations = repository.observeModelCalibrations().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawParticipants = repository.observeParticipants()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawResults = repository.observeResults()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val allUsers = repository.observeUsers()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawPackages = repository.observePackages()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawAssignments = repository.observeAssignments()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawAuditLogs = repository.observeAuditLogs()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawIntegrityRecords = repository.observeIntegrityRecords()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawProctoringEvents = repository.observeProctoringEvents()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawRoleTemplates = repository.observeRoleTemplates()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawKpiDefinitions = repository.observeKpiDefinitions()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawOperationalFitResults = repository.observeOperationalFitResults()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawCompensationScenarios = repository.observeCompensationScenarios()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawEmployeePerformance = repository.observeEmployeePerformance()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val rawModelCalibrations = repository.observeModelCalibrations()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     val sessionUserId = settings.sessionUserId.stateIn(viewModelScope, SharingStarted.Eagerly, 0L)
-    val currentUser = combine(users, sessionUserId) { all, id -> all.firstOrNull { it.id == id } }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    val currentUser: StateFlow<LocalUserEntity?> = combine(allUsers, sessionUserId) { all, id ->
+        all.firstOrNull { it.id == id }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    val users = combine(allUsers, currentUser) { all, user ->
+        when (user?.parsedRole) {
+            UserRole.ADMIN -> all
+            UserRole.COMPANY_HRD -> all.filter { it.companyId == user.companyId }
+            UserRole.CANDIDATE -> all.filter { it.id == user.id }
+            null -> emptyList()
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val participants = combine(rawParticipants, currentUser) { all, user ->
+        when (user?.parsedRole) {
+            UserRole.ADMIN -> all
+            UserRole.COMPANY_HRD -> all.filter { it.companyId == user.companyId }
+            UserRole.CANDIDATE -> all.filter { it.id == user.participantId }
+            null -> emptyList()
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val assignments = combine(rawAssignments, participants) { all, scopedParticipants ->
+        val ids = scopedParticipants.mapTo(hashSetOf()) { it.id }
+        all.filter { it.participantId in ids }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val packages = combine(rawPackages, rawAssignments, currentUser) { all, allAssignments, user ->
+        when (user?.parsedRole) {
+            UserRole.ADMIN -> all
+            UserRole.COMPANY_HRD -> all.filter { it.companyId == user.companyId }
+            UserRole.CANDIDATE -> {
+                val packageIds = allAssignments.filter { it.participantId == user.participantId }.mapTo(hashSetOf()) { it.packageId }
+                all.filter { it.id in packageIds && it.companyId == user.companyId }
+            }
+            null -> emptyList()
+        }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val results = combine(rawResults, participants) { all, scopedParticipants ->
+        val ids = scopedParticipants.mapTo(hashSetOf()) { it.id }
+        all.filter { it.participantId in ids }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val auditLogs = combine(rawAuditLogs, currentUser) { all, user ->
+        if (user?.parsedRole == UserRole.ADMIN) all else emptyList()
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val integrityRecords = combine(rawIntegrityRecords, participants) { all, scopedParticipants ->
+        val ids = scopedParticipants.mapTo(hashSetOf()) { it.id }
+        all.filter { it.participantId in ids }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val proctoringEvents = combine(rawProctoringEvents, participants) { all, scopedParticipants ->
+        val ids = scopedParticipants.mapTo(hashSetOf()) { it.id }
+        all.filter { it.participantId in ids }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val roleTemplates = combine(rawRoleTemplates, currentUser) { all, user ->
+        if (user?.parsedRole == UserRole.CANDIDATE) emptyList() else all
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val kpiDefinitions = combine(rawKpiDefinitions, currentUser) { all, user ->
+        if (user?.parsedRole == UserRole.CANDIDATE) emptyList() else all
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val operationalFitResults = combine(rawOperationalFitResults, participants) { all, scopedParticipants ->
+        val ids = scopedParticipants.mapTo(hashSetOf()) { it.id }
+        all.filter { it.participantId in ids }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val compensationScenarios = combine(rawCompensationScenarios, currentUser) { all, user ->
+        if (user?.parsedRole == UserRole.ADMIN) all else emptyList()
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val employeePerformance = combine(rawEmployeePerformance, participants) { all, scopedParticipants ->
+        val ids = scopedParticipants.mapTo(hashSetOf()) { it.id }
+        all.filter { it.participantId in ids }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val modelCalibrations = combine(rawModelCalibrations, currentUser) { all, user ->
+        if (user?.parsedRole == UserRole.ADMIN) all else emptyList()
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     init {
         viewModelScope.launch { repository.ensureDefaultOperationalTemplates() }
     }
 
+    private fun userOrThrow(): LocalUserEntity = currentUser.value ?: error("Sesi login tidak ditemukan.")
     private fun actor() = currentUser.value?.displayName ?: "System"
-    private fun role() = currentUser.value?.role ?: UserRole.VIEWER.name
+    private fun role() = currentUser.value?.role ?: UserRole.CANDIDATE.name
+    private fun hasParticipantAccess(participantId: Long): Boolean = participants.value.any { it.id == participantId }
 
     fun setupAdmin(name: String, username: String, pin: String, onSuccess: () -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
         runCatching { repository.createInitialAdmin(name, username, pin) }
@@ -48,58 +145,75 @@ class HrdViewModel(
             .onFailure { onError(it.message ?: "Setup administrator gagal.") }
     }
 
-    fun login(username: String, pin: String, onError: (String) -> Unit) = viewModelScope.launch {
-        when (val result = repository.login(username, pin)) {
+    fun loginStaff(username: String, pin: String, onError: (String) -> Unit) = viewModelScope.launch {
+        when (val result = repository.login(username, pin, candidatePortal = false)) {
+            is HrdRepository.LoginResult.Success -> settings.setSessionUser(result.user.id)
+            is HrdRepository.LoginResult.Error -> onError(result.message)
+        }
+    }
+
+    fun loginCandidate(accessCode: String, pin: String, onError: (String) -> Unit) = viewModelScope.launch {
+        when (val result = repository.login(accessCode, pin, candidatePortal = true)) {
             is HrdRepository.LoginResult.Success -> settings.setSessionUser(result.user.id)
             is HrdRepository.LoginResult.Error -> onError(result.message)
         }
     }
 
     fun biometricLogin(userId: Long) = viewModelScope.launch {
-        if (repository.getUser(userId)?.active == true) settings.setSessionUser(userId)
+        val user = repository.getUser(userId)
+        if (user?.active == true && user.parsedRole != UserRole.CANDIDATE) settings.setSessionUser(userId)
     }
 
     fun logout() = viewModelScope.launch { settings.logout() }
 
     fun createUser(name: String, username: String, role: UserRole, pin: String, onSuccess: () -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
-        runCatching { repository.createUser(name, username, role, pin, actor(), this@HrdViewModel.role()) }
+        runCatching { repository.createUser(name, username, role, pin, userOrThrow()) }
             .onSuccess { onSuccess() }
             .onFailure { onError(it.message ?: "Pengguna gagal dibuat.") }
     }
 
+    fun createCandidateAccess(participantId: Long, accessCode: String, pin: String, onSuccess: (LocalUserEntity) -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
+        runCatching { repository.createCandidateAccess(participantId, accessCode, pin, userOrThrow()) }
+            .onSuccess(onSuccess)
+            .onFailure { onError(it.message ?: "Kode akses kandidat gagal dibuat.") }
+    }
+
     fun toggleUser(user: LocalUserEntity, onError: (String) -> Unit) = viewModelScope.launch {
-        runCatching { repository.toggleUser(user, actor(), role()) }
+        runCatching { repository.toggleUser(user, userOrThrow()) }
             .onFailure { onError(it.message ?: "Akun gagal diperbarui.") }
     }
 
     fun changePin(oldPin: String, newPin: String, onSuccess: () -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
-        runCatching { repository.changePin(sessionUserId.value, oldPin, newPin, actor(), role()) }
+        runCatching { repository.changePin(sessionUserId.value, oldPin, newPin, userOrThrow()) }
             .onSuccess { onSuccess() }
             .onFailure { onError(it.message ?: "PIN gagal diubah.") }
     }
 
     fun saveParticipant(existing: ParticipantEntity?, name: String, position: String, batch: String) {
-        if (name.isBlank() || role() == UserRole.VIEWER.name) return
+        if (name.isBlank() || currentUser.value?.parsedRole == UserRole.CANDIDATE) return
         viewModelScope.launch {
-            val participant = existing ?: ParticipantEntity(
-                code = "P-${System.currentTimeMillis().toString().takeLast(6)}",
-                name = name.trim(),
-                position = position.trim()
-            )
-            repository.upsertParticipant(
-                participant.copy(name = name.trim(), position = position.trim(), batch = batch.trim()),
-                actor(),
-                role()
-            )
+            runCatching {
+                val user = userOrThrow()
+                val participant = existing ?: ParticipantEntity(
+                    code = "P-${System.currentTimeMillis().toString().takeLast(6)}",
+                    name = name.trim(),
+                    position = position.trim(),
+                    companyId = user.companyId
+                )
+                repository.upsertParticipant(
+                    participant.copy(name = name.trim(), position = position.trim(), batch = batch.trim()),
+                    user
+                )
+            }
         }
     }
 
     fun deleteParticipant(participant: ParticipantEntity) = viewModelScope.launch {
-        if (role() != UserRole.VIEWER.name) repository.deleteParticipant(participant, actor(), role())
+        runCatching { repository.deleteParticipant(participant, userOrThrow()) }
     }
 
     fun deleteResult(result: AssessmentResultEntity) = viewModelScope.launch {
-        if (role() != UserRole.VIEWER.name) repository.deleteResult(result, actor(), role())
+        runCatching { repository.deleteResult(result, userOrThrow()) }
     }
 
     fun saveResult(
@@ -120,7 +234,8 @@ class HrdViewModel(
         qualityStatus: String = "OK",
         dimensionScores: Map<String, Double> = emptyMap()
     ) = viewModelScope.launch {
-        if (role() != UserRole.VIEWER.name) {
+        runCatching {
+            require(hasParticipantAccess(participantId)) { "Akses peserta ditolak." }
             repository.insertResult(
                 AssessmentResultEntity(
                     participantId = participantId,
@@ -135,8 +250,7 @@ class HrdViewModel(
                     sessionId = sessionId,
                     isLegacy = isLegacy
                 ),
-                actor(),
-                role(),
+                userOrThrow(),
                 category = category,
                 profileCode = profileCode,
                 resultStatus = resultStatus,
@@ -151,9 +265,15 @@ class HrdViewModel(
         type: String,
         durationSeconds: Int
     ): AssessmentIntegrityEntity {
+        require(hasParticipantAccess(participantId)) { "Anda tidak memiliki akses ke asesmen peserta ini." }
         val active = settings.activeAssessmentSnapshot()
         val strict = settings.examStrictMode.first()
-        val preferred = if (active?.participantId == participantId && active.assessmentType == type) active.sessionId else ""
+        val current = userOrThrow()
+        val preferred = if (
+            active?.userId == current.id &&
+            active.participantId == participantId &&
+            active.assessmentType == type
+        ) active.sessionId else ""
         val session = repository.startAssessmentSession(
             participantId = participantId,
             assessmentType = type,
@@ -165,6 +285,7 @@ class HrdViewModel(
             sessionId = session.sessionId,
             assessmentType = type,
             participantId = participantId,
+            userId = current.id,
             startedAt = session.startedAt,
             deadlineAt = session.deadlineAt
         )
@@ -229,7 +350,8 @@ class HrdViewModel(
     }
 
     fun savePackage(existing: AssessmentPackageEntity?, name: String, description: String, modules: Set<String>, timeLimit: Int, minimumScore: Int, instructions: String, active: Boolean, onSuccess: () -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
-        val item = (existing ?: AssessmentPackageEntity(name = name, modules = modules.joinToString(","))).copy(
+        val user = runCatching { userOrThrow() }.getOrElse { onError(it.message ?: "Sesi tidak ditemukan."); return@launch }
+        val item = (existing ?: AssessmentPackageEntity(name = name, modules = modules.joinToString(","), companyId = user.companyId)).copy(
             name = name.trim(),
             description = description.trim(),
             modules = modules.joinToString(","),
@@ -238,35 +360,39 @@ class HrdViewModel(
             instructions = instructions.trim(),
             active = active
         )
-        runCatching { repository.upsertPackage(item, actor(), role()) }
+        runCatching { repository.upsertPackage(item, user) }
             .onSuccess { onSuccess() }
             .onFailure { onError(it.message ?: "Paket gagal disimpan.") }
     }
 
     fun deletePackage(item: AssessmentPackageEntity, onError: (String) -> Unit) = viewModelScope.launch {
-        runCatching { repository.deletePackage(item, actor(), role()) }
+        runCatching { repository.deletePackage(item, userOrThrow()) }
             .onFailure { onError(it.message ?: "Paket gagal dihapus.") }
     }
 
     fun assignPackage(packageId: Long, participantId: Long, dueAt: Long, onSuccess: () -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
-        runCatching { repository.assignPackage(packageId, participantId, dueAt, actor(), role()) }
+        runCatching { repository.assignPackage(packageId, participantId, dueAt, userOrThrow()) }
             .onSuccess { onSuccess() }
             .onFailure { onError(it.message ?: "Paket gagal ditugaskan.") }
     }
 
     fun importParticipants(bytes: ByteArray, onResult: (String) -> Unit) = viewModelScope.launch {
-        runCatching { repository.importParticipantsCsv(bytes.toString(Charsets.UTF_8), actor(), role()) }
+        runCatching { repository.importParticipantsCsv(bytes.toString(Charsets.UTF_8), userOrThrow()) }
             .onSuccess { onResult("${it.rows.size} peserta diimpor; ${it.rejected} baris ditolak.") }
             .onFailure { onResult(it.message ?: "Impor CSV gagal.") }
     }
 
     fun exportParticipants(onReady: (ByteArray) -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
-        runCatching { repository.participantsCsv() }
+        runCatching { repository.participantsCsv(userOrThrow()) }
             .onSuccess(onReady)
             .onFailure { onError(it.message ?: "Ekspor peserta gagal.") }
     }
 
     fun calculateOperationalFit(participantId: Long, roleTemplateId: Long, onResult: (OperationalFitResultEntity) -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
+        if (!hasParticipantAccess(participantId) || currentUser.value?.parsedRole == UserRole.CANDIDATE) {
+            onError("Akses ditolak.")
+            return@launch
+        }
         runCatching { repository.calculateOperationalFit(participantId, roleTemplateId, actor(), role()) }
             .onSuccess(onResult)
             .onFailure { onError(it.message ?: "Insight operasional gagal dihitung.") }
@@ -291,6 +417,10 @@ class HrdViewModel(
     }
 
     fun saveEmployeePerformance(item: EmployeePerformanceEntity, onSuccess: () -> Unit, onError: (String) -> Unit) = viewModelScope.launch {
+        if (!hasParticipantAccess(item.participantId) || currentUser.value?.parsedRole == UserRole.CANDIDATE) {
+            onError("Akses ditolak.")
+            return@launch
+        }
         runCatching { repository.saveEmployeePerformance(item, actor(), role()) }
             .onSuccess { onSuccess() }
             .onFailure { onError(it.message ?: "KPI aktual gagal disimpan.") }
@@ -302,8 +432,8 @@ class HrdViewModel(
             .onFailure { onError(it.message ?: "Kalibrasi gagal.") }
     }
 
-    fun seedDemo() = viewModelScope.launch { runCatching { repository.seedDemo(actor(), role()) } }
-    fun clearDemo() = viewModelScope.launch { runCatching { repository.clearDemo(actor(), role()) } }
+    fun seedDemo() = viewModelScope.launch { runCatching { repository.seedDemo(userOrThrow()) } }
+    fun clearDemo() = viewModelScope.launch { runCatching { repository.clearDemo(userOrThrow()) } }
     fun clearAll(onError: (String) -> Unit = {}) = viewModelScope.launch {
         runCatching { repository.clearAll(actor(), role()) }
             .onFailure { onError(it.message ?: "Data gagal dihapus.") }
