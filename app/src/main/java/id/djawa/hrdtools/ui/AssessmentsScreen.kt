@@ -139,9 +139,15 @@ private fun AssessmentCard(type: AssessmentType, onClick: () -> Unit) {
         Row(Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
             Column(Modifier.weight(1f)) {
+                val detail = when (type) {
+                    AssessmentType.WP16 -> "64 pernyataan • 4 dimensi bipolar + 2 indeks"
+                    AssessmentType.WBS4 -> "64 pernyataan • gaya H, R, S, dan K"
+                    AssessmentType.REASONING -> "40 soal • 5 dimensi penalaran"
+                    AssessmentType.SPEED_ACCURACY -> "159 butir aktif + 10 latihan"
+                }
                 Text(type.label, style = MaterialTheme.typography.titleMedium)
-                Text(type.description, style = MaterialTheme.typography.bodySmall)
-                Text("${type.durationMinutes} menit • ${type.disclaimer}", style = MaterialTheme.typography.bodySmall)
+                Text(type.minutes, style = MaterialTheme.typography.bodySmall)
+                Text(detail, style = MaterialTheme.typography.bodyMedium)
             }
             Icon(Icons.Rounded.ChevronRight, null)
         }
